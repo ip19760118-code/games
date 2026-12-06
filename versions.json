@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T09:42:20.184Z",
+ "generatedAt": "2026-12-06T11:07:33.554Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.55",
@@ -523,7 +523,7 @@
    ]
   },
   "spider": {
-   "version": "2.0",
+   "version": "2.2",
    "online": false,
    "addedAt": "2026-11-21",
    "files": [
@@ -554,8 +554,8 @@
     },
     {
      "path": "spider/index.html",
-     "sha256": "c688538a1382e574a028a32e32b1c06e97b28c1ffafbc1e3faca0470fcee2d28",
-     "size": 67580
+     "sha256": "6b97cd6bf450584c8935e46054049e538875e6cb6c94fd70a90d0da6de11c047",
+     "size": 69879
     }
    ]
   },
