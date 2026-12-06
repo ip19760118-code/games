@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-06T06:47:30.488Z",
+ "generatedAt": "2026-12-06T08:25:32.908Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
-  "version": "3.54",
+  "version": "3.55",
   "files": [
    {
     "path": "index.html",
-    "sha256": "01bab5c03575acc27452237cea92136b2ae43db5f49c6850dd87bd42bbb0a5d3",
-    "size": 37948
+    "sha256": "8bcfb250f21cd592f180785b4060b8fe63dd21ae30a2f603f97eac92721380e7",
+    "size": 39613
    },
    {
     "path": "js/platform.js",
@@ -556,6 +556,523 @@
      "path": "spider/index.html",
      "sha256": "c688538a1382e574a028a32e32b1c06e97b28c1ffafbc1e3faca0470fcee2d28",
      "size": 67580
+    }
+   ]
+  },
+  "dungeon": {
+   "version": "1.0",
+   "online": false,
+   "addedAt": "2026-12-06",
+   "files": [
+    {
+     "path": "dungeon/img/amulet.png",
+     "sha256": "6d8aeea10145946b589682b4856d8ac0b1f3669ea0e7a18e499e31a49a52e264",
+     "size": 8372
+    },
+    {
+     "path": "dungeon/img/arrow.png",
+     "sha256": "d54aa5e063478fed19379cbd6dc7dc10590786b0c5c44dd86a7cb745fe71f680",
+     "size": 5446
+    },
+    {
+     "path": "dungeon/img/backpack_dynamite.png",
+     "sha256": "d7ddd6489293f16ca8dbfcc4f0b878cd3de2d1540ff5603df762ced87f11b8ec",
+     "size": 5941
+    },
+    {
+     "path": "dungeon/img/backpack_pickaxe.png",
+     "sha256": "31f7da2b0a21a3258c869d6da4530d9557f1e1b2333dee1e4998b442a3a911d7",
+     "size": 7039
+    },
+    {
+     "path": "dungeon/img/bat_01.png",
+     "sha256": "eb2d1839a8b9c914e54f56ad59f324495c4536921b605f1a4c9ef8847622fbbe",
+     "size": 4399
+    },
+    {
+     "path": "dungeon/img/bat_02.png",
+     "sha256": "0433af8e497308cde78ba50eeda35565356da1cf5436289cd9a0ca3a4b376ed8",
+     "size": 5066
+    },
+    {
+     "path": "dungeon/img/belt_arrow.png",
+     "sha256": "048aa83742ab9f6f530924c92d86bd772d0ffd8277470dfb3d48d4ca198d4c8e",
+     "size": 6399
+    },
+    {
+     "path": "dungeon/img/belt_map.png",
+     "sha256": "d07b75095fa03e4f49dab34afde6b54b1838ded400885f51c2a84f27d7bdb543",
+     "size": 6463
+    },
+    {
+     "path": "dungeon/img/big_heart.png",
+     "sha256": "b2f70089c488d9980796e167c1470da7d41a78299ca3a48f649c67edb49130e8",
+     "size": 6081
+    },
+    {
+     "path": "dungeon/img/bonus_closed.png",
+     "sha256": "9f4b3d29800b80e88ba62b87d5cfbfbf4f677fbb2bd577a86830de6227c3acf6",
+     "size": 7405
+    },
+    {
+     "path": "dungeon/img/bonus_open.png",
+     "sha256": "92e1a207a0929e8208c98a58c30df04ddff310a81f24c0b6943c6820e403be46",
+     "size": 8355
+    },
+    {
+     "path": "dungeon/img/border_bottom.png",
+     "sha256": "4c4e94ddf973817437c2add18c86bc42cfc35e902ff566db52730ef741d11265",
+     "size": 8509
+    },
+    {
+     "path": "dungeon/img/border_corner_bl.png",
+     "sha256": "6cecbc95010c59a5637cc48e5bd447fbe99bae203fba258cd0b74c918c2f7daf",
+     "size": 7105
+    },
+    {
+     "path": "dungeon/img/border_corner_br.png",
+     "sha256": "8c55a644dbbfe0c33ca7a04a62d7cb0490581ff4dd76e830b3f0ffa64eefdfab",
+     "size": 7108
+    },
+    {
+     "path": "dungeon/img/border_corner_tl.png",
+     "sha256": "bc1c602ffdeefd829e84259b354a81a121cff32a9b5d000cb914dd5d412b2cbb",
+     "size": 7133
+    },
+    {
+     "path": "dungeon/img/border_corner_tr.png",
+     "sha256": "be6124a6be2b260a85902b84a794a9edc58f53ab0e3525638b0e4edcf0413752",
+     "size": 7118
+    },
+    {
+     "path": "dungeon/img/border_left.png",
+     "sha256": "6b2349cfcb83dd37cc9cfc8fe29622c6060c90b5201515d9246137fc610f1b5d",
+     "size": 8682
+    },
+    {
+     "path": "dungeon/img/border_right.png",
+     "sha256": "c5034e51570c8be2cf1a50172e199f58550d2a686021608ab65f7f4ed4b6088f",
+     "size": 8597
+    },
+    {
+     "path": "dungeon/img/border_top.png",
+     "sha256": "d6f98d0c321fd33de17c74c4a9e960e14835d2c95ea94853262b6edada6cf218",
+     "size": 8510
+    },
+    {
+     "path": "dungeon/img/boulder_01.png",
+     "sha256": "620695c462b2cc3e23335953ec4ca0f9405bab7723f710916a77a7eec10b02ba",
+     "size": 7882
+    },
+    {
+     "path": "dungeon/img/boulder_02.png",
+     "sha256": "e6f0d2c24a385b0482e073b09c188c40e88f9a1893bb6b42d3a07de253c47724",
+     "size": 7357
+    },
+    {
+     "path": "dungeon/img/brick_01.png",
+     "sha256": "e8622434aa243cd6139e8badb9bf0fab92d5c1a1d1ca013f201c2c7a20a7ac82",
+     "size": 7727
+    },
+    {
+     "path": "dungeon/img/brick_02.png",
+     "sha256": "6436e095f08760985008d8c44fc5e2020583346d02d093e17420df5df01b812e",
+     "size": 8087
+    },
+    {
+     "path": "dungeon/img/chest.png",
+     "sha256": "88150bf2398dca075cff099d3e3fbe7ae312f9afa7a96b0a8568b8e9a776c7bc",
+     "size": 7500
+    },
+    {
+     "path": "dungeon/img/coins_01.png",
+     "sha256": "66f8a9a3ca9f6c7ec1699766cb883ed877e79d0613bc95b28f7cec17de960c7e",
+     "size": 4053
+    },
+    {
+     "path": "dungeon/img/coins_02.png",
+     "sha256": "e37f42362a1dcb9e47070935bb613b43442a4a589211420160177db769016975",
+     "size": 5459
+    },
+    {
+     "path": "dungeon/img/coins_03.png",
+     "sha256": "7b4be82ac7e71930afb1aee0c2e115fa7f75da3a4982d16d51531d9a70983cd8",
+     "size": 7569
+    },
+    {
+     "path": "dungeon/img/dirt_01.png",
+     "sha256": "0bde9494b92f5d2842d898f215a79dcda3c5e69c38f18c8e9a869c5169961c03",
+     "size": 7913
+    },
+    {
+     "path": "dungeon/img/dirt_02.png",
+     "sha256": "3fb1c110b5eaa6d6b01ac7e619fdfce6def7614a32df96f1ba36dcd69c2dc197",
+     "size": 7900
+    },
+    {
+     "path": "dungeon/img/dirt_03.png",
+     "sha256": "c05e51a3a05ef9ab1784faa37f6b7a4180042df333cddfc3b1d92f0a06223a54",
+     "size": 8096
+    },
+    {
+     "path": "dungeon/img/dirt_04.png",
+     "sha256": "b27498d4856207597efcee6338eb4e165aff1942284c95159120fbd1b038f682",
+     "size": 8146
+    },
+    {
+     "path": "dungeon/img/dirt_05.png",
+     "sha256": "e22fe50e1b990c6082044cc3c2f6120c84abb30bc4287d894ea94c795fee1b6d",
+     "size": 8534
+    },
+    {
+     "path": "dungeon/img/door.png",
+     "sha256": "e5898bfa814b4ce1b836ce5661afbd0ccd19a0511053408480757d407e33b120",
+     "size": 8180
+    },
+    {
+     "path": "dungeon/img/dynamite.png",
+     "sha256": "31d24354b35820992b34a1aa707b2a02eaaaa337fafdb0abd177d0ff47e008e6",
+     "size": 7184
+    },
+    {
+     "path": "dungeon/img/exit.png",
+     "sha256": "86cb82777ad232dda94fd8fcbfd9b0db79360114f38ee27863d9813c39975a19",
+     "size": 7478
+    },
+    {
+     "path": "dungeon/img/flag.png",
+     "sha256": "b48991df479ce58d08bdd1d98eb80ece4287ea42793f730306b3c4245e785874",
+     "size": 5027
+    },
+    {
+     "path": "dungeon/img/floor_01.png",
+     "sha256": "cd7708c7fda4cfcf74f1b9938d90573a20c128cf6c24f379ee521329500780af",
+     "size": 4503
+    },
+    {
+     "path": "dungeon/img/gem_01.png",
+     "sha256": "c233c78fa49bbe29174ff41b854690d48d5c03358a381abcf07c3d1e47be344d",
+     "size": 6647
+    },
+    {
+     "path": "dungeon/img/gem_02.png",
+     "sha256": "9a1f13e1707e28f9ea50c3244c5bda36fef2980106a4699fe5c990deaddc6771",
+     "size": 7915
+    },
+    {
+     "path": "dungeon/img/gold_bar.png",
+     "sha256": "d22cd82242bf8a38c45dfaef836df399f5bf973216f3d66fa61180f3fe3c0bae",
+     "size": 7294
+    },
+    {
+     "path": "dungeon/img/hazard_01.png",
+     "sha256": "f87c74a7af8cadd623a54e82f25365e70a2b394845ffc77f93512699c1b031a9",
+     "size": 6591
+    },
+    {
+     "path": "dungeon/img/hazard_02.png",
+     "sha256": "e51adce90dc02e9441c9b90435c20c68a6745c5fd8b50eaf0df5a77bd3c690af",
+     "size": 6366
+    },
+    {
+     "path": "dungeon/img/hazard_03.png",
+     "sha256": "675d20d205c4e3063e5ac81d741d72b1f2f76308f82de38b8d6499d710b76ee3",
+     "size": 5370
+    },
+    {
+     "path": "dungeon/img/hazard_04.png",
+     "sha256": "0659cf683839b23915e27af24801eea4af1495d3abc407e1f4369f17b12f6239",
+     "size": 4557
+    },
+    {
+     "path": "dungeon/img/hazard_05.png",
+     "sha256": "2517888242669d83e60923df6f746fe41d9bd4644d9422b35a3c7fced1c3e3a5",
+     "size": 4989
+    },
+    {
+     "path": "dungeon/img/hero_death_01.png",
+     "sha256": "04f6bf6f1390b92c42e1634ee6cd1e9794f55d55e97565f5f01e4e69fe6a6944",
+     "size": 19229
+    },
+    {
+     "path": "dungeon/img/hero_death_02.png",
+     "sha256": "2a5fa6344736c4701305607cb880220776b891d3e40917b5fc406c699adbd261",
+     "size": 18773
+    },
+    {
+     "path": "dungeon/img/hero_death_03.png",
+     "sha256": "fb33e41fba6cd57cd9c4d12b05b04c10c356a0c9a67e78ac771302ae38d19585",
+     "size": 13525
+    },
+    {
+     "path": "dungeon/img/hero_death_04.png",
+     "sha256": "c25814ce22abfd396d6b205778620aa3bee1de3abef7b49bcace2eb03a701684",
+     "size": 12075
+    },
+    {
+     "path": "dungeon/img/hero_down_01.png",
+     "sha256": "0650583f20fe0a3c0b1dcdebb4cdaab76499a9598ecc7ffb1328abb9e1ed60ef",
+     "size": 25513
+    },
+    {
+     "path": "dungeon/img/hero_down_02.png",
+     "sha256": "9ec5c36b8604aef7c7df4c0d7c6aa09a2092ab1b22bbeb1d5d0df49169c228b5",
+     "size": 26263
+    },
+    {
+     "path": "dungeon/img/hero_down_left_01.png",
+     "sha256": "21b4e5f07d5b2222af49d79cf921042e6f98e6918ef3b43758b032edfcb78293",
+     "size": 23386
+    },
+    {
+     "path": "dungeon/img/hero_down_left_02.png",
+     "sha256": "b120d5dc41f83aea70ceccabc8bda2af00c355590ed0f29a80a7dfac04b612fd",
+     "size": 21996
+    },
+    {
+     "path": "dungeon/img/hero_down_right_01.png",
+     "sha256": "486c41134eda2037698c019e812ea5706dccf5259d7a7e74141da75fca6e6460",
+     "size": 24689
+    },
+    {
+     "path": "dungeon/img/hero_down_right_02.png",
+     "sha256": "eb53df8ef00648512785c590a321e71b56d9d6d4312933c0a00aedda616008a8",
+     "size": 23187
+    },
+    {
+     "path": "dungeon/img/hero_hit_left_01.png",
+     "sha256": "63d8e71570f0d5d73cf03622680a410fb8ccd23f0203240205d263ca2737d618",
+     "size": 19687
+    },
+    {
+     "path": "dungeon/img/hero_hit_left_02.png",
+     "sha256": "8cefd11542de94aa27048160c2d993c4476b22509a0ac2de386de021c9d67c25",
+     "size": 20318
+    },
+    {
+     "path": "dungeon/img/hero_hit_left_03.png",
+     "sha256": "a0b4ab821734bf60f99b33ed46ff8f076576caf092c5205785337cf0c050f6b7",
+     "size": 15994
+    },
+    {
+     "path": "dungeon/img/hero_hit_right_01.png",
+     "sha256": "6805611cbcb042781ee7df8825218f5648c3298c3d5ac68d4a706d3508ae5e36",
+     "size": 20830
+    },
+    {
+     "path": "dungeon/img/hero_hit_right_02.png",
+     "sha256": "b2e2dd76d997f3fe1e4f03402b36d62eb6742e9b7b137a10aae2338a9d516260",
+     "size": 21350
+    },
+    {
+     "path": "dungeon/img/hero_hit_right_03.png",
+     "sha256": "ebca67b37fe05501b47b7a8d09b8e5ff96a3fcb738954c3af3b27600f860837f",
+     "size": 16879
+    },
+    {
+     "path": "dungeon/img/hero_joy_01.png",
+     "sha256": "07193a2d47c53a6b6fb7f94819f5b28dffb74fb46a5a62d39694bee636e837d2",
+     "size": 19174
+    },
+    {
+     "path": "dungeon/img/hero_joy_02.png",
+     "sha256": "6e0c9166edaf2ee303d0c8f11c78126d088236292513eb242b8b34a15439ea32",
+     "size": 20881
+    },
+    {
+     "path": "dungeon/img/hero_joy_03.png",
+     "sha256": "ff28204b4dcf338ece9f0bd6dabca5c1347bae7bf89d0c8c00b4400d3d440c9d",
+     "size": 21618
+    },
+    {
+     "path": "dungeon/img/hero_left_01.png",
+     "sha256": "3667a3a45d97ba4d788f60cea49c1a952cb1e9baaa6b943abf99d5f5e390e634",
+     "size": 25151
+    },
+    {
+     "path": "dungeon/img/hero_left_02.png",
+     "sha256": "079f8b5aad14823ce4772431ecd5f2c5aeabd4839c14c1c294a2d8917a49e88a",
+     "size": 20588
+    },
+    {
+     "path": "dungeon/img/hero_react_01.png",
+     "sha256": "a3680c8596bcbf1f214eefd76643fb17becb4ec180f704a0a72b935c47594751",
+     "size": 22149
+    },
+    {
+     "path": "dungeon/img/hero_react_02.png",
+     "sha256": "58cdc2d2f6dc6492965354553ebe20f14e80584987afb60964462630169c6c0c",
+     "size": 23058
+    },
+    {
+     "path": "dungeon/img/hero_react_03.png",
+     "sha256": "1b6105d84a7f766dbd2ca83a89c6dbf7ac2a90947c9d18e32f5fb6713bdffe13",
+     "size": 22335
+    },
+    {
+     "path": "dungeon/img/hero_right_01.png",
+     "sha256": "75f03d6b4697a78a2015e8863635d01c45859cbfdc710f432a1ff641c27710b5",
+     "size": 24149
+    },
+    {
+     "path": "dungeon/img/hero_right_02.png",
+     "sha256": "2a408c01fbeeb9948dcc86ae140bac58e0f96494a85295bb11d67d2102edfbf7",
+     "size": 19465
+    },
+    {
+     "path": "dungeon/img/hero_up_01.png",
+     "sha256": "802e3038f1b6ce60b9a51f6f1fa14f7434a89accc837d8bac50d269036e02e98",
+     "size": 198694
+    },
+    {
+     "path": "dungeon/img/hero_up_02.png",
+     "sha256": "29589127e6c88b23303b357469af45d7685029c09f96636d7bd5f49172615b56",
+     "size": 202758
+    },
+    {
+     "path": "dungeon/img/hero_up_left_01.png",
+     "sha256": "f2d902731d6b6df011e65eaff12aef55af16bb01508ad370bf88f22146b03e6b",
+     "size": 21768
+    },
+    {
+     "path": "dungeon/img/hero_up_left_02.png",
+     "sha256": "2d216af6ab2bbc72852f0e5db26069c748f5073064943e9ca5966f3b8301e110",
+     "size": 18856
+    },
+    {
+     "path": "dungeon/img/hero_up_left_03.png",
+     "sha256": "7b967ce90dc0def9e1868cabc86c0283b188082aeee679ccc5e0bda2ca700431",
+     "size": 19227
+    },
+    {
+     "path": "dungeon/img/hero_up_right_01.png",
+     "sha256": "7c823a73e055ddb985def440ab856cbd060e1440db89201471149fa7ae41615d",
+     "size": 23244
+    },
+    {
+     "path": "dungeon/img/hero_up_right_02.png",
+     "sha256": "d347abcfd08172eb8f93b74f242e05ef7048e615ed1b17eb0a8702d0db5c3cda",
+     "size": 19955
+    },
+    {
+     "path": "dungeon/img/hero_up_right_03.png",
+     "sha256": "1f51006997825ac068b5a4c44da2f9085a0dcebbbaeedc9dfc46165315028812",
+     "size": 20418
+    },
+    {
+     "path": "dungeon/img/key.png",
+     "sha256": "27de5e337a4907465d250b42146f022a2fc7feafcec75ae29e348c91ae46af32",
+     "size": 5230
+    },
+    {
+     "path": "dungeon/img/life.png",
+     "sha256": "ec06b4e1623deeeb4f91b2f67c84270aa774b9a8dc7494b01c56be0c01d8bf4e",
+     "size": 5521
+    },
+    {
+     "path": "dungeon/img/machete.png",
+     "sha256": "574d2a8e1537b8b76221ca4e27c8b831dade31fc3e5823af83116cb3ec4489c4",
+     "size": 3950
+    },
+    {
+     "path": "dungeon/img/map_piece.png",
+     "sha256": "35cf3615a6d6bd25c993453e5af28bdad26d1904d1c2f5ab27248088dd1ac72a",
+     "size": 7127
+    },
+    {
+     "path": "dungeon/img/mummy_01.png",
+     "sha256": "9dd148a3b84e723ddd45936f4b8d6f3517e2ccfadb9ded4c23adc5f8fa1a2147",
+     "size": 5334
+    },
+    {
+     "path": "dungeon/img/mummy_02.png",
+     "sha256": "4e918e4085d7065d69e177bbeae40ac35ff3e0f533e6aad5a4a36b0ab49ec464",
+     "size": 4778
+    },
+    {
+     "path": "dungeon/img/num_1.png",
+     "sha256": "d44e54f824ac2fc1b8e09127fe66137764ff035158aad16545eefbfacc5ac35a",
+     "size": 1975
+    },
+    {
+     "path": "dungeon/img/num_2.png",
+     "sha256": "5ad0f17046af78f1e3661ff9abc4169d5c3ad49b2ecafc6561eb7e33db8f6d1b",
+     "size": 2482
+    },
+    {
+     "path": "dungeon/img/num_3.png",
+     "sha256": "993bbbfafd29bb85b9922ad3182ae1377fd8866f411c3a5532d238bbc2d6ea05",
+     "size": 2488
+    },
+    {
+     "path": "dungeon/img/num_4.png",
+     "sha256": "d64f443675f594346dc4bcc4be2a113e3901c2969ad8bf6ed86a129385073729",
+     "size": 2108
+    },
+    {
+     "path": "dungeon/img/num_5.png",
+     "sha256": "0358f91be1c8d70b9ae318ba673f027a481714ee66c43a6a61081fe8d2880e5e",
+     "size": 2363
+    },
+    {
+     "path": "dungeon/img/num_6.png",
+     "sha256": "59ebc30a70afbb5ca2583aa4f0a06bd8d8131de26e4fe6b5bfbb2e56a9626aac",
+     "size": 2750
+    },
+    {
+     "path": "dungeon/img/num_7.png",
+     "sha256": "ea82cd42224a02e1726e6275134b4cc0a7285c16e42e4851e4689b26d46fb41c",
+     "size": 2812
+    },
+    {
+     "path": "dungeon/img/pickaxe.png",
+     "sha256": "c1309641d66d736a091897ed686de3facbd6ada3c5177878099bd26e0e56c901",
+     "size": 6454
+    },
+    {
+     "path": "dungeon/img/shield.png",
+     "sha256": "41a2ed5d84d391dda06bff739475cf9189fbc887865b59a74d53bf1b10743d00",
+     "size": 5321
+    },
+    {
+     "path": "dungeon/img/skeleton_01.png",
+     "sha256": "ef4a57a8e8ffe13ebe6f9a2ca9fcd03ef7ed0c9680ebd1f10f45cc8ad07a082f",
+     "size": 5461
+    },
+    {
+     "path": "dungeon/img/skeleton_02.png",
+     "sha256": "cc3d941e1cff20a766985354e299c80f965b4179fb8f3c8507f511f92984e9be",
+     "size": 4654
+    },
+    {
+     "path": "dungeon/img/skeleton_03.png",
+     "sha256": "ba7ab7f449939c49083f23c6a47e91be56f259ec48c9d1057dee03a19e655202",
+     "size": 4838
+    },
+    {
+     "path": "dungeon/img/skeleton_04.png",
+     "sha256": "860761b0dbed173b31c22dc56739e532c7fa03f58a72933c6d36d40f434f6845",
+     "size": 5027
+    },
+    {
+     "path": "dungeon/img/snake_01.png",
+     "sha256": "e6957509702b8636b52de6f47af1292510ad72ddc1c9fd495cc2d0d89c26ef97",
+     "size": 6031
+    },
+    {
+     "path": "dungeon/img/spider_01.png",
+     "sha256": "767423b0feeb4754f4aafdddef2e479055efafbeac71f42d07c71825fa81807d",
+     "size": 6894
+    },
+    {
+     "path": "dungeon/img/spider_02.png",
+     "sha256": "8feb3cb211f1a95cc36857f4962be3c0a988943f5d8c6b58fd1ff1074302b6a8",
+     "size": 6873
+    },
+    {
+     "path": "dungeon/index.html",
+     "sha256": "5f7d37d55521383d85420ef031de9ff94cc0338c2c5f1bca619b284a5f9285e9",
+     "size": 140900
     }
    ]
   }
