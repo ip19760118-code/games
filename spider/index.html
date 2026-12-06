@@ -78,7 +78,10 @@ body.bk5fail[data-back="5"] .bf{background-image:repeating-linear-gradient(45deg
 .ver{text-align:center;font-size:9px;opacity:.4;margin-top:4px;font-family:monospace;letter-spacing:1px}
 body.zen .header,body.zen .hud,body.zen .bar,body.zen .actions,body.zen .status,body.zen .ver{display:none!important}
 body.zen{padding:2px}
-body.zen .wrap{padding:4px;border-radius:10px}
+body.zen .wrap{padding:3px;border-radius:10px}
+/* v2.3: в режиме поля карты прижаты к верхнему краю и сближены втрое, ряд центрируется по горизонтали */
+body.zen .board{padding:2px 6px;align-items:flex-start}
+body.zen .boardWrap{border-radius:9px}
 .zenDeck{display:none;position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:9500;width:54px;height:66px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(6,20,14,.74);backdrop-filter:blur(5px);align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.6);padding:0}
 body.zen .zenDeck{display:flex}
 .zenDeck:active{transform:scale(.94)}
@@ -117,7 +120,6 @@ body.zen.gameover .zenMenu{display:flex}
 .mode-btn b{display:block;font-size:14px}
 .mode-btn small{font-size:11.5px;opacity:.75}
 .mode-btn.primary{border-color:var(--accent);background:rgba(124,255,196,.1)}
-/* v2.2: масти в меню — чёрные/красные на светлой мини-карте ВО ВСЕХ средах (браузер, ПК, оболочки) */
 .mode-btn .icon{flex:0 0 auto;background:linear-gradient(160deg,#fffef8,#e9e2cf);border:1px solid #b9ae95;border-radius:8px;padding:5px 7px;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;gap:1px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .mode-btn .icon .su{font-family:'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans','Segoe UI',sans-serif;font-weight:700;color:#16181c;line-height:1}
 .mode-btn .icon .su.red{color:#c62828}
@@ -159,7 +161,7 @@ body.zen.gameover .zenMenu{display:flex}
 <button class="btn icon" id="shareBtn" aria-label="Скинуть ссылку на игру" title="Скинуть ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button>
 </div>
 <div class="status" id="statusEl">Выбери сложность</div>
-<div class="ver" id="verTag">v2.2</div>
+<div class="ver" id="verTag">v2.3</div>
 </div>
 <button class="zenDeck" id="zenDeck" aria-label="Раздать из колоды" title="Раздать из колоды"><span class="mini bf"></span><span class="cnt" id="zenCnt">5</span></button>
 <button class="zenUndo" id="zenUndo" aria-label="Отменить ход" title="Отменить ход"><span class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9h10.5a5 5 0 0 1 0 10H9"/><polyline points="8.5 5 4.5 9 8.5 13"/></svg></span><span class="cnt" id="zenUndoCnt">0</span></button>
@@ -167,7 +169,7 @@ body.zen.gameover .zenMenu{display:flex}
 <canvas id="fx" class="fxlayer"></canvas>
 <div class="overlay" id="menuOverlay"><div class="cardbox">
 <div class="mhdr"><button class="hbtn" id="menuHubBtn">← В меню игр</button></div>
-<h2>🕷 Паук <span style="font-size:11px;opacity:.6;font-family:monospace" id="verTag2">v2.2</span></h2>
+<h2>🕷 Паук <span style="font-size:11px;opacity:.6;font-family:monospace" id="verTag2">v2.3</span></h2>
 <div class="sub">Собери 8 последовательностей от Короля до Туза одной масти</div>
 <div class="mode-choice">
 <button class="mode-btn primary" data-suits="1"><div class="icon"><span class="su">♠&#xFE0E;</span></div><div><b>1 масть · лёгкий</b><small>Все пики — для освоения</small></div></button>
@@ -183,7 +185,7 @@ body.zen.gameover .zenMenu{display:flex}
 <div class="srow"><label>Рубашка карт</label><select id="backSel"><option value="1">Классическая</option><option value="2">Красный узор</option><option value="3">Зелёное сукно</option><option value="4">Фиолетовая волна</option><option value="5">Золотая вязь</option></select></div>
 <div class="srow"><label>Раскладка</label><select id="leftSel"><option value="0">Резерв справа</option><option value="1">Резерв слева (левша)</option></select></div>
 <div class="btns"><button class="btn primary" id="setClose">Готово</button></div>
-<div class="note" style="margin-top:10px">Очки: старт 500, −1 за ход, +100 за собранную последовательность. При повороте экрана карты не увеличиваются — растут промежутки. Поле двигается: удерживай пустое место и тяни ⇔. <b>На телефоне в горизонтальном положении панели убираются автоматически</b> — остаётся поле, <b>колода справа внизу</b> и <b>↩️ отмена хода слева внизу</b> (симметрично колоде, на значке — сколько ходов можно откатить); после победы над отменой появляется 🏠 для выхода в меню. Перетаскивание ведётся одним пальцем. 🔊 в шапке глушит весь звук.</div>
+<div class="note" style="margin-top:10px">Очки: старт 500, −1 за ход, +100 за собранную последовательность. Поле двигается: удерживай пустое место и тяни ⇔. <b>На телефоне в горизонтальном положении панели убираются автоматически</b>: ряды карт сближены <b>втрое</b> и стоят <b>по центру у верхнего края</b>, внизу — <b>колода справа</b> и <b>↩️ отмена слева</b> (на значке — сколько ходов можно откатить); после победы над отменой появляется 🏠 для выхода в меню. Перетаскивание ведётся одним пальцем. 🔊 в шапке глушит весь звук.</div>
 </div></div>
 <div class="overlay" id="statsOverlay"><div class="cardbox"><h2>📊 Статистика</h2>
 <div class="stat-row"><span>Партий сыграно</span><b id="stG">0</b></div>
@@ -195,17 +197,15 @@ body.zen.gameover .zenMenu{display:flex}
 <div class="btns"><button class="btn" id="stReset">Сбросить</button><button class="btn primary" id="stClose">Закрыть</button></div>
 </div></div>
 <div class="overlay" id="rulesOverlay"><div class="cardbox"><h2>📖 Правила</h2>
-<div class="note">• Две колоды — 104 карты. Цель: собрать <b>8 последовательностей К→А одной масти</b>; готовая последовательность сама улетает в «дом».<br>• Расклад: 10 столбцов (4 по 6 и 6 по 5 карт), верхняя открыта. Резерв — 5 раздач по 10 карт.<br>• Карту кладут на карту <b>на ранг старше</b> — масть не важна.<br>• Группой двигают только <b>одномастную непрерывную</b> последовательность.<br>• На пустой столбец — любую карту или одномастную группу.<br>• Освободившаяся закрытая карта переворачивается сама.<br>• Раздача — по карте в каждый столбец, <b>только без пустых столбцов</b>.<br>• Управление: тап — выделить, тап по столбцу — перенести; двойной тап по карте — лучший ход; перетаскивание — карта в руке следует за пальцем и возвращается, если не подошла. <b>Веди одним пальцем</b>.<br>• Поле шире экрана: <b>удерживай пустое место и тяни</b> ⇔.<br>• <b>Горизонтальный поворот телефона</b> — режим поля: панели скрываются сами, раздача — колодой справа внизу, <b>отмена хода — значком ↩️ слева внизу</b> (число на значке = доступные откаты), выход в меню после победы — 🏠 над отменой.<br>• Победа: салют идёт до новой партии или выхода в меню; «🏠 Меню паука» гасит салют и открывает выбор сложности.<br>• «↩️ Отмена» — вернуть ход (штраф очков), «💡 Подсказка» — подсветить лучший ход.</div>
+<div class="note">• Две колоды — 104 карты. Цель: собрать <b>8 последовательностей К→А одной масти</b>; готовая последовательность сама улетает в «дом».<br>• Расклад: 10 столбцов (4 по 6 и 6 по 5 карт), верхняя открыта. Резерв — 5 раздач по 10 карт.<br>• Карту кладут на карту <b>на ранг старше</b> — масть не важна.<br>• Группой двигают только <b>одномастную непрерывную</b> последовательность.<br>• На пустой столбец — любую карту или одномастную группу.<br>• Освободившаяся закрытая карта переворачивается сама.<br>• Раздача — по карте в каждый столбец, <b>только без пустых столбцов</b>.<br>• Управление: тап — выделить, тап по столбцу — перенести; двойной тап по карте — лучший ход; перетаскивание — карта в руке следует за пальцем и возвращается, если не подошла. <b>Веди одним пальцем</b>.<br>• Поле шире экрана: <b>удерживай пустое место и тяни</b> ⇔.<br>• <b>Горизонтальный поворот телефона</b> — режим поля: панели скрываются сами, расстояние между столбцами уменьшается <b>в 3 раза</b>, ряд центрируется <b>у верхнего края</b>; раздача — колодой справа внизу, <b>отмена хода — значком ↩️ слева внизу</b>, выход в меню после победы — 🏠 над отменой.<br>• Победа: салют идёт до новой партии или выхода в меню; «🏠 Меню паука» гасит салют и открывает выбор сложности.<br>• «↩️ Отмена» — вернуть ход (штраф очков), «💡 Подсказка» — подсветить лучший ход.</div>
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div>
 </div></div>
 <div class="overlay" id="confirmOverlay"><div class="cardbox"><h2 id="cfTitle">❓ Подтверждение</h2><div class="sub" id="cfMsg"></div><div class="btns"><button class="btn" id="cfNo">Отмена</button><button class="btn primary" id="cfYes">Да</button></div></div></div>
 <div class="overlay" id="endOverlay"><div class="cardbox"><h2 id="endTitle">🏆</h2><div class="sub" id="endSub"></div><div class="btns" id="endBtns"></div></div></div>
 <script>
-const VER='2.2',COLS=10,RANKS=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const VER='2.3',COLS=10,RANKS=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const SUITS={s:{ch:'♠',red:false},h:{ch:'♥',red:true},d:{ch:'♦',red:true},c:{ch:'♣',red:false}};
 const $=id=>document.getElementById(id);
-/* v2.2: гасим [Intervention] от cancelable=false touchmove — событие не доходит до document-листенеров,
-   которым всё равно нельзя preventDefault; прокрутка и защита pull-to-refresh не затрагиваются. */
 (function(){
 function guard(e){if(e.cancelable===false)e.stopPropagation()}
 try{window.addEventListener('touchmove',guard,{capture:true,passive:true});document.addEventListener('touchmove',guard,{capture:true,passive:true})}catch(e){}
@@ -239,7 +239,7 @@ function setZen(on,silent){
 if(zen===on)return;
 zen=on;document.body.classList.toggle('zen',zen);
 setTimeout(()=>{layout();render()},70);
-if(!silent)toast(zen?'Режим поля · 🂠 справа · ↩️ слева · поверни вертикально — вернутся кнопки':'Панели возвращены');
+if(!silent)toast(zen?'Режим поля · ряд вверху · 🂠 справа · ↩️ слева':'Панели возвращены');
 trk('game_zen',{game_name:'spider',on:zen?1:0,auto:autoZenWanted()?1:0});
 }
 function applyOrientation(){
@@ -516,6 +516,8 @@ const fit=Math.floor((basis-12-(COLS-1)*6)/COLS);
 CW=Math.max(54,Math.min(88,fit));CH=Math.round(CW*1.42);
 const spare=Math.floor((wrapW-12-COLS*CW)/(COLS-1));
 GAP=Math.max(6,Math.min(30,spare));
+/* v2.3: режим поля — расстояние между столбцами втрое меньше */
+if(zen)GAP=Math.max(2,Math.round(GAP/3));
 const rs=document.documentElement.style;rs.setProperty('--cw',CW+'px');rs.setProperty('--gap',GAP+'px');rs.setProperty('--pipk',String(SUIT_K));
 }
 function cardHTML(c){const s=SUITS[c.s].ch;return '<span class="cn tl">'+RANKS[c.r]+s+'</span><span class="pip">'+s+'</span><span class="cn br">'+RANKS[c.r]+s+'</span>'}
@@ -551,7 +553,7 @@ const el=board.children[i],c=cols[i];
 el.className='col'+(c.length?'':' empty');
 let gapD=Math.round(CW*.22),gapU=Math.round(CW*.38);
 const nDown=c.filter(x=>!x.u).length,nUp=c.length-nDown;
-const need=nDown*gapD+Math.max(0,nUp-1)*gapU+CH,avail=bh-12;
+const need=nDown*gapD+Math.max(0,nUp-1)*gapU+CH,avail=bh-(zen?6:12);
 if(need>avail&&need>CH){const k=Math.max(.2,(avail-CH)/(need-CH));gapD=Math.max(4,Math.round(gapD*k));gapU=Math.max(9,Math.round(gapU*k))}
 colGap[i]=gapU;
 let html='',y=0;
