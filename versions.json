@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T06:03:30.951Z",
+ "generatedAt": "2026-12-06T06:44:15.488Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.54",
@@ -385,7 +385,7 @@
    ]
   },
   "solitaire": {
-   "version": "2.24",
+   "version": "2.25",
    "online": false,
    "addedAt": "2026-10-01",
    "files": [
@@ -416,8 +416,8 @@
     },
     {
      "path": "solitaire/index.html",
-     "sha256": "f78230f19423dd8f9428ebbdafdc4a2b4f321c6b36ea735ceb1d2ae94afb9dbb",
-     "size": 84914
+     "sha256": "8480da62c6cfa10650ecbb1a0b32143b503799917188777c7220cba04168c642",
+     "size": 86154
     }
    ]
   },
