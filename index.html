@@ -95,7 +95,7 @@
 
       <button class="download-btn" id="downloadBtn">📥 Приложение для ПК и Android</button>
 
-      <p class="hub-desc" id="hubDesc">Аркады, головоломки, классика и онлайн‑партии — всё в одном центре. В браузере и мессенджерах игры запускаются без установки: нажми и играй. Для ПК есть приложение Windows: оно устанавливается один раз, хранит игры на устройстве (работают офлайн) и само обновляет контент. Для Android — лёгкое приложение с офлайн-играми. Ссылки на установщики — в кнопке выше: скопируй или отправь другу, открой в браузере и скачай. Список игр умный: любимые игры поднимаются наверх сами, новинки неделю помечены значком NEW. Новые игры добавляются регулярно.</p>
+      <p class="hub-desc" id="hubDesc">Аркады, головоломки, классика и онлайн‑партии — всё в одном центре. В браузере и мессенджерах игры запускаются без установки: нажми и играй. Для ПК есть приложение Windows: оно устанавливается один раз, хранит игры на устройстве (работают офлайн) и само обновляет контент. Для Android — лёгкое приложение с офлайн-играми. Ссылки на установщики — в кнопке выше: скопируй или отправь другу, открой в браузере и скачай. Список игр умный: новинки сами поднимаются наверх, любимые игры держатся выше остальных, а недели без запуска опускают игру вниз. Новинки неделю помечены значком NEW. Новые игры добавляются регулярно.</p>
 
       <div id="gamesList">
         <button class="game-btn" data-game="trend-catch" id="trendCatchBtn"><span class="game-emoji">📈</span><span class="game-text"><b>Trend Catch</b><small>Лови тренды интернета и избегай инфошум</small></span></button>
@@ -119,11 +119,12 @@
         <button class="game-btn" data-game="tictactoe" id="tictactoeBtn"><span class="game-emoji">❌</span><span class="game-text"><b>Крестики-нолики <span class="tag-online">ONLINE</span></b><small>Игра с ИИ или с другом онлайн</small></span></button>
         <button class="game-btn" data-game="findpair" id="findpairBtn"><span class="game-emoji">🎴</span><span class="game-text"><b>Найди пару</b><small>Тренировка памяти: запомни картинки и собери все пары</small></span></button>
         <button class="game-btn" data-game="spider" id="spiderBtn"><span class="game-emoji">🕷</span><span class="game-text"><b>Паук</b><small>Пасьянс: 104 карты, 1–4 масти, отмена и подсказки</small></span></button>
+        <button class="game-btn" data-game="dungeon" id="dungeonBtn"><span class="game-emoji">🕯</span><span class="game-text"><b>Подземелье Сапёра</b><small>Рогалик-сапёр: копай, обходи опасности, собирай монеты</small></span></button>
         <button class="game-btn disabled" disabled><span class="game-emoji">🚧</span><span class="game-text"><b>Скоро</b><small>Здесь появится новая игра</small></span></button>
       </div>
 
       <p class="hub-foot">Новые игры появляются здесь регулярно</p>
-      <p class="hub-ver" id="hubVer">hub v3.54 · <span class="plat" id="platTag">web</span></p>
+      <p class="hub-ver" id="hubVer">hub v3.55 · <span class="plat" id="platTag">web</span></p>
     </div>
   </div>
 
@@ -173,7 +174,7 @@
   </div>
 
   <script>
-    const HUB_VER = '3.54';
+    const HUB_VER = '3.55';
     const WIN_EXE_URL = 'https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr-Setup.exe';
     const APK_URL = 'https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr.apk';
     const WIN_EXE_MIRROR = 'https://igrovoj-centr-mirror.ru/IgrovojCentr-Setup.exe';
@@ -204,7 +205,7 @@
         var ov = document.getElementById('dlOverlay'); if (ov) { ov.classList.remove('show'); ov.style.display = 'none'; }
         var sub = document.getElementById('hubSubtitle'); if (sub) sub.textContent = 'Мини-игры ВКонтакте';
         var desc = document.getElementById('hubDesc');
-        if (desc) desc.textContent = 'Аркады, головоломки, классика и онлайн‑партии — всё в одном центре. Нажми на игру и играй прямо здесь, без установки. Список игр умный: любимые игры поднимаются наверх сами, новинки неделю помечены значком NEW. Новые игры добавляются регулярно.';
+        if (desc) desc.textContent = 'Аркады, головоломки, классика и онлайн‑партии — всё в одном центре. Нажми на игру и играй прямо здесь, без установки. Список игр умный: новинки сами поднимаются наверх, любимые игры держатся выше остальных. Новинки неделю помечены значком NEW. Новые игры добавляются регулярно.';
         var og = document.querySelector('meta[property="og:description"]');
         if (og) og.setAttribute('content', 'Мини-игры ВКонтакте: выбирай, играй и делись рекордами с друзьями.');
       } catch(e) {}
@@ -243,6 +244,12 @@
 
     const SORT_KEY = 'hub_sort_stats';
     const HALF_LIFE_DAYS = 30;
+    /* v3.55: новинка сама всплывает наверх и тонет по мере игры в другие игры. */
+    const NEW_BOOST = 40;
+    const NEW_HALF_LIFE_DAYS = 1.5;
+    const NEW_WINDOW_DAYS = 7;
+    var MANIFEST_ADDED = {};
+    var CURATOR_ORDER = null;
 
     function loadSortStats(){ try { return JSON.parse(localStorage.getItem(SORT_KEY)) || {}; } catch(e){ return {}; } }
     function saveSortStats(s){ try { localStorage.setItem(SORT_KEY, JSON.stringify(s)); } catch(e){} }
@@ -260,13 +267,22 @@
       const days = (Date.now() - (e.t || 0)) / 86400000;
       return e.n * Math.pow(0.5, days / HALF_LIFE_DAYS);
     }
+    function freshnessOf(id){
+      const t = MANIFEST_ADDED[id];
+      if (!t) return 0;
+      const age = (Date.now() - t) / 86400000;
+      if (!(age >= 0) || age > NEW_WINDOW_DAYS) return 0;
+      return NEW_BOOST * Math.pow(0.5, age / NEW_HALF_LIFE_DAYS);
+    }
     function applySmartSort(){
       const list = document.getElementById('gamesList');
       if (!list) return;
+      if (!CURATOR_ORDER) CURATOR_ORDER = Array.prototype.slice.call(list.children);
       const stats = loadSortStats();
-      const items = Array.prototype.slice.call(list.children).map(function(el, i){
+      const items = CURATOR_ORDER.map(function(el, i){
         const key = el.getAttribute('data-game') || '';
-        return { el: el, orig: i, score: scoreOf(stats[key]) };
+        const soon = !key || el.classList.contains('disabled');
+        return { el: el, orig: i, score: soon ? -1 : scoreOf(stats[key]) + freshnessOf(key) };
       });
       items.sort(function(a, b){
         if (b.score !== a.score) return b.score - a.score;
@@ -306,6 +322,12 @@
             }
           }
         });
+        MANIFEST_ADDED = {};
+        Object.keys(games).forEach(function(id){
+          const t = new Date(games[id].addedAt || 0).getTime();
+          if (isFinite(t) && t > 0) MANIFEST_ADDED[id] = t;
+        });
+        applySmartSort();
       }
       function asJson(r){
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -356,7 +378,7 @@
       try {
         if (navigator.connection && navigator.connection.saveData) return;
         setTimeout(function(){
-          ['chess','seabattle','durak','poker','tetris','tictactoe','findpair','spider'].forEach(function(g){
+          ['chess','seabattle','durak','poker','tetris','tictactoe','findpair','spider','dungeon'].forEach(function(g){
             var l = document.createElement('link');
             l.rel = 'prefetch';
             l.href = './' + g + '/';
@@ -376,6 +398,7 @@
       'minesweeper': './minesweeper/', 'mines': './minesweeper/',
       'crystals': './crystals/', 'solitaire': './solitaire/',
       'spider': './spider/', 'паук': './spider/', 'spider_solitaire': './spider/',
+      'dungeon': './dungeon/', 'подземелье': './dungeon/', 'dungeon_sweeper': './dungeon/',
       'seabattle': './seabattle/', 'mahjong': './mahjong/',
       'tetris': './tetris/', 'tetris_classic': './tetris/',
       'pyatnashki': './pyatnashki/', '15': './pyatnashki/', 'fifteen': './pyatnashki/',
@@ -404,6 +427,7 @@
     document.getElementById('tictactoeBtn').addEventListener('click', () => openGame('./tictactoe/', 'tictactoe'));
     document.getElementById('findpairBtn').addEventListener('click', () => openGame('./findpair/', 'findpair'));
     document.getElementById('spiderBtn').addEventListener('click', () => openGame('./spider/', 'spider'));
+    document.getElementById('dungeonBtn').addEventListener('click', () => openGame('./dungeon/', 'dungeon'));
 
     document.getElementById('hubVer').innerHTML = 'hub v' + HUB_VER + ' · <span class="plat">' + Platform.name + '</span>';
 
