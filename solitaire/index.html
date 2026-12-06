@@ -55,6 +55,7 @@ body.bk5ok .card.back[data-back="5"]{background-image:url("img/back5.png"),linea
 .btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--text);padding:8px 14px;border-radius:30px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
 .btn.primary{background:linear-gradient(135deg,#7cffc4,#33d6ff);color:#061019;border:none}
 .btn:disabled{opacity:.4;cursor:default}
+.btn.danger{border-color:rgba(255,107,107,.5);color:#ffb3b3}
 .ver{text-align:center;font-size:10px;opacity:.45;margin-top:6px;font-family:monospace;letter-spacing:1px}
 body.zen{align-items:center;padding:2px;padding-top:calc(2px + env(safe-area-inset-top));padding-bottom:calc(2px + env(safe-area-inset-bottom))}
 body.zen .wrap{padding:4px;border-radius:10px;max-width:none}
@@ -63,6 +64,7 @@ body.zen .table{border-radius:10px}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
 .overlay.show{display:flex}
 #endOverlay{background:rgba(0,0,0,.5);backdrop-filter:blur(3px)}
+#confirmOverlay{z-index:140}
 .cardbox{background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:22px;max-width:420px;width:100%;text-align:center;max-height:88vh;overflow-y:auto;color:var(--text);scrollbar-width:thin;scrollbar-color:var(--accent) rgba(0,0,0,.35)}
 .cardbox::-webkit-scrollbar{width:9px}
 .cardbox::-webkit-scrollbar-track{background:rgba(0,0,0,.35);border-radius:9px}
@@ -161,7 +163,7 @@ body.zen .table{border-radius:10px}
 </div>
 <div class="actions"><button class="btn" id="newBtn">🔄 Новая</button><button class="btn" id="hintBtn">💡 Подсказка (5)</button><button class="btn" id="undoBtn">↩️ Отмена</button><button class="btn" id="autoBtn" style="display:none">⚡ Автодоводка</button><button class="btn" id="giveBtn">🏳️ Сдаться</button></div>
 <div class="actions"><button class="btn" id="shareLinkBtn">📤 Скинуть ссылку на игру</button></div>
-<div class="ver" id="verTag">v2.24</div>
+<div class="ver" id="verTag">v2.25</div>
 </div>
 <canvas id="fx" class="fxlayer"></canvas>
 <div class="overlay" id="setOverlay"><div class="cardbox"><h2>⚙️ Настройки</h2>
@@ -180,15 +182,16 @@ body.zen .table{border-radius:10px}
 <div class="stat-row"><span>Серия побед / рекорд серии</span><b id="stStreak">0 / 0</b></div>
 <div class="stat-row"><span>Лучшее время</span><b id="stTime">—</b></div>
 <div class="stat-row"><span>Лучший счёт</span><b id="stScore">—</b></div>
-<div class="btns"><button class="btn" id="stReset">Сбросить</button><button class="btn primary" id="setClose">Готово</button></div>
+<div class="btns"><button class="btn danger" id="stReset">🗑 Сбросить статистику</button><button class="btn primary" id="setClose">Готово</button></div>
 <div class="note"><b>Как считается статистика:</b> победа — все 4 дома собраны; поражение — 💀 тупик (нет полезных ходов), «🏳️ Сдаться» или брошенная партия («🔄 Новая» / выход в хаб после первого хода). Каждая партия учитывается ровно один раз; «↩️ Отмена» из тупика возвращает партию в игру и снимает поражение.<br><br>Подсказки: 5 / 3 / 1 на партию. «Помощь при разборе»: каждый ход / через ход / через два хода / без помощи. Рубашки: свои картинки клади в img/back1.png … img/back5.png (PNG/WEBP, ~300×420); под загруженной картинкой — чистый слегка жёлтый лист, без файлов работает цветной узор.<br><b>Размеры по платформам:</b> Android/телефон — без изменений; <b>приложение ПК — карты на 15% меньше</b> и ряд гарантированно влезает в поле; смартфон горизонтально — режим поля (карты +15%, узкие промежутки, только доска).<br>🔊 в шапке глушит весь звук сразу.</div>
 </div></div>
+<div class="overlay" id="confirmOverlay"><div class="cardbox"><h2 id="cfTitle">❓ Подтверждение</h2><div class="note" id="cfMsg" style="text-align:center;font-size:13px;opacity:.85"></div><div class="btns"><button class="btn" id="cfNo">Отмена</button><button class="btn primary" id="cfYes">Да</button></div></div></div>
 <div class="overlay" id="endOverlay"><div class="endStack"><div class="skeleBar" id="skeleBar"></div><div class="cardbox"><h2 id="endTitle"></h2><div class="note" id="endSub" style="text-align:center"></div><div class="btns" id="endBtns"></div></div></div></div>
 <div class="overlay" id="rulesOverlay"><div class="cardbox"><h2>📖 Правила</h2>
 <div class="note">• Цель — собрать 4 дома по мастям от туза до короля.<br>• В колоннах кладём по убыванию, чередуя цвета; на пустую колонну — только король.<br>• Из колоды берём по 1 или 3 карты; пустая колода перезаряжается сбросом (на «Сложном» — 1 раз).<br>• Управление: тяни карту/стопку целиком; неверный бросок вернёт её; ИЛИ тап = выбрать, тап = ход.<br>• 💡 Подсказки: Новичок 5, Среднее 3, Сложное 1.<br>• 😵 Когда полезных ходов не останется (и цикл колоды исчерпан) — партия сразу считается проигранной и попадает в статистику; «↩️ Отмена хода» возвращает её в игру и снимает поражение.<br>• 🏳️ «Сдаться» и брошенная партия («🔄 Новая» или выход в хаб после первого хода) — тоже поражение в статистике.<br>• 🎆 <b>Победа:</b> салют с хлопками поверх окна + фанфары; идёт до новой партии или выхода в меню.<br>• 💀 <b>Проигрыш:</b> на окне финала танцуют три объёмных скелетика под грустную мелодию; средний — шаман с маской и посохом. Победная и проигрышная музыка никогда не звучат вместе.<br>• 🧩 Расклады решаемые; помощь настраивается в ⚙️ (вплоть до полного отключения).<br>• 🎨 Скины поля и рубашки карт выбираются в ⚙️; финальные эффекты отключаются там же.<br>• ⚡ Автодоводка появится, когда колода и сброс пусты и все карты открыты.<br>• 🖥 <b>Приложение ПК</b>: карты уменьшены на 15%, все 7 колонок и ряд домов помещаются внутри сукна без выхода за края.<br>• 📱 <b>Смартфон горизонтально</b> — режим поля: кнопки скрываются сами, карты чуть крупнее, промежутки узкие; вертикально размеры прежние. На ПК режим поля включается кнопкой ⛶.<br>• В мессенджере кнопка «Назад» закрывает окна и возвращает в хаб.</div>
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
 <script>
-var VER='2.24';
+var VER='2.25';
 var SUITS=['♠','♥','♦','♣'];
 var DIFFS={easy:{draw:1,redeal:9999,hints:5,name:'Новичок'},medium:{draw:3,redeal:9999,hints:3,name:'Среднее'},hard:{draw:3,redeal:1,hints:1,name:'Сложное'}};
 var zen=false;
@@ -208,8 +211,13 @@ function setZen(on,silent){
  trackEvent('game_zen',{game_name:'solitaire',on:zen?1:0,auto:autoZenWanted()?1:0});
 }
 function applyOrientation(){var want=autoZenWanted();if(want!==zen)setZen(want,true);}
+/* v2.25: свой confirm-оверлей — window.confirm мёртв в WebView Android */
+var confirmResolver=null;
+function askConfirm(msg,title){return new Promise(function(res){confirmResolver=res;$('cfMsg').textContent=msg;$('cfTitle').textContent=title||'❓ Подтверждение';$('confirmOverlay').classList.add('show');});}
+function resolveConfirm(v){var r=confirmResolver;confirmResolver=null;$('confirmOverlay').classList.remove('show');if(r)r(!!v);}
 function backHandler(){
  try{
+  if($('confirmOverlay').classList.contains('show')){resolveConfirm(false);return;}
   if($('setOverlay').classList.contains('show')){$('setOverlay').classList.remove('show');return;}
   if($('rulesOverlay').classList.contains('show')){$('rulesOverlay').classList.remove('show');return;}
   if($('endOverlay').classList.contains('show')){$('endOverlay').classList.remove('show');skeleStop();stopLoseMusic();return;}
@@ -232,9 +240,6 @@ function saveSet(){lsSet('sol_set',JSON.stringify(set));}
 var ST=Object.assign({games:0,wins:0,losses:0,streak:0,bestStreak:0,bestTime:null,bestScore:0},JSON.parse(lsGet('sol_stats','{}')));
 if(typeof ST.losses!=='number'||!isFinite(ST.losses))ST.losses=Math.max(0,(ST.games||0)-(ST.wins||0));
 function saveST(){lsSet('sol_stats',JSON.stringify(ST));}
-/* v2.24: результат партии учитывается РОВНО ОДИН РАЗ (G.res).
-   Раньше тупик и брошенная партия не попадали в статистику вовсе:
-   games рос только на победе и на «Сдаться» → «все победы, 1 поражение». */
 function recordResult(kind){
  if(!G||G.res)return;
  G.res=kind;G.resSnap={streak:ST.streak||0};
@@ -912,7 +917,19 @@ $('backSel').onchange=function(e){set.back=parseInt(e.target.value)||1;saveSet()
 $('voiceChk').onchange=function(e){set.voice=e.target.checked;saveSet();if(set.voice)say('Озвучка включена');};
 $('fxChk').onchange=function(e){set.fx=!!e.target.checked;saveSet();if(!set.fx){skeleStop();stopCelebrate();}trackEvent('settings_change',{game_name:'solitaire',setting:'fx',value:set.fx});};
 $('volSlider').oninput=function(e){set.vol=e.target.value/100;$('volV').textContent=e.target.value+'%';saveSet();ensureAudio();};
-$('stReset').onclick=function(){if(confirm('Сбросить статистику?')){ST={games:0,wins:0,losses:0,streak:0,bestStreak:0,bestTime:null,bestScore:0};saveST();showStats();}};
+/* v2.25: сброс статистики через свой оверлей (confirm в WebView не работает) */
+$('stReset').onclick=async function(){
+ ensureAudio();
+ var ok=await askConfirm('Обнулить игры, победы, поражения, серии и рекорды? Действие необратимо.','🗑 Сбросить статистику?');
+ if(!ok)return;
+ ST={games:0,wins:0,losses:0,streak:0,bestStreak:0,bestTime:null,bestScore:0};
+ saveST();showStats();
+ if(G){G.res=null;G.resSnap=null;}
+ sFlip();toast('Статистика сброшена');
+ trackEvent('stats_reset',{game_name:'solitaire'});
+};
+$('cfYes').onclick=function(){resolveConfirm(true);};
+$('cfNo').onclick=function(){resolveConfirm(false);};
 $('rulesBtn').onclick=function(){$('rulesOverlay').classList.add('show');};
 $('rulesClose').onclick=function(){$('rulesOverlay').classList.remove('show');};
 $('hubBtn').onclick=function(){goToHub();};
