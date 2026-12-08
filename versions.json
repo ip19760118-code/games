@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T16:53:36.747Z",
+ "generatedAt": "2026-12-08T16:55:39.082Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.55",
@@ -560,7 +560,7 @@
    ]
   },
   "dungeon": {
-   "version": "1.2",
+   "version": "1.10",
    "online": false,
    "addedAt": "2026-12-06",
    "files": [
@@ -1071,43 +1071,8 @@
     },
     {
      "path": "dungeon/index.html",
-     "sha256": "9f4813144154544bb65f533180678e40a25aaa6e69df11b1d51cd2d3b445dacc",
-     "size": 142637
-    },
-    {
-     "path": "dungeon/Qwen_html_20261208_9b50xoyfq.html",
-     "sha256": "24e2aa883018aef084faf18b2e7ae3fc31087d0221d66985c0c96d0b0adca13e",
-     "size": 148196
-    },
-    {
-     "path": "dungeon/Qwen_html_20261208_bndr0zj98.html",
-     "sha256": "90f310a9f8f9a87e1c63cb9309ed5f46ee8c1607f7691388f6985b074b1e9d58",
-     "size": 148791
-    },
-    {
-     "path": "dungeon/Qwen_html_20261208_c4djiqota.html",
-     "sha256": "f709e1c48ba10efd14b16c50d3762f131990e0d93aeb5ec8e0f1efc437e45918",
-     "size": 147418
-    },
-    {
-     "path": "dungeon/Qwen_html_20261208_k98u8s2wk.html",
-     "sha256": "f31078c338ba5ef8a9c8b72cf5f35ebccc008247c354f90b214ca8f7a4f5cc58",
-     "size": 145899
-    },
-    {
-     "path": "dungeon/Qwen_html_20261208_kubfj72ft.html",
-     "sha256": "23acfdd1ba46fba773da66e31303210ab8f04fe814a6633f2bf58e29dbfed1ea",
-     "size": 148572
-    },
-    {
-     "path": "dungeon/Qwen_html_20261208_lgecl4fgl.html",
      "sha256": "6aa8403028eaba811a35fa50d534e78ca116555ca7f6c552f55a2ac0c98c9535",
      "size": 149237
-    },
-    {
-     "path": "dungeon/Qwen_html_20261208_rluk2mv25.html",
-     "sha256": "b1e0cb7c8130e9ad7e77bc75354a7182aae36faf523e34efa854836b1026baae",
-     "size": 146154
     }
    ]
   }
