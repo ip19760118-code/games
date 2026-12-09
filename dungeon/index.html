@@ -49,7 +49,7 @@ body{background:radial-gradient(1200px 700px at 20% -10%,#2a1d10 0,transparent 6
 .stHead i{font-style:normal;font-family:monospace;font-size:10px;color:var(--sl)}
 .stRow{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:rgba(10,14,21,.55);border:1px solid rgba(139,152,168,.22);margin-bottom:8px}
 .stRow label{font-size:9.5px;letter-spacing:1px;color:var(--sl);text-transform:uppercase;min-width:66px}
-.stRow b{font-size:12.5px;color:var(--amber);min-width:26px;text-align:right;font-variant-numeric:tabular-nums}
+.stRow b{font-size:12.5px;color:var(--amber);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
 .stGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 .stGrid .btn{font-size:11.5px;padding:8px 6px}
 .stNote{font-size:10.5px;line-height:1.5;color:var(--pd);margin-top:10px;padding:8px 10px;border-radius:9px;background:rgba(92,230,92,.08);border:1px solid rgba(92,230,92,.28)}
@@ -90,7 +90,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:1px solid #150
 .card li b{color:var(--ex)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px;margin-bottom:15px}
 .stat{padding:9px 6px;border-radius:10px;background:rgba(10,14,21,.6);border:1px solid rgba(139,152,168,.22)}
-.stat u{display:block;font-style:normal;text-decoration:none;font-size:8.5px;letter-spacing:.9px;color:var(--sl);text-transform:uppercase;margin-bottom:3px}.stat b{font-family:Georgia,serif;font-size:18px;color:var(--amber)}
+.stat u{display:block;font-style:normal;text-decoration:none;font-size:8.5px;letter-spacing:.9px;color:var(--sl);text-transform:uppercase;margin-bottom:3px}.stat b{font-family:Georgia,serif;font-size:17px;color:var(--amber)}
 .row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.btn.big{font-size:14.5px;padding:11px 20px;border-radius:11px;font-family:Georgia,serif}
 .coinLine{margin-bottom:11px;font-size:12px;color:var(--pd)}
 #shopCoins{font-family:Georgia,serif;font-size:21px;color:var(--gold)}
@@ -154,8 +154,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:1px solid #150
 <div id="touchbar"><button id="tbHit" class="on">⚔ Ударить</button><button id="tbFlag">⚑ Поставить знак</button></div>
 </div>
 <div id="settings" class="hidden">
-<div class="stHead"><h3>НАСТРОЙКИ</h3><i id="stVer">v1.11</i><button class="btn sq" id="stClose">✕</button></div>
-<div class="stRow"><label for="diff">Сложность</label><select id="diff"><option value="easy">Лёгкая</option><option value="normal" selected>Обычная</option><option value="hard">Жёсткая</option></select></div>
+<div class="stHead"><h3>НАСТРОЙКИ</h3><i id="stVer">v1.13</i><button class="btn sq" id="stClose">✕</button></div>
+<div class="stRow"><label for="diff">Сложность</label><select id="diff"><option value="d1">Легко</option><option value="d2" selected>Обычно</option><option value="d3">Сложно</option><option value="d4">Жёстко</option><option value="d5">Беспредел</option></select><b id="diffPct">11%</b></div>
 <div class="stRow"><label for="speed">Скорость</label><input id="speed" type="range" min="2" max="14" step=".2" value="8"><b id="speedVal">8.0</b></div>
 <div class="stRow"><label>Звук</label><button class="btn on" id="btnSound" style="flex:1">🔊 Включён</button></div>
 <div class="stGrid">
@@ -164,10 +164,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:1px solid #150
 <button class="btn blood" id="btnRestart">↺ Заново этот ур</button>
 <button class="btn blood" id="btnWipe">🗑 Сброс до 1 ур</button>
 </div>
-<div class="stNote"><b>Спуск бесконечный.</b> Уровни не заканчиваются на 30-м: зал растёт до 80×15, плотность опасностей поднимается с каждым уровнем (до 22 % клеток), кладовых и стражей становится больше.<br><b>Прогресс сохраняется автоматически</b> — после обновления страницы спуск продолжится со следующего уровня.<br><b>🧱 Тайники</b> — раз в 2–3 уровня с 11-го, вскрыть только динамитом.<br><b>🚪 Сокровищница</b> — раз в 2–3 уровня с 4-го.</div>
+<div class="stNote"><b>Первый тап всегда безопасен:</b> под ним гарантированно нулевая клетка — опасности расступаются, и зона раскрывается сама.<br><b>Сложность</b> — доля клеток с опасностями: Легко 6 %, Обычно 11 %, Сложно 17 %, Жёстко 22 %, <b>Беспредел 26 %</b>. Смена пересобирает текущий уровень.<br><b>Спуск бесконечный:</b> зал растёт до 80×15, кладовых и стражей больше. Прогресс сохраняется автоматически.<br><b>🧱 Тайники</b> — раз в 2–3 уровня с 11-го (только динамит). <b>🚪 Сокровищница</b> — раз в 2–3 уровня с 4-го.</div>
 </div>
 <script>"use strict";
-var VER='1.11';
+var VER='1.13';
 var S=64,$=function(i){return document.getElementById(i)},SAVE_KEY="dungeon_sweeper_save_v9",SIG_KEY="dungeon_layouts_v1";
 (function(){
 function guard(e){if(e.cancelable===false)e.stopPropagation()}
@@ -468,14 +468,16 @@ var CR=[{n:"Летучая мышь",f:["bat_01","bat_02"],seq:[0,1],sp:.16},{n:
 var BONUS_TIME=15,FW_COLS=["#ffd24a","#ff5ea8","#5ce65c","#4aa8ff","#c084fc","#ff7a1a","#fff6e0","#ff3b5c"];
 var cv=$("cv"),ctx=cv.getContext("2d"),stage=$("stage"),elPan=$("panbar"),view={w:800,h:600},dpr=1,tile=54,grain=null,edgeG=null,panOn=false,STAR_C=null;
 var cam={x:0,y:0,tx:0,ty:0},panX=0,
-G={level:1,next:1,seed:1,runSeed:1,diff:"normal",speed:8,muted:0,hearts:3,maxHearts:3,shield:0,maxShield:3,pick:0,maxPick:3,dyn:0,maxDyn:3,maps:0,maxMaps:3,wpn:0,maxWpn:3,machete:0,amulet:0,coins:0,coinStart:0,dug:0,flags:0,keys:0,pickMode:0,dynMode:0,mapMode:0,state:"intro",flash:0,boom:0,shFlash:0,shake:0,t:0,boost:0,shopAt:3,bonusT:0,bonusCoins:0,nextShop:0,touchMode:"hit",joyT:0,dieT:0,fwT:0,banner:0,winBonus:0},
+G={level:1,next:1,seed:1,runSeed:1,diff:"d2",speed:8,muted:0,hearts:3,maxHearts:3,shield:0,maxShield:3,pick:0,maxPick:3,dyn:0,maxDyn:3,maps:0,maxMaps:3,wpn:0,maxWpn:3,machete:0,amulet:0,coins:0,coinStart:0,dug:0,flags:0,keys:0,firstDig:true,pickMode:0,dynMode:0,mapMode:0,state:"intro",flash:0,boom:0,shFlash:0,shake:0,t:0,boost:0,shopAt:3,bonusT:0,bonusCoins:0,nextShop:0,touchMode:"hit",joyT:0,dieT:0,fwT:0,banner:0,winBonus:0},
 pl={x:1.5,y:5.5,path:[],dest:null,mv:0,ang:Math.PI/2,bob:0,sq:0,st:0,trail:0,dir:"down",anim:null,animT:0,animDur:.6,rc:0,rcSide:1,soul:null,hist:[]},
 parts=[],flt=[],flyers=[],stars=[],fw=[],fwp=[],lootCells=[],lootDirty=true,tgCache=[],tgSig="";
 var room=null,saved=null,marker=null,lastT=null,ptr=null,holdT=0,held=0,pend=null,pendKill=null,swing=0,shopTopStock=[],shopBigStock=[],saveDirty=false,saveTimer=0,badgeSig={};
-var DIFF={easy:{d:.05,l:"Лёгкая"},normal:{d:.075,l:"Обычная"},hard:{d:.105,l:"Жёсткая"}},
-/* v1.11: зал растёт дальше 30-го уровня (до 80×15), плотность опасностей растёт с уровнем */
+/* v1.13: имена уровней сложности + Беспредел 26 % */
+var DIFF={d1:{d:.06,l:"Легко"},d2:{d:.11,l:"Обычно"},d3:{d:.17,l:"Сложно"},d4:{d:.22,l:"Жёстко"},d5:{d:.26,l:"Беспредел"}},
 pW=function(l){return Math.min(80,18+(l-1)*2)},pH=function(l){return l<10?9:l<20?11:l<30?13:15},
-densOf=function(l){return Math.min(.22,DIFF[G.diff].d*(1+Math.min(1.8,(l-1)*.04)))};
+densOf=function(l){return DIFF[G.diff]?DIFF[G.diff].d:.11};
+function diffMigrate(v){if(v==='easy')return'd1';if(v==='normal')return'd2';if(v==='hard')return'd3';return DIFF[v]?v:'d2'}
+function diffPct(){return Math.round(densOf(G.level)*100)+"%"}
 var I=function(x,y){return y*room.w+x},inb=function(x,y){return x>0&&y>0&&x<room.w-1&&y<room.h-1};
 function hasWeapon(){return G.machete||G.wpn>0}
 function markSave(){saveDirty=true}
@@ -496,6 +498,28 @@ function clues(o){for(var y=0;y<o.h;y++)for(var x=0;x<o.w;x++){var n=0;
 for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++){if(!a&&!b)continue;var nx=x+b,ny=y+a;if(nx<0||ny<0||nx>=o.w||ny>=o.h)continue;
 var j=ny*o.w+nx;if(o.hz[j]||o.sn[j])n++}
 o.clue[y*o.w+x]=n}}
+/* v1.13: гарантия нулевой клетки под стартовым тапом — опасности из 3×3 переносятся
+   на свободные клетки подальше, общее число опасностей (плотность) не меняется */
+function firstZero(tx,ty){
+if(!G.firstDig||!room||room.bonus)return;
+G.firstDig=false;
+var w=room.w,h=room.h,move=[],far=[],near=[],x,y,j;
+for(y=ty-1;y<=ty+1;y++)for(x=tx-1;x<=tx+1;x++){
+if(x<1||y<1||x>=w-1||y>=h-1)continue;
+j=y*w+x;if(room.hz[j])move.push(j)}
+if(!move.length){clues(room);markSave();return}
+for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){
+j=y*w+x;
+if(room.c[j]!=1||room.hz[j]||room.sn[j]||room.it[j]||room.fl[j]||room.vt[j])continue;
+if(Math.abs(x-tx)<=1&&Math.abs(y-ty)<=1)continue;
+(Math.max(Math.abs(x-tx),Math.abs(y-ty))>2?far:near).push(j)}
+var sh=function(a){for(var i=a.length-1;i>0;i--){var q=(Math.random()*(i+1))|0,t=a[i];a[i]=a[q];a[q]=t}return a};
+sh(far);sh(near);
+var cand=far.concat(near);
+for(var m=0;m<move.length&&m<cand.length;m++){
+var src=move[m],dst=cand[m];
+room.hz[src]=0;room.hz[dst]=1;room.kn[dst]=room.kn[src]}
+clues(room);markLoot();markSave()}
 function gen(level,seed){var pw=pW(level),ph=pH(level),w=pw+2,h=ph+2,r=rng32(seed>>>0),id=function(x,y){return y*w+x},o=blank(w,h),i,x,y;
 o.w=w;o.h=h;o.pw=pw;o.ph=ph;o.rooms=[];o.vaults=[];o.seed=seed;o.bonusUsed=0;o.needPick=0;o.needKey=0;o.needWpn=0;o.bonus=0;
 for(i=0;i<w*h;i++){x=i%w;y=(i/w)|0;o.c[i]=(x==0||y==0||x==w-1||y==h-1)?0:1;o.v[i]=(r()*5)|0}
@@ -611,7 +635,7 @@ if(schedHas("map",level,G.runSeed))take(1).forEach(function(j){o.it[j]=IT.MAP});
 if(schedHas("heart",level,G.runSeed))take(1).forEach(function(j){o.it[j]=IT.LIFE});
 if(schedHas("shield",level,G.runSeed))take(1).forEach(function(j){o.it[j]=IT.SHIELD});
 var hzC=[];for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){i=id(x,y);if(o.c[i]==1&&!o.it[i]&&Math.max(Math.abs(x-sp.x),Math.abs(y-sp.y))>2)hzC.push(i)}
-sh(hzC);var hc=Math.max(4,Math.round(hzC.length*densOf(level)*(.9+r()*.2)));for(var k2=0;k2<Math.min(hc,hzC.length);k2++){o.hz[hzC[k2]]=1;o.kn[hzC[k2]]=(r()*5)|0}
+sh(hzC);var hc=Math.max(4,Math.round(hzC.length*densOf(level)));for(var k2=0;k2<Math.min(hc,hzC.length);k2++){o.hz[hzC[k2]]=1;o.kn[hzC[k2]]=(r()*5)|0}
 var out2=[],inn=[];for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){i=id(x,y);if(o.c[i]!=1||o.hz[i]||o.it[i])continue;(inRoom(x,y)?inn:out2).push(i)}
 sh(out2);sh(inn);var tL=lw(level),nOut=Math.max(1,Math.round((6+level*1.15)/3)),nIn=Math.round(o.rooms.length*(3+r()*3)/3);
 for(k2=0;k2<Math.min(out2.length,nOut);k2++)o.it[out2[k2]]=20+pickW(tL,r);
@@ -757,10 +781,11 @@ else if(t==IT.LIFE){sprite="life";room.it[i]=0;G.hearts++;SFX.life();burst(x+.5,
 else if(t==IT.SHIELD){sprite="shield";room.it[i]=0;G.shield++;SFX.shieldGet();burst(x+.5,y+.5,28,["#4aa8ff","#9fe4ff"],2.9,1);ftxt(x+.5,y+.1,"щит +1",P.azure);toast("Щит "+G.shield+"/"+G.maxShield);flashBadge("shield")}
 if(sprite)flyItem(sprite,x+.5,y+.5);markLoot();sync();markSave()}
 function aura(){if(G.state!="play"&&G.state!="bonusPlay")return;var px=Math.floor(pl.x),py=Math.floor(pl.y),ch=1,pass=0,snd=0;
-while(ch&&pass++<5){ch=0;for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++){var x=px+b,y=py+a;if(!inb(x,y))continue;var i=I(x,y);
+while(ch&&pass++<6){ch=0;for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++){var x=px+b,y=py+a;if(!inb(x,y))continue;var i=I(x,y);
 if(!autoOK(x,y))continue;reveal(i,x,y,1);ch=1;snd=1}}if(snd){SFX.crumble();sync()}}
 function dig(x,y,safe){var i=I(x,y);if(room.c[i]!=1)return 0;
 if(room.fl[i]&&!safe){SFX.no();heroReact();toast("Стоит знак — сними его");marker={x:x+.5,y:y+.5,t:0,m:.5,ok:0};return 0}
+if(!safe)firstZero(x,y);
 reveal(i,x,y,safe);aura();return 1}
 function enter(x,y,ox,oy){var i=I(x,y);
 if(room.c[i]==1&&room.hz[i]){reveal(i,x,y,0);damage();pl.x=ox;pl.y=oy;
@@ -816,16 +841,15 @@ function useMap(x,y){var tg=mapTargets(),hit=0,i;for(i=0;i<tg.length;i++)if(tg[i
 if(G.maps<=0||!hit)return;G.maps--;G.mapMode=0;tgSig="";var n=0;
 for(i=0;i<tg.length;i++){var t=tg[i],j=I(t.x,t.y);if(room.hz[j]&&!room.fl[j]){room.fl[j]=1;G.flags++;n++;burst(t.x+.5,t.y+.5,10,["#e23b2e","#ff8a72"],1.6,.6)}}
 SFX.map();ftxt(x+.5,y+.1,"отмечено: "+n,P.blood);toast("Карта применена — знаков: "+n);sync();markSave()}
-/* v1.11: потолок уровня снят (был жёсткий клэмп 30 → каждый следующий уровень снова 30) */
 function startLevel(l,keep,fromShop){G.level=cl(l,1,999);G.next=G.level;
 var fl=freshLayout(G.level);room=fl.o;G.seed=fl.seed;
 fitTile();pl.x=room.sp.x+.5;pl.y=room.sp.y+.5;pl.path=[];pl.dest=null;pl.mv=0;pl.sq=0;pl.trail=0;pl.anim=null;pl.rc=0;pl.soul=null;pl.dir="right";resetHist();panX=0;
-G.dug=0;G.flags=0;G.keys=0;G.pickMode=0;G.dynMode=0;G.mapMode=0;G.flash=0;G.boom=0;G.shFlash=0;G.shake=0;G.coinStart=G.coins;G.hearts=G.maxHearts;G.banner=0;G.joyT=0;G.dieT=0;
+G.dug=0;G.flags=0;G.keys=0;G.firstDig=true;G.pickMode=0;G.dynMode=0;G.mapMode=0;G.flash=0;G.boom=0;G.shFlash=0;G.shake=0;G.coinStart=G.coins;G.hearts=G.maxHearts;G.banner=0;G.joyT=0;G.dieT=0;
 if(!fromShop){G.wpn=0;G.machete=0;G.pick=0}
 fw.length=0;fwp.length=0;stars.length=0;tgSig="";markLoot();
 G.state="play";parts.length=0;flt.length=0;flyers.length=0;marker=null;lastT=null;pend=null;pendKill=null;mkGrain();camT();cam.x=cam.tx;cam.y=cam.ty;sync();hideOv();aura();saveGame();
 trackEvent('game_start',{game_name:'dungeon',level:G.level,difficulty:G.diff,from_shop:fromShop?1:0});
-toast("Уровень "+G.level+" · "+room.pw+"×"+room.ph+" · опасностей "+Math.round(densOf(G.level)*100)+"% · кладовых "+room.rooms.length+(room.vaults.length?" · тайников "+room.vaults.length:""))}
+toast("Уровень "+G.level+" · "+room.pw+"×"+room.ph+" · "+DIFF[G.diff].l+" "+diffPct()+" · кладовых "+room.rooms.length+(room.vaults.length?" · тайников "+room.vaults.length:""))}
 function retry(){G.coins=G.coinStart;startLevel(G.level,0,false)}
 function startVictory(){if(G.state!="play")return;G.state="joy";G.joyT=0;G.banner=0;G.fwT=0;pl.path=[];pl.dest=null;pendKill=null;resetHist();
 G.pickMode=G.dynMode=G.mapMode=0;tgSig="";heroAnim("joy",12);SFX.joy();Platform.haptic('success');
@@ -833,8 +857,8 @@ var b=120+G.level*40;G.coins+=b;G.winBonus=b;G.next=G.level+1;sync();saveGame();
 for(var i=0;i<(MOB?3:5);i++)launchFw()}
 function win(){if(G.state=="won")return;G.state="won";G.fwT=0;SFX.win();
 trackEvent('game_end',{game_name:'dungeon',win:1,level:G.level,coins:G.coins,dug:G.dug,difficulty:G.diff,bonus:G.winBonus||0});
-showOv({cls:"good",title:"УРОВЕНЬ ПРОЙДЕН",text:"Салют отгремел, монеты в кошельке. Дальше зал больше и опасностей плотнее — спуск бесконечный.",
-stats:[["Монет",fmt(G.coins)],["Бонус","+"+(G.winBonus||0)],["Вскрыто",G.dug],["Сердца",G.hearts+"/"+G.maxHearts],["Следующий",G.level+1],["Зал",pW(G.level+1)+"×"+pH(G.level+1)],["Опасности",Math.round(densOf(G.level+1)*100)+"%"]],
+showOv({cls:"good",title:"УРОВЕНЬ ПРОЙДЕН",text:"Салют отгремел, монеты в кошельке. Дальше зал больше — спуск бесконечный.",
+stats:[["Монет",fmt(G.coins)],["Бонус","+"+(G.winBonus||0)],["Вскрыто",G.dug],["Сердца",G.hearts+"/"+G.maxHearts],["Сложность",DIFF[G.diff].l],["Следующий",G.level+1],["Зал",pW(G.level+1)+"×"+pH(G.level+1)]],
 a:"Дальше →",af:advance,b:"Переиграть",bf:retry,c:"📤 Поделиться результатом",cf:function(){shareResult('win')}})}
 function advance(){var nx=G.level+1;G.next=nx;saveGame();if(nx>=G.shopAt){G.shopAt=nx+3+((Math.random()*3)|0);openShop(nx)}else startLevel(nx,1,false)}
 function die(){if(G.state=="dead")return;G.state="dead";
@@ -884,7 +908,7 @@ if(slot1.k!="bigheart")pool.push(bigHeart);
 shopBigStock=[slot1,pool[(r()*pool.length)|0]];
 shopTopStock.forEach(function(s){s.sold=0});shopBigStock.forEach(function(s){s.sold=0});renderShop();saveGame();
 showOv({cls:"shop",title:fromDeath?"ЛАВКА · ВТОРОЕ ДЫХАНИЕ":"ЛАВКА ПОДЗЕМЕЛЬЯ",
-text:fromDeath?"Амулет спас тебя, но рюкзак пуст. Купленное сохранится на уровень "+next+".":"Купленное сохранится на ближайший уровень. Дальше опасностей плотнее — запасайся щитами и кирками.",
+text:fromDeath?"Амулет спас тебя, но рюкзак пуст. Купленное сохранится на уровень "+next+".":"Купленное сохранится на ближайший уровень. На «Жёстко» и «Беспределе» запас щитов и кирок решает.",
 shop:1,a:(fromDeath?"Вернуться на уровень "+next+" →":"Продолжить спуск →"),af:function(){startLevel(G.nextShop,!fromDeath,true)}})}
 function canBuy(s){if(G.coins<s.p)return 0;if(!s.multi&&s.sold)return 0;
 var c=capOf(s.k);if(c&&c[0]>=c[1])return 0;if(s.k=="arrow"&&G.machete)return 0;if(s.k=="amulet"&&G.amulet>0)return 0;return 1}
@@ -1187,7 +1211,7 @@ var last=performance.now(),errShown=false;
 function frame(n){var dt=Math.min(.05,(n-last)/1000);last=n;
 try{upd(dt);render()}catch(e){if(!errShown){errShown=true;window.__ERR=(e&&e.message)||'frame error';try{toast('⚠️ '+window.__ERR)}catch(x){}}}
 requestAnimationFrame(frame)}
-function sync(){setTxt("lvlNum",String(G.level));drawAllBadges()}
+function sync(){setTxt("lvlNum",String(G.level));setTxt("diffPct",diffPct());drawAllBadges()}
 var tT=0;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tT);tT=setTimeout(function(){t.classList.remove("show")},2600)}
 function showOv(o){ovKind=o.kind||'';$("ovTitle").textContent=o.title;$("ovTitle").className=o.cls||"";$("ovText").textContent=o.text;
 var ul=$("ovList");ul.innerHTML="";(o.list||[]).forEach(function(s){var li=document.createElement("li");li.innerHTML=s;ul.appendChild(li)});
@@ -1199,13 +1223,15 @@ if(o.b){b.style.display="";b.textContent=o.b;b.onclick=function(){aInit();aRes()
 if(o.c){c.style.display="";c.textContent=o.c;c.onclick=function(){aInit();aRes();o.cf()}}else c.style.display="none";
 $("overlay").classList.remove("hidden")}
 function hideOv(){ovKind='';$("overlay").classList.add("hidden")}
-function rules(){showOv({kind:'rules',title:"КАК ИГРАТЬ",text:"Ты — исследователь подземелья. Задача каждого уровня: вскрыть камни, найти выход и уйти глубже. Спуск бесконечный, сложность растёт постоянно.",
-list:["<b>Рост сложности</b>: зал увеличивается до 80×15 клеток, плотность опасностей поднимается с каждым уровнем (обычная — с 7,5 % до 22 % клеток), кладовых и стражей становится больше. Потолка уровней нет.",
+function rules(){showOv({kind:'rules',title:"КАК ИГРАТЬ",text:"Ты — исследователь подземелья. Задача каждого уровня: вскрыть камни, найти выход и уйти глубже. Спуск бесконечный.",
+list:["<b>Первый тап — всегда ноль.</b> Под стартовым нажатием гарантированно пустая клетка: опасности расступаются, зона раскрывается сама. Плотность уровня при этом не меняется — они просто переезжают дальше.",
+"<b>Сложность</b> (⚙): <b>Легко</b> 6 %, <b>Обычно</b> 11 %, <b>Сложно</b> 17 %, <b>Жёстко</b> 22 %, <b>Беспредел</b> 26 % клеток с опасностями. Смена пересобирает текущий уровень.",
+"<b>Рост уровня</b>: зал увеличивается до 80×15 клеток, кладовых и стражей становится больше.",
 "<b>Цель уровня</b>: добраться до выхода (деревянная дверь с подписью КЛИК) и кликнуть по нему.",
 "<b>Движение</b>: клик (или тап) по любой клетке — герой сам проложит маршрут и пойдёт. По открытым клеткам он бежит вдвое быстрее, оставляя зелёный шлейф.",
-"<b>Камни и цифры</b>: коричневый камень вскрывается только твоим кликом. Цифра на открытой клетке = сколько опасностей в 8 соседних клетках. <b>Цифры не исчезают</b>: вскрытая и обезвреженная киркой опасность тоже считается, пока её не уничтожит взрыв.",
+"<b>Камни и цифры</b>: коричневый камень вскрывается только твоим кликом. Цифра = сколько опасностей в 8 соседних клетках. <b>Цифры не исчезают</b>: вскрытая и обезвреженная киркой опасность тоже считается, пока её не уничтожит взрыв.",
 "<b>Ничто не загорает число</b>: герой, сокровище и страж показывают цифру своей клетки в правом верхнем углу поверх спрайта.",
-"<b>Опасности</b> (мышь, скелет, мумия, змея, паук): наступать нельзя — клетка вскрывается, снимается щит или жизнь, герой вздрагивает оставаясь на своей клетке. Вскрытая опасность непроходима.",
+"<b>Опасности</b> (мышь, скелет, мумия, змея, паук): наступать нельзя — снимается щит или жизнь, герой вздрагивает оставаясь на своей клетке. Вскрытая опасность непроходима.",
 "<b>Знак</b>: правая кнопка мыши по камню ставит красный флажок. На смартфоне — кнопка «⚑ Поставить знак» или долгое нажатие. Повторный клик снимает знак.",
 "<b>Кладовые</b> у краёв зала, кирпич не касается рамки — обойти можно всегда. Вход: <b>валун</b> — кирка, <b>дверь</b> — ключ, <b>страж</b> — стрела или мачето.",
 "<b>Кирка</b>: клик по иконке — обводится зона 3×3; ломает только обведённые валуны и камни и безопасно вскрывает опасности. Кирпич не берёт.",
@@ -1213,7 +1239,7 @@ list:["<b>Рост сложности</b>: зал увеличивается д�
 "<b>🧱 Тайники</b> — раз в 2–3 уровня с 11-го: комнатки 2×2 в один кирпич, добыча ×2, вскрыть только динамитом.",
 "<b>Кусок карты</b>: активируй иконку и кликни в радиусе 7×7 — опасности помечаются знаками.",
 "<b>Жизни, щиты, амулет</b>: щит гасит удар первым. Без амулета гибель отбрасывает на 1 уровень, с амулетом — возврат на тот же через лавку.",
-"<b>Лавка</b> каждые несколько уровней: кирки, динамит, щиты, карта, оружие, амулет, большое сердце (+1 жизнь навсегда), расширения рюкзака. На глубоких уровнях запас щитов и кирок решает.",
+"<b>Лавка</b> каждые несколько уровней: кирки, динамит, щиты, карта, оружие, амулет, большое сердце (+1 жизнь навсегда), расширения рюкзака.",
 "<b>🚪 Сокровищница</b> — раз в 2–3 уровня с 4-го: 15 секунд без опасностей, дверь может быть внутри кладовой.",
 "<b>Прогресс</b> пишется автоматически: после обновления страницы спуск продолжится со следующего непройденного уровня.",
 "<b>Горячие клавиши</b>: Q — кирка, E — динамит, W — карта, R — заново, M — звук, C — камера, N — дальше после победы, Esc — закрыть настройки."],
@@ -1227,11 +1253,13 @@ o.c=new Uint8Array(d.c);o.v=new Uint8Array(d.v);o.hz=new Uint8Array(d.hz);o.kn=n
 o.fl=new Uint8Array(d.fl);o.dg=new Uint8Array(d.dg);o.clue=new Uint8Array(d.clue);o.sn=new Uint8Array(d.sn);o.ds=new Uint8Array(d.ds);o.cr=new Uint8Array(d.cr);
 if(d.vt)o.vt=new Uint8Array(d.vt);clues(o);return o}
 function saveGame(){try{if(!room||room.bonus)return;
-var g={};["level","next","seed","runSeed","diff","speed","muted","hearts","maxHearts","shield","maxShield","pick","maxPick","dyn","maxDyn","maps","maxMaps","wpn","maxWpn","machete","amulet","coins","coinStart","dug","flags","keys","shopAt"].forEach(function(k){g[k]=G[k]});
+var g={};["level","next","seed","runSeed","diff","speed","muted","hearts","maxHearts","shield","maxShield","pick","maxPick","dyn","maxDyn","maps","maxMaps","wpn","maxWpn","machete","amulet","coins","coinStart","dug","flags","keys","firstDig","shopAt"].forEach(function(k){g[k]=G[k]});
 localStorage.setItem(SAVE_KEY,JSON.stringify({v:10,g:g,room:packRoom(room),px:pl.x,py:pl.y,ts:Date.now()}))}catch(e){}}
 function loadGame(){try{var raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;var d=JSON.parse(raw);
 if(!d||(d.v!==10&&d.v!==9&&d.v!==8)||!d.room||!d.room.c)return false;
 Object.keys(d.g).forEach(function(k){G[k]=d.g[k]});if(!G.runSeed)G.runSeed=(Math.random()*1e9)|0;
+G.diff=diffMigrate(G.diff);
+if(typeof G.firstDig!=='boolean')G.firstDig=(G.dug||0)===0;
 if(!G.next||G.next<1)G.next=G.level||1;
 room=unpackRoom(d.room);pl.x=d.px;pl.y=d.py;return true}catch(e){return false}}
 function wipeSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}
@@ -1253,6 +1281,7 @@ if(G.mapMode&&G.maps>0&&mapTargets().some(function(q){return q.x==t.x&&q.y==t.y}
 if(G.dynMode&&G.dyn>0&&dynTargets().some(function(q){return q.x==t.x&&q.y==t.y})){blast();marker={x:sx+.5,y:sy+.5,t:0,m:.5,ok:1};return}
 if(G.pickMode&&G.pick>0&&pickTargets().some(function(q){return q.x==t.x&&q.y==t.y})){strike(t.x,t.y);marker={x:t.x+.5,y:t.y+.5,t:0,m:.45,ok:1};return}
 pend=null;pendKill=null;
+if(room.c[i]==1)firstZero(t.x,t.y);
 if(room.c[i]==7){
 if(hasWeapon()){if(adj){killCreature(t.x,t.y);marker={x:t.x+.5,y:t.y+.5,t:0,m:.5,ok:1};return}
 var ap=approach(t.x,t.y);
@@ -1309,7 +1338,7 @@ $("ovHub").onclick=function(){aInit();aRes();goToHub()};
 $("stClose").onclick=function(){toggleSettings(false)};
 document.addEventListener("pointerdown",function(e){var s=$("settings");if(s.classList.contains("hidden"))return;
 if(s.contains(e.target)||$("btnGear").contains(e.target)||$("btnShare").contains(e.target)||$("btnHub").contains(e.target))return;toggleSettings(false)},true);
-$("diff").onchange=function(e){G.diff=e.target.value;G.coins=G.coinStart;trackEvent('settings_change',{game_name:'dungeon',setting:'difficulty',value:G.diff});startLevel(G.level,0,false)};
+$("diff").onchange=function(e){G.diff=diffMigrate(e.target.value);G.coins=G.coinStart;trackEvent('settings_change',{game_name:'dungeon',setting:'difficulty',value:G.diff});startLevel(G.level,0,false);toast(DIFF[G.diff].l+" · "+diffPct()+" опасностей")};
 $("speed").oninput=function(e){G.speed=+e.target.value;$("speedVal").textContent=G.speed.toFixed(1);markSave()};
 $("speed").onchange=function(){trackEvent('settings_change',{game_name:'dungeon',setting:'speed',value:G.speed})};
 $("btnSound").onclick=function(){G.muted=!G.muted;aInit();aRes();if(MG)MG.gain.value=G.muted?0:.85;
@@ -1328,7 +1357,8 @@ addEventListener("resize",resize);addEventListener("orientationchange",function(
 addEventListener("beforeunload",function(){saveGame()});
 document.addEventListener("visibilitychange",function(){if(document.hidden)saveGame()});
 var restored=loadGame(),resumeNext=restored&&G.next>G.level?G.next:0;
-if(!restored){G.runSeed=(Math.random()*1e9)|0;G.shopAt=3+((Math.random()*3)|0);G.next=1;room=gen(1,(Math.random()*1e9)|0);pl.x=room.sp.x+.5;pl.y=room.sp.y+.5}
+G.diff=diffMigrate(G.diff);
+if(!restored){G.runSeed=(Math.random()*1e9)|0;G.shopAt=3+((Math.random()*3)|0);G.next=1;G.firstDig=true;room=gen(1,(Math.random()*1e9)|0);pl.x=room.sp.x+.5;pl.y=room.sp.y+.5}
 buildBadges();resize();pl.dir="right";resetHist();markLoot();
 if(restored&&!resumeNext){G.state="intro";G.pickMode=G.dynMode=G.mapMode=0;G.coinStart=G.coins;if(G.hearts<=0)G.hearts=G.maxHearts}
 camT();cam.x=cam.tx;cam.y=cam.ty;
@@ -1338,17 +1368,17 @@ sync();probeGraphics();
 if(resumeNext){
  startLevel(resumeNext,false,true);G.state="intro";
  showOv({cls:"good",title:"СПУСК ПРОДОЛЖАЕТСЯ",text:"Пройденный уровень сохранён. Ты продолжаешь с уровня "+resumeNext+" — монеты, рюкзак и улучшения на месте.",
- stats:[["Уровень",resumeNext],["Монет",fmt(G.coins)],["Жизни",G.hearts+"/"+G.maxHearts],["Щиты",G.shield+"/"+G.maxShield],["Динамит",G.dyn+"/"+G.maxDyn],["Опасности",Math.round(densOf(resumeNext)*100)+"%"]],
+ stats:[["Уровень",resumeNext],["Монет",fmt(G.coins)],["Жизни",G.hearts+"/"+G.maxHearts],["Щиты",G.shield+"/"+G.maxShield],["Динамит",G.dyn+"/"+G.maxDyn],["Сложность",DIFF[G.diff].l]],
  a:"Продолжить спуск",af:function(){G.state="play";hideOv();aura();toast("Уровень "+G.level)}});
 }else if(restored){
  showOv({cls:"good",title:"СПУСК ПРОДОЛЖАЕТСЯ",text:"Сохранение найдено: уровень, монеты, рюкзак и вскрытая карта восстановлены.",
- stats:[["Уровень",G.level],["Монет",fmt(G.coins)],["Жизни",G.hearts+"/"+G.maxHearts],["Щиты",G.shield+"/"+G.maxShield],["Кирки",G.pick+"/"+G.maxPick],["Опасности",Math.round(densOf(G.level)*100)+"%"]],
+ stats:[["Уровень",G.level],["Монет",fmt(G.coins)],["Жизни",G.hearts+"/"+G.maxHearts],["Щиты",G.shield+"/"+G.maxShield],["Кирки",G.pick+"/"+G.maxPick],["Сложность",DIFF[G.diff].l]],
  a:"Продолжить спуск",af:function(){G.state="play";hideOv();aura();toast("Уровень "+G.level)},b:"Начать заново",bf:wipeSave});
-}else showOv({title:"ПОДЗЕМЕЛЬЕ САПЁРА",text:"Копай подземелье, обходи опасности, вскрывай кладовые и спускайся глубже. Спуск бесконечный: каждый уровень больше и опаснее предыдущего.",
-list:["<b>Клик по клетке</b> — герой сам идёт. Коричневый камень вскрывается только твоим кликом; цифра = сколько опасностей вокруг.",
-"<b>Сложность растёт всегда</b>: зал до 80×15, плотность опасностей до 22 %, кладовых и стражей больше. Потолка уровней нет.",
+}else showOv({title:"ПОДЗЕМЕЛЬЕ САПЁРА",text:"Копай подземелье, обходи опасности, вскрывай кладовые и спускайся глубже. Первый тап всегда открывает пустую зону.",
+list:["<b>Первый тап — гарантированный ноль:</b> опасности расступаются, зона раскрывается сама. Дальше — честное поле.",
+"<b>Сложность</b> в ⚙: Легко 6 %, Обычно 11 %, Сложно 17 %, Жёстко 22 %, Беспредел 26 %.",
+"<b>Клик по клетке</b> — герой сам идёт. Коричневый камень вскрывается только твоим кликом; цифра = сколько опасностей вокруг.",
 "<b>Цифры видны всегда</b>: герой, сокровище и страж не загорают число — оно в правом верхнем углу поверх спрайта.",
-"<b>На опасность наступать нельзя</b> — снимается щит или жизнь, герой вздрагивает оставаясь на месте.",
 "<b>Кладовые</b> у краёв зала: валун — кирка, дверь — ключ, страж — стрела или мачето.",
 "<b>🧨 Динамит</b> только при замурованных тайниках, лежит в кладовой; <b>🧱 тайники 2×2</b> — раз в 2–3 уровня с 11-го, добыча ×2.",
 "<b>Прогресс сохраняется</b>: после обновления страницы спуск продолжится со следующего уровня. Полные правила — ⚙ → «❓ Правила»."],
