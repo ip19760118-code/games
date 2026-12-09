@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T10:16:17.526Z",
+ "generatedAt": "2026-12-09T11:52:11.837Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.55",
@@ -560,7 +560,7 @@
    ]
   },
   "dungeon": {
-   "version": "1.11",
+   "version": "1.13",
    "online": false,
    "addedAt": "2026-12-06",
    "files": [
@@ -1071,8 +1071,8 @@
     },
     {
      "path": "dungeon/index.html",
-     "sha256": "77d263c8024b26865d34bf30e524e3bbf2905182a99ebeeb51202ace1be6065b",
-     "size": 147795
+     "sha256": "aad10d04bdc9c57f9d4f87aba02f58e2ec36e61288a9995e1f4e70dd6655be18",
+     "size": 149512
     }
    ]
   }
