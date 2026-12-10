@@ -102,7 +102,6 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .dl-linkbtn { flex: 1; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); color: #eaf0ff; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease; }
 .dl-linkbtn:active { transform: scale(0.97); }
 .dl-linkbtn.mirror { border-color: rgba(124, 255, 196, 0.5); color: #7cffc4; background: rgba(124, 255, 196, 0.08); }
-/* шторки настроек */
 .acc { border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.04); margin-bottom: 8px; overflow: hidden; }
 .acc > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #7cffc4; transition: background .15s ease; }
 .acc > summary::-webkit-details-marker { display: none; }
@@ -118,6 +117,9 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .sn-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffffff, #7cffc4 55%, #2b8f68); border: 1px solid #06231a; box-shadow: 0 0 10px rgba(124,255,196,.6); }
 .sn-row input[type=range]::-moz-range-thumb { width: 19px; height: 19px; border: 1px solid #06231a; border-radius: 50%; background: #7cffc4; }
 .sn-val { color: #7cffc4; font-weight: 800; }
+.kv-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12.5px; text-align: left; }
+.kv-row b { color: #7cffc4; font-family: monospace; font-size: 12px; text-align: right; word-break: break-word; }
+.kv-row b.bad { color: #ffb3b3; }
 @media (hover: hover) and (pointer: fine) {
 .game-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(124, 255, 196, 0.45); transform: translateY(-1px); }
 .game-btn.disabled:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.08); transform: none; }
@@ -169,7 +171,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <button class="game-btn disabled" disabled><span class="game-emoji">🚧</span><span class="game-text"><b>Скоро</b><small>Здесь появится новая игра</small></span></button>
 </div>
 <p class="hub-foot">Новые игры появляются здесь регулярно</p>
-<p class="hub-ver" id="hubVer">hub v3.63 · <span class="plat" id="platTag">web</span></p>
+<p class="hub-ver" id="hubVer">hub v3.64 · <span class="plat" id="platTag">web</span></p>
 </div>
 </div>
 
@@ -207,12 +209,12 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <div class="accBody">
 <label class="sn-chk"><input type="checkbox" id="snowOnChk"> Снежинки включены</label>
 <div class="sn-row">
-<label>Количество на экране · <span class="sn-val" id="snowNumV">110</span></label>
-<input type="range" id="snowNum" min="20" max="320" step="10" value="110">
+<label>Количество на экране · <span class="sn-val" id="snowNumV">150</span></label>
+<input type="range" id="snowNum" min="20" max="320" step="10" value="150">
 </div>
 <label class="sn-chk"><input type="checkbox" id="snowDriftChk"> Сугроб по нижней границе экрана</label>
 <button class="dl-share" id="snowResetDrift" style="margin-top:2px">🧹 Счистить сугроб</button>
-<div class="dl-note">Вихрь работает только рядом с касанием — радиус около 30 % ширины экрана, сила одинакова на ПК и смартфоне. Сугроб копится по нижней кромке экрана, не выше 15 px.</div>
+<div class="dl-note">Вихрь закручивает снежинки рядом с пальцем или курсором — радиус и сила одинаковы на ПК и смартфоне, следование за пальцем работает и во время прокрутки списка. Сугроб копится по нижней кромке экрана, не выше 15 px.</div>
 </div>
 </details>
 
@@ -227,16 +229,20 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <details class="acc" id="appAcc" style="display:none">
 <summary>📱 Приложение</summary>
 <div class="accBody">
-<button class="dl-share" id="appSetBtn" style="margin-top:0">⚙️ Настройки приложения Android</button>
+<div class="kv-row"><span>Платформа</span><b id="appPlat">—</b></div>
+<div class="kv-row"><span>Версия хаба</span><b id="appHubVer">—</b></div>
+<div class="kv-row"><span>Мост приложения</span><b id="appBridge">—</b></div>
+<div class="kv-row"><span>Игр в манифесте</span><b id="appGames">—</b></div>
+<div class="dl-note">Настройки приложения открываются автоматически при развороте шторки.</div>
 </div>
 </details>
 
-<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.63 · web</div>
+<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.64 · web</div>
 </div>
 </div>
 
 <script>
-const HUB_VER='3.63';
+const HUB_VER='3.64';
 const WIN_EXE_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr-Setup.exe';
 const APK_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr.apk';
 const WIN_EXE_MIRROR='https://igrovoj-centr-mirror.ru/IgrovojCentr-Setup.exe';
@@ -245,6 +251,7 @@ const MANIFEST_REMOTE='https://ip19760118-code.github.io/games/versions.json';
 const MIRROR_REMOTE='https://igrovoj-centr-mirror.ru';
 const IS_FILE=(location.protocol!=='http:'&&location.protocol!=='https:');
 const PLAT=(window.Platform&&Platform.name)||'web';
+var GAMES_COUNT=0;
 
 Platform.init({bg:'#070b16',back:function(){
 var so=document.getElementById('hubSetOverlay');
@@ -303,6 +310,7 @@ if(IS_FILE)return;
 const NEW_MS=7*24*3600*1000;
 function apply(man){
 const games=(man&&man.games)||{};
+GAMES_COUNT=Object.keys(games).length;
 document.querySelectorAll('.game-btn[data-game]').forEach(function(btn){
 const id=btn.getAttribute('data-game'),m=games[id];if(!m)return;
 if(m.version&&!btn.querySelector('.game-ver')){const v=document.createElement('span');v.className='game-ver';v.textContent='v'+m.version;btn.appendChild(v)}
@@ -452,8 +460,9 @@ applySmartSort();
 </script>
 
 <script>
-/* Снег: локальный вихрь одинаковой силы на ПК и смартфоне; сугроб по нижней
-   границе ЭКРАНА, набор ×2, потолок 15 px. Регуляторы — в шторках ⚙️. */
+/* Снег. Вихрь одинаков на ПК и смартфоне: следование за пальцем читается из
+   touch-событий (pointermove на телефоне обрывается pointercancel при скролле),
+   радиус — одна формула для обеих платформ. Сугроб по нижней кромке экрана. */
 (function snowFX(){
 var cv=document.getElementById('snowLayer');if(!cv)return;
 var ctx=cv.getContext('2d');if(!ctx)return;
@@ -466,12 +475,12 @@ try{saveData=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
 var SKEY='hub_snow_set',ss={on:true,count:0,drift:true};
 try{ss=Object.assign(ss,JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){}
 function saveSS(){try{localStorage.setItem(SKEY,JSON.stringify(ss))}catch(e){}}
-function autoCount(){return reduced?34:(saveData?60:(coarse?110:220))}
+function autoCount(){return reduced?34:(saveData?70:(coarse?150:220))}
 function wantCount(){var n=+ss.count||0;return n>=20?Math.min(320,n):autoCount()}
 
 var SWIRL=145,DRAGX=.22,DRAGY=.12,SUCK=28,INFL=4.5,MAXSP=520,BURST=95;
-var W=0,H=0,dpr=1,R=120,R2=R*R;
-var flakes=[],trail=[],raf=null,last=0,t=0,blank=false,lastP=null;
+var W=0,H=0,dpr=1,R=150,R2=R*R;
+var flakes=[],trail=[],raf=null,last=0,t=0,blank=false,lastP=null,touchLive=false;
 var SPRS=[];
 var NB=96,MAXD=15,drift=new Float32Array(NB),smoothT=0;
 var COL=['234,240,255','234,240,255','234,240,255','234,240,255','124,255,196','51,214,255'];
@@ -492,7 +501,7 @@ dpr=Math.min(coarse?1.5:2,window.devicePixelRatio||1);
 cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr);
 cv.style.width=W+'px';cv.style.height=H+'px';
 ctx.setTransform(dpr,0,0,dpr,0,0);
-R=Math.max(80,W*(coarse?.30:.34));R2=R*R;
+R=Math.max(coarse?150:110,W*.34);R2=R*R;
 syncCount();
 }
 function driftBox(){return{l:0,r:W,b:H-1}}
@@ -501,19 +510,19 @@ if(reduced||!ss.on)return;
 if(trail.length>=8)trail.shift();
 trail.push({x:x,y:y,vx:vx,vy:vy,e:e,spin:vx>=0?1:-1});
 }
-function onMove(e){
+function feed(x,y){
 if(!ss.on)return;
-var now=performance.now(),x=e.clientX,y=e.clientY;
+var now=performance.now();
 if(lastP){
 var dx=x-lastP.x,dy=y-lastP.y,dt=Math.max(8,now-lastP.t)/1000;
-if(dx*dx+dy*dy<25&&now-lastP.t<40)return;
+if(dx*dx+dy*dy<16&&now-lastP.t<32)return;
 push(x,y,clamp(dx/dt,-1800,1800),clamp(dy/dt,-1800,1800),.85);
 }else push(x,y,0,0,.6);
 lastP={x:x,y:y,t:now};
 }
-function onDown(e){
+function burst(x,y){
 if(!ss.on)return;
-var x=e.clientX,y=e.clientY,rad=R*.55;
+var rad=R*.55;
 push(x,y,0,0,.9);
 for(var i=0;i<flakes.length;i++){
 var f=flakes[i],dx=f.x-x,dy=f.y-y,d2=dx*dx+dy*dy;
@@ -612,7 +621,7 @@ function start(){if(raf||!ss.on)return;last=performance.now();raf=requestAnimati
 function stop(){if(raf){cancelAnimationFrame(raf);raf=null}}
 function applyOn(){
 cv.style.display=ss.on?'block':'none';
-if(!ss.on){stop();trail.length=0;ctx.clearRect(0,0,W,H)}else start();
+if(!ss.on){stop();trail.length=0;lastP=null;ctx.clearRect(0,0,W,H)}else start();
 }
 (function probeSprites(){
 var im=new Image();
@@ -629,22 +638,48 @@ im.onerror=function(){};im.src='jpg/snow1.png';
 })();
 
 resize();applyOn();
-window.addEventListener('pointermove',onMove,{passive:true});
-window.addEventListener('pointerdown',onDown,{passive:true});
-window.addEventListener('pointerup',function(){lastP=null},{passive:true});
-window.addEventListener('pointercancel',function(){lastP=null},{passive:true});
+
+/* мышь/перо — pointer; палец — touch (не обрывается при прокрутке списка) */
+window.addEventListener('pointermove',function(e){if(touchLive||e.pointerType==='touch')return;feed(e.clientX,e.clientY)},{passive:true});
+window.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')return;burst(e.clientX,e.clientY)},{passive:true});
+window.addEventListener('pointerup',function(e){if(e.pointerType==='touch')return;lastP=null},{passive:true});
+window.addEventListener('touchstart',function(e){
+touchLive=true;var t0=e.changedTouches&&e.changedTouches[0];
+if(t0){lastP=null;burst(t0.clientX,t0.clientY)}
+},{passive:true});
+window.addEventListener('touchmove',function(e){
+var t0=e.touches&&e.touches[0];
+if(t0)feed(t0.clientX,t0.clientY);
+},{passive:true});
+function touchEnd(e){
+if(e.touches&&e.touches.length){var t0=e.touches[0];lastP={x:t0.clientX,y:t0.clientY,t:performance.now()};return}
+touchLive=false;lastP=null;
+}
+window.addEventListener('touchend',touchEnd,{passive:true});
+window.addEventListener('touchcancel',touchEnd,{passive:true});
 var rt=null;
 function relayout(){clearTimeout(rt);rt=setTimeout(resize,90)}
 window.addEventListener('resize',relayout);
 window.addEventListener('orientationchange',function(){relayout();setTimeout(relayout,420)});
 document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});
 window.addEventListener('pagehide',stop);
-window.addEventListener('blur',function(){lastP=null});
+window.addEventListener('blur',function(){lastP=null;touchLive=false});
 
 var setBtn=document.getElementById('hubSetBtn'),setClose=document.getElementById('hubSetClose');
 var chk=document.getElementById('snowOnChk'),num=document.getElementById('snowNum'),numV=document.getElementById('snowNumV');
 var dchk=document.getElementById('snowDriftChk'),clr=document.getElementById('snowResetDrift'),sortBtn=document.getElementById('sortResetBtn');
-function fillUI(){chk.checked=!!ss.on;dchk.checked=!!ss.drift;var v=wantCount();num.value=String(v);numV.textContent=String(v)}
+var appAcc=document.getElementById('appAcc');
+function appInfo(){
+try{
+document.getElementById('appPlat').textContent=PLAT;
+document.getElementById('appHubVer').textContent='v'+HUB_VER;
+var ok=!!(window.AppBridge&&window.AppBridge.openSettings);
+var b=document.getElementById('appBridge');
+b.textContent=ok?'доступен':'недоступен';b.classList.toggle('bad',!ok);
+document.getElementById('appGames').textContent=GAMES_COUNT?String(GAMES_COUNT):'—';
+}catch(e){}
+}
+function fillUI(){chk.checked=!!ss.on;dchk.checked=!!ss.drift;var v=wantCount();num.value=String(v);numV.textContent=String(v);appInfo()}
 if(setBtn)setBtn.addEventListener('click',function(){
 try{Platform.haptic('light')}catch(e){}
 fillUI();setov.classList.add('show');trackEvent('hub_settings_open',{});
@@ -660,12 +695,15 @@ try{localStorage.removeItem(SORT_KEY)}catch(e){}
 applySmartSort();try{Platform.toast('Порядок игр сброшен')}catch(e){}
 trackEvent('hub_sort_reset',{});
 });
+/* шторка «Приложение»: разворот сразу открывает настройки приложения, без кнопки-посредника */
+if(appAcc)appAcc.addEventListener('toggle',function(){
+if(!appAcc.open)return;
+appInfo();
+try{if(window.AppBridge&&window.AppBridge.openSettings)window.AppBridge.openSettings()}catch(e){}
+trackEvent('hub_app_settings_auto',{});
+});
 try{
-if(PLAT==='android'&&window.AppBridge&&window.AppBridge.openSettings){
-var ab=document.getElementById('appSetBtn'),acc=document.getElementById('appAcc');
-if(acc)acc.style.display='';
-if(ab)ab.addEventListener('click',function(){try{window.AppBridge.openSettings()}catch(e){}});
-}
+if(window.AppBridge&&window.AppBridge.openSettings&&appAcc)appAcc.style.display='';
 }catch(e){}
 })();
 </script>
