@@ -62,6 +62,12 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .download-btn:active { transform: scale(0.98); background: linear-gradient(135deg, rgba(124, 255, 196, 0.24), rgba(51, 214, 255, 0.22)); }
 .set-btn { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.07); color: #eaf0ff; font-size: 19px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit; transition: background .15s ease, border-color .15s ease, transform .3s ease; }
 .set-btn:active { transform: scale(.94) rotate(40deg); }
+.set-btn.upd { border-color: rgba(255,209,102,.6); }
+.set-btn.upd::after { content: ''; position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; border-radius: 50%; background: #ffd166; box-shadow: 0 0 9px rgba(255,209,102,.9); }
+.upd-banner { display: none; align-items: center; gap: 10px; width: 100%; margin: 0 0 12px; padding: 11px 13px; border-radius: 16px; border: 1px solid rgba(255,209,102,.55); background: rgba(255,209,102,.1); color: #ffd166; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; text-align: left; }
+.upd-banner.show { display: flex; }
+.upd-banner span { flex: 1; min-width: 0; }
+.upd-banner b { color: #fff; }
 .game-btn { width: 100%; display: flex; align-items: center; gap: 12px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; background: rgba(255, 255, 255, 0.06); color: #eaf0ff; padding: 12px; margin-bottom: 10px; cursor: pointer; text-align: left; transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease; font-family: inherit; font-size: inherit; touch-action: manipulation; min-width: 0; }
 .game-btn:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.10); }
 .game-btn.disabled { opacity: 0.45; cursor: default; }
@@ -92,6 +98,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .dl-opt .txt small { display: block; font-size: 12px; color: #8a94a6; }
 .dl-share { margin-top: 10px; padding: 12px; border-radius: 16px; border: 1px dashed rgba(124, 255, 196, 0.3); background: transparent; color: #a8b4d8; cursor: pointer; font-family: inherit; width: 100%; font-size: 13px; transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease; }
 .dl-share:active { color: #7cffc4; border-color: rgba(124, 255, 196, 0.6); }
+.dl-share.hot { border-style: solid; border-color: rgba(255,209,102,.65); color: #ffd166; background: rgba(255,209,102,.08); font-weight: 700; }
 .dl-note { font-size: 11px; color: #8a94a6; margin-top: 10px; line-height: 1.45; text-align: left; }
 .dl-close { position: absolute; top: 12px; right: 12px; background: rgba(255, 255, 255, 0.08); border: none; color: #eaf0ff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; transition: background 0.15s ease; }
 .dl-plat { border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; text-align: left; }
@@ -110,6 +117,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .acc > summary::after { content: '▾'; margin-left: auto; font-size: 13px; opacity: .75; transition: transform .2s ease; }
 .acc[open] > summary::after { transform: rotate(180deg); }
 .acc[open] > summary { border-bottom: 1px solid rgba(255,255,255,.08); }
+.acc.hot > summary { color: #ffd166; }
 .accBody { padding: 12px 14px 14px; }
 .sn-chk { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); cursor: pointer; font-size: 14px; color: #eaf0ff; margin-bottom: 8px; text-align: left; }
 .sn-chk input { width: 19px; height: 19px; accent-color: #7cffc4; flex: 0 0 auto; }
@@ -122,6 +130,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .kv-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12.5px; text-align: left; }
 .kv-row b { color: #7cffc4; font-family: monospace; font-size: 12px; text-align: right; word-break: break-word; }
 .kv-row b.bad { color: #ffb3b3; }
+.kv-row b.hot { color: #ffd166; }
 @media (hover: hover) and (pointer: fine) {
 .game-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(124, 255, 196, 0.45); transform: translateY(-1px); }
 .game-btn.disabled:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.08); transform: none; }
@@ -130,9 +139,11 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .acc > summary:hover { background: rgba(255,255,255,.07); }
 .dl-opt:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(124, 255, 196, 0.4); }
 .dl-share:hover { color: #7cffc4; border-color: rgba(124, 255, 196, 0.6); background: rgba(124, 255, 196, 0.06); }
+.dl-share.hot:hover { color: #fff; border-color: rgba(255,209,102,.9); background: rgba(255,209,102,.16); }
 .dl-close:hover { background: rgba(255, 255, 255, 0.16); }
 .dl-linkbtn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
 .dl-linkbtn.mirror:hover { background: rgba(124, 255, 196, 0.16); border-color: rgba(124, 255, 196, 0.7); }
+.upd-banner:hover { background: rgba(255,209,102,.18); }
 }
 @media (prefers-reduced-motion: reduce) { .snowlayer { opacity: .5; } }
 </style>
@@ -144,6 +155,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <button class="set-btn" id="hubSetBtn" aria-label="Настройки хаба" title="Настройки хаба">⚙️</button>
 <h1><img class="hub-logo" alt="" src="./icon-512.png" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%230b1220%22/%3E%3Cpath d=%22M22 24h20c7 0 12 5 12 12v3c0 5-4 9-9 9-3 0-5-1-7-3l-2-2H28l-2 2c-2 2-4 3-7 3-5 0-9-4-9-9v-3c0-7 5-12 12-12z%22 fill=%22%237cffc4%22/%3E%3C/svg%3E'">Игровой центр</h1>
 <p class="hub-subtitle" id="hubSubtitle">Мини-игры в Telegram, VK и MAX</p>
+<button class="upd-banner" id="updBanner"><span>Доступна новая версия хаба <b id="updBannerVer"></b></span><b>Обновить →</b></button>
 <button class="download-btn" id="downloadBtn">📥 Приложение для ПК и Android</button>
 <p class="hub-desc" id="hubDesc">Игры онлайн и офлайн. В браузере и мессенджерах — запуск без установки. Приложения для Windows и Android хранят все игры на устройстве и работают офлайн.</p>
 <div id="gamesList">
@@ -173,7 +185,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <button class="game-btn disabled" disabled><span class="game-emoji">🚧</span><span class="game-text"><b>Скоро</b><small>Здесь появится новая игра</small></span></button>
 </div>
 <p class="hub-foot">Новые игры появляются здесь регулярно</p>
-<p class="hub-ver" id="hubVer">hub v3.65 · <span class="plat" id="platTag">web</span></p>
+<p class="hub-ver" id="hubVer">hub v3.66 · <span class="plat" id="platTag">web</span></p>
 </div>
 </div>
 
@@ -205,6 +217,19 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <div class="dl-card">
 <button class="dl-close" id="hubSetClose" aria-label="Закрыть">×</button>
 <h2>⚙️ Настройки хаба</h2>
+
+<details class="acc" id="accUpd">
+<summary>🔄 Обновление</summary>
+<div class="accBody">
+<div class="kv-row"><span>Версия хаба</span><b id="updHub">—</b></div>
+<div class="kv-row"><span>Контент на устройстве</span><b id="updMeta">—</b></div>
+<div class="kv-row"><span>Игр доступно</span><b id="updGames">—</b></div>
+<div class="kv-row"><span>Версия на сервере</span><b id="updSrv">—</b></div>
+<button class="dl-share" id="updCheckBtn" style="margin-top:8px">🔎 Проверить обновления</button>
+<button class="dl-share" id="updReloadBtn">♻️ Перезагрузить без кэша</button>
+<div class="dl-note">В браузере и мессенджерах новая версия подхватывается перезагрузкой без кэша — она снимает залипший Service Worker и CacheStorage. В приложениях Windows и Android контент качает встроенный загрузчик: «Проверить обновления игр» в настройках приложения.</div>
+</div>
+</details>
 
 <details class="acc" id="accSnow">
 <summary>❄️ Снег</summary>
@@ -239,12 +264,12 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 </div>
 </details>
 
-<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.65 · web</div>
+<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.66 · web</div>
 </div>
 </div>
 
 <script>
-const HUB_VER='3.65';
+const HUB_VER='3.66';
 const WIN_EXE_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr-Setup.exe';
 const APK_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr.apk';
 const WIN_EXE_MIRROR='https://igrovoj-centr-mirror.ru/IgrovojCentr-Setup.exe';
@@ -253,7 +278,7 @@ const MANIFEST_REMOTE='https://ip19760118-code.github.io/games/versions.json';
 const MIRROR_REMOTE='https://igrovoj-centr-mirror.ru';
 const IS_FILE=(location.protocol!=='http:'&&location.protocol!=='https:');
 const PLAT=(window.Platform&&Platform.name)||'web';
-var GAMES_COUNT=0;
+var GAMES_COUNT=0,META_HUB='',SRV_HUB='',SRV_STATE='не проверялось',UPD_AVAILABLE=false;
 
 Platform.init({bg:'#070b16',back:function(){
 var so=document.getElementById('hubSetOverlay');
@@ -307,17 +332,15 @@ items.forEach(function(it){list.appendChild(it.el)});
 }
 (function(){try{if(new URL(location.href).searchParams.get('sort')==='reset')localStorage.removeItem(SORT_KEY)}catch(e){}})();
 
-/* Чипы версий и бейджи NEW. Источник — games-meta.js из пака (офлайн, file://)
-   либо свежий манифест по http(s). Без этого ПК-оболочка не показывала метки. */
+/* Чипы версий и бейджи NEW: games-meta.js из пака (офлайн, file://) либо свежий манифест. */
 function applyMeta(games){
 if(!games)return;
 GAMES_COUNT=Object.keys(games).length;
 var NEW_MS=7*24*3600*1000,now=Date.now();
 document.querySelectorAll('.game-btn[data-game]').forEach(function(btn){
 var id=btn.getAttribute('data-game'),m=games[id];if(!m)return;
-if(m.version&&!btn.querySelector('.game-ver')){
-var v=document.createElement('span');v.className='game-ver';v.textContent='v'+m.version;btn.appendChild(v);
-}
+var chip=btn.querySelector('.game-ver');
+if(m.version){if(!chip){chip=document.createElement('span');chip.className='game-ver';btn.appendChild(chip)}chip.textContent='v'+m.version}
 if(m.addedAt&&!btn.querySelector('.tag-new')){
 var t=new Date(m.addedAt).getTime();
 if(isFinite(t)&&now-t>=0&&now-t<=NEW_MS){
@@ -331,16 +354,70 @@ Object.keys(games).forEach(function(id){var t=new Date(games[id].addedAt||0).get
 applySmartSort();
 }
 
-(function loadGamesMeta(){
-if(IS_FILE)return;
+function cmpVer(a,b){
+var x=String(a||'0').split('.'),y=String(b||'0').split('.');
+for(var i=0;i<Math.max(x.length,y.length);i++){
+var p=parseInt(x[i]||'0',10)||0,q=parseInt(y[i]||'0',10)||0;
+if(p!==q)return p>q?1:-1;
+}
+return 0;
+}
+function markUpdate(){
+UPD_AVAILABLE=!!(SRV_HUB&&cmpVer(SRV_HUB,HUB_VER)>0);
+var sb=document.getElementById('hubSetBtn'),bn=document.getElementById('updBanner'),bv=document.getElementById('updBannerVer');
+var acc=document.getElementById('accUpd'),rb=document.getElementById('updReloadBtn');
+if(sb)sb.classList.toggle('upd',UPD_AVAILABLE);
+if(bn)bn.classList.toggle('show',UPD_AVAILABLE);
+if(bv)bv.textContent=SRV_HUB?('v'+SRV_HUB):'';
+if(acc)acc.classList.toggle('hot',UPD_AVAILABLE);
+if(rb)rb.classList.toggle('hot',UPD_AVAILABLE);
+}
+function updInfo(){
+try{
+document.getElementById('updHub').textContent='v'+HUB_VER;
+document.getElementById('updMeta').textContent=META_HUB?('v'+META_HUB):'нет данных';
+document.getElementById('updGames').textContent=GAMES_COUNT?String(GAMES_COUNT):'—';
+var e=document.getElementById('updSrv');
+e.textContent=SRV_HUB?('v'+SRV_HUB):(IS_FILE?'офлайн-пак':SRV_STATE);
+e.classList.toggle('hot',UPD_AVAILABLE);
+e.classList.toggle('bad',SRV_STATE==='недоступно');
+}catch(e){}
+}
 function asJson(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
-function load(){
+function fetchManifest(){
 return fetch('versions.json?cb='+Date.now(),{cache:'no-store'}).then(asJson)
 .catch(function(){return fetch(MANIFEST_REMOTE+'?cb='+Date.now(),{cache:'no-store'}).then(asJson)})
 .catch(function(){return fetch(MIRROR_REMOTE+'/versions.json?cb='+Date.now(),{cache:'no-store'}).then(asJson)});
 }
-try{load().then(function(man){applyMeta((man&&man.games)||{})}).catch(function(){})}catch(e){}
-})();
+function refreshFromServer(verbose){
+if(IS_FILE){SRV_STATE='офлайн-пак';updInfo();if(verbose)try{Platform.toast('Приложение обновляет контент своим загрузчиком')}catch(e){}return Promise.resolve(null)}
+SRV_STATE='проверка…';updInfo();
+return fetchManifest().then(function(man){
+SRV_HUB=(man&&man.hub&&man.hub.version)||'';
+SRV_STATE=SRV_HUB?'получено':'недоступно';
+applyMeta((man&&man.games)||{});
+markUpdate();updInfo();
+if(verbose){
+try{Platform.toast(UPD_AVAILABLE?('Доступна v'+SRV_HUB+' — нажми «Перезагрузить без кэша»'):'Установлена актуальная версия')}catch(e){}
+}
+trackEvent('hub_update_check',{cur:HUB_VER,srv:SRV_HUB,newer:UPD_AVAILABLE?1:0});
+return man;
+}).catch(function(){
+SRV_STATE='недоступно';updInfo();
+if(verbose)try{Platform.toast('Сервер недоступен — проверь сеть')}catch(e){}
+return null;
+});
+}
+async function hardReload(){
+trackEvent('hub_hard_reload',{cur:HUB_VER,srv:SRV_HUB});
+try{if(window.caches&&caches.keys){var ks=await caches.keys();await Promise.all(ks.map(function(k){return caches.delete(k)}))}}catch(e){}
+try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){var rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(function(r){return r.unregister()}))}}catch(e){}
+try{sessionStorage.removeItem('hub_session_tracked')}catch(e){}
+var u=new URL(location.href);
+u.searchParams.set('cb',Date.now());
+u.searchParams.delete('game');
+location.replace(u.toString());
+}
 
 function openGame(url,gameName){
 try{bumpGameStat(String(url).replace(/^\.\//,'').replace(/\/$/,''))}catch(e){}
@@ -467,7 +544,13 @@ if(g&&GAME_MAP[g])setTimeout(function(){trackEvent('hub_deeplink',{game:g});open
 })();
 
 applySmartSort();
-try{if(window.GAMES_META&&window.GAMES_META.games)applyMeta(window.GAMES_META.games)}catch(e){}
+try{
+if(window.GAMES_META){META_HUB=window.GAMES_META.hub||'';applyMeta(window.GAMES_META.games)}
+}catch(e){}
+updInfo();
+refreshFromServer(false).then(function(){
+if(UPD_AVAILABLE)try{Platform.toast('Доступна v'+SRV_HUB+' — ⚙️ → Обновление')}catch(e){}
+});
 </script>
 
 <script>
@@ -650,7 +733,6 @@ im.onerror=function(){};im.src='jpg/snow1.png';
 
 resize();applyOn();
 
-/* мышь/перо — pointer; палец — touch (не обрывается при прокрутке списка) */
 window.addEventListener('pointermove',function(e){if(touchLive||e.pointerType==='touch')return;feed(e.clientX,e.clientY)},{passive:true});
 window.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')return;burst(e.clientX,e.clientY)},{passive:true});
 window.addEventListener('pointerup',function(e){if(e.pointerType==='touch')return;lastP=null},{passive:true});
@@ -679,7 +761,8 @@ window.addEventListener('blur',function(){lastP=null;touchLive=false});
 var setBtn=document.getElementById('hubSetBtn'),setClose=document.getElementById('hubSetClose');
 var chk=document.getElementById('snowOnChk'),num=document.getElementById('snowNum'),numV=document.getElementById('snowNumV');
 var dchk=document.getElementById('snowDriftChk'),clr=document.getElementById('snowResetDrift'),sortBtn=document.getElementById('sortResetBtn');
-var appAcc=document.getElementById('appAcc');
+var appAcc=document.getElementById('appAcc'),updAcc=document.getElementById('accUpd');
+var updCheck=document.getElementById('updCheckBtn'),updReload=document.getElementById('updReloadBtn'),updBanner=document.getElementById('updBanner');
 function appInfo(){
 try{
 document.getElementById('appPlat').textContent=PLAT;
@@ -690,10 +773,12 @@ b.textContent=ok?'доступен':'недоступен';b.classList.toggle('b
 document.getElementById('appGames').textContent=GAMES_COUNT?String(GAMES_COUNT):'—';
 }catch(e){}
 }
-function fillUI(){chk.checked=!!ss.on;dchk.checked=!!ss.drift;var v=wantCount();num.value=String(v);numV.textContent=String(v);appInfo()}
+function fillUI(){chk.checked=!!ss.on;dchk.checked=!!ss.drift;var v=wantCount();num.value=String(v);numV.textContent=String(v);appInfo();updInfo()}
 if(setBtn)setBtn.addEventListener('click',function(){
 try{Platform.haptic('light')}catch(e){}
-fillUI();setov.classList.add('show');trackEvent('hub_settings_open',{});
+fillUI();setov.classList.add('show');
+if(UPD_AVAILABLE&&updAcc)updAcc.open=true;
+trackEvent('hub_settings_open',{});
 });
 if(setClose)setClose.addEventListener('click',function(){setov.classList.remove('show')});
 if(setov)setov.addEventListener('click',function(ev){if(ev.target===setov)setov.classList.remove('show')});
@@ -706,7 +791,9 @@ try{localStorage.removeItem(SORT_KEY)}catch(e){}
 applySmartSort();try{Platform.toast('Порядок игр сброшен')}catch(e){}
 trackEvent('hub_sort_reset',{});
 });
-/* шторка «Приложение»: разворот сразу открывает настройки приложения, без кнопки-посредника */
+if(updCheck)updCheck.addEventListener('click',function(){try{Platform.haptic('light')}catch(e){}refreshFromServer(true)});
+if(updReload)updReload.addEventListener('click',function(){try{Platform.haptic('light')}catch(e){}hardReload()});
+if(updBanner)updBanner.addEventListener('click',function(){hardReload()});
 if(appAcc)appAcc.addEventListener('toggle',function(){
 if(!appAcc.open)return;
 appInfo();
