@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-10T12:59:27.146Z",
+ "generatedAt": "2026-12-10T13:29:21.287Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
-  "version": "3.64",
+  "version": "3.65",
   "files": [
    {
     "path": "index.html",
-    "sha256": "b843a501594b75ef9426bc38c4da74c0b06b43e221babca3970215246648ec2b",
-    "size": 52236
+    "sha256": "03ec2bcd25391786b8b34fc00b44ec054e61c53673f8f6b532d7fd5ab6556f63",
+    "size": 52795
    },
    {
     "path": "js/platform.js",
@@ -63,6 +63,11 @@
     "path": "jpg/snow5.png",
     "sha256": "b355beb8c9ecf4d4363c40cbb5a5d8466cd6e65b6422079afec52e269117ae4f",
     "size": 17753
+   },
+   {
+    "path": "games-meta.js",
+    "sha256": "dc2c8fffe42078364c9eecbd1c451b7a10e3f4e468796bcbab45ef1b8feb367b",
+    "size": 1587
    }
   ]
  },
@@ -455,18 +460,6 @@
      "path": "mahjong/index.html",
      "sha256": "7a19da0cb827406c5344c870fd88d90881a595395cdfc96b1885ff1b87b2f94d",
      "size": 35022
-    }
-   ]
-  },
-  "arkanoid": {
-   "version": "0",
-   "online": false,
-   "addedAt": "2026-10-01",
-   "files": [
-    {
-     "path": "arkanoid/index.html",
-     "sha256": "e67922b80514c7ac476efdcc2e76502463dd5b0cf87680d1c0210867a7830342",
-     "size": 47594
     }
    ]
   },
