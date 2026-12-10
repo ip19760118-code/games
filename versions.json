@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-10T14:49:12.145Z",
+ "generatedAt": "2026-12-10T15:25:35.274Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
-  "version": "3.65",
+  "version": "3.66",
   "files": [
    {
     "path": "index.html",
-    "sha256": "03ec2bcd25391786b8b34fc00b44ec054e61c53673f8f6b532d7fd5ab6556f63",
-    "size": 52795
+    "sha256": "e864c4500b15abf77c507d43b3908f98f31170d452831ecf50ffdf96a0c8f8b1",
+    "size": 58373
    },
    {
     "path": "js/platform.js",
@@ -66,8 +66,8 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "564b93e59e5e84e0963821a630237e50b7ff66f9fdadc92926c2aa61de761fc9",
-    "size": 1652
+    "sha256": "ad6d1c9cf4fc27103ddc8061a7918a4f0d11a7aaddcd9b9b64e25ba1fb31414f",
+    "size": 1654
    }
   ]
  },
@@ -464,14 +464,14 @@
    ]
   },
   "arkanoid": {
-   "version": "0",
+   "version": "1.0",
    "online": false,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "arkanoid/index.html",
-     "sha256": "e67922b80514c7ac476efdcc2e76502463dd5b0cf87680d1c0210867a7830342",
-     "size": 47594
+     "sha256": "c8a6bbe88cfd4862253274ec808c689cd09eadc08c12e8042bf4c82035c2e7d3",
+     "size": 47626
     }
    ]
   },
