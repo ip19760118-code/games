@@ -1,546 +1,715 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Игровой центр</title>
-  <meta property="og:title" content="Игровой центр">
-  <meta property="og:description" content="Мини-игры: выбирай, играй и делись рекордами с друзьями.">
-  <meta property="og:image" content="https://ip19760118-code.github.io/games/icon-512.png">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#070b16">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
-  <script src="./js/platform.js"></script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-ZD8QE6XKTR', {'page_title': document.title, 'page_path': location.pathname});
-  </script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; overscroll-behavior: none; overscroll-behavior-y: none; }
-    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #070b16; font-family: system-ui, -apple-system, sans-serif; touch-action: pan-y; user-select: none; -webkit-user-select: none; overscroll-behavior: none; overscroll-behavior-y: none; }
-    .wrap { width: 100vw; height: 100vh; display: flex; padding: 16px; padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
-    .panel { position: relative; margin: auto; width: 100%; max-width: min(420px, 100%); padding: 22px 16px; border-radius: 24px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28); text-align: center; color: #eaf0ff; flex-shrink: 0; }
-    h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
-    .hub-logo { width: 34px; height: 34px; border-radius: 9px; margin-right: 8px; vertical-align: -4px; box-shadow: 0 2px 10px rgba(124, 255, 196, 0.35); }
-    .hub-subtitle { margin: 0 0 8px; color: #7cffc4; font-size: clamp(13px, 3.6vw, 15px); font-weight: 700; }
-    .hub-desc { margin: 0 16px; color: #a8b4d8; font-size: clamp(12px, 3.4vw, 14px); line-height: 1.45; }
-    .download-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 16px; margin-bottom: 16px; border-radius: 18px; border: 1px solid rgba(124, 255, 196, 0.5); background: linear-gradient(135deg, rgba(124, 255, 196, 0.14), rgba(51, 214, 255, 0.12)); color: #7cffc4; font-size: clamp(14px, 4vw, 16px); font-weight: 700; cursor: pointer; transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease; font-family: inherit; }
-    .download-btn:active { transform: scale(0.98); background: linear-gradient(135deg, rgba(124, 255, 196, 0.24), rgba(51, 214, 255, 0.22)); }
-    .set-btn { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.07); color: #eaf0ff; font-size: 20px; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center; padding: 0; font-family: inherit; }
-    .game-btn { width: 100%; display: flex; align-items: center; gap: 12px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; background: rgba(255, 255, 255, 0.06); color: #eaf0ff; padding: 12px; margin-bottom: 10px; cursor: pointer; text-align: left; transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease; font-family: inherit; font-size: inherit; touch-action: manipulation; min-width: 0; }
-    .game-btn:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.10); }
-    .game-btn.disabled { opacity: 0.45; cursor: default; }
-    .game-emoji { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; background: rgba(124, 255, 196, 0.12); border: 1px solid rgba(124, 255, 196, 0.18); flex-shrink: 0; }
-    .game-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
-    .game-text b { font-size: clamp(15px, 4.2vw, 17px); color: #ffffff; }
-    .game-text small { font-size: clamp(11px, 3.2vw, 13px); color: #a8b4d8; line-height: 1.25; }
-    .tag-new { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 10px; background: rgba(255, 209, 102, 0.16); border: 1px solid rgba(255, 209, 102, 0.55); color: #ffd166; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; vertical-align: middle; animation: newPulse 1.6s ease-in-out infinite; }
-    @keyframes newPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 209, 102, 0); } 50% { box-shadow: 0 0 10px 2px rgba(255, 209, 102, 0.35); } }
-    .game-ver { margin-left: auto; align-self: center; font-family: monospace; font-size: 10px; color: #8a94a6; background: rgba(0, 0, 0, 0.25); border-radius: 8px; padding: 2px 6px; flex-shrink: 0; }
-    .hub-foot { margin: 12px 0 0; color: #6b7699; font-size: 12px; }
-    .hub-ver { margin: 6px 0 0; color: #4d5670; font-size: 10px; font-family: monospace; letter-spacing: 1px; }
-    .hub-ver .plat { color: #7cffc4; font-weight: 700; }
-    .tag-online { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 10px; background: rgba(124, 255, 196, 0.15); border: 1px solid rgba(124, 255, 196, 0.4); color: #7cffc4; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; vertical-align: middle; }
-    .dl-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(5px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 16px; }
-    .dl-overlay.show { display: flex; }
-    .dl-card { background: #1b2228; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 24px; padding: 22px; max-width: 420px; width: 100%; text-align: center; position: relative; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); color: #eaf0ff; max-height: 88vh; overflow-y: auto; }
-    .dl-card h2 { font-size: 20px; margin: 0 0 14px; color: #7cffc4; }
-    .dl-opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 8px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); cursor: pointer; text-align: left; font-family: inherit; color: #eaf0ff; width: 100%; transition: background 0.15s ease, border-color 0.15s ease; }
-    .dl-opt:active { background: rgba(255, 255, 255, 0.1); }
-    .dl-opt.disabled { opacity: 0.4; cursor: default; }
-    .dl-opt .emoji { font-size: 28px; width: 44px; height: 44px; border-radius: 12px; background: rgba(124, 255, 196, 0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .dl-opt .txt { flex: 1; min-width: 0; }
-    .dl-opt .txt b { display: block; font-size: 15px; margin-bottom: 2px; }
-    .dl-opt .txt small { display: block; font-size: 12px; color: #8a94a6; }
-    .dl-share { margin-top: 10px; padding: 12px; border-radius: 16px; border: 1px dashed rgba(124, 255, 196, 0.3); background: transparent; color: #a8b4d8; cursor: pointer; font-family: inherit; width: 100%; font-size: 13px; transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease; }
-    .dl-share:active { color: #7cffc4; border-color: rgba(124, 255, 196, 0.6); }
-    .dl-note { font-size: 11px; color: #8a94a6; margin-top: 10px; line-height: 1.4; }
-    .dl-close { position: absolute; top: 12px; right: 12px; background: rgba(255, 255, 255, 0.08); border: none; color: #eaf0ff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; transition: background 0.15s ease; }
-    /* v3.53: карточка платформы + пара кнопок источника ссылки */
-    .dl-plat { border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; text-align: left; }
-    .dl-plat-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .dl-plat-head .emoji { font-size: 26px; width: 42px; height: 42px; border-radius: 12px; background: rgba(124, 255, 196, 0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .dl-plat-head .txt { flex: 1; min-width: 0; }
-    .dl-plat-head .txt b { display: block; font-size: 15px; margin-bottom: 2px; color: #ffffff; }
-    .dl-plat-head .txt small { display: block; font-size: 12px; color: #8a94a6; }
-    .dl-links { display: flex; gap: 8px; }
-    .dl-linkbtn { flex: 1; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); color: #eaf0ff; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease; }
-    .dl-linkbtn:active { transform: scale(0.97); }
-    .dl-linkbtn.mirror { border-color: rgba(124, 255, 196, 0.5); color: #7cffc4; background: rgba(124, 255, 196, 0.08); }
-    @media (hover: hover) and (pointer: fine) {
-      .game-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(124, 255, 196, 0.45); transform: translateY(-1px); }
-      .game-btn.disabled:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.08); transform: none; }
-      .download-btn:hover { background: linear-gradient(135deg, rgba(124, 255, 196, 0.26), rgba(51, 214, 255, 0.22)); box-shadow: 0 4px 18px rgba(124, 255, 196, 0.25); }
-      .set-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(124, 255, 196, 0.45); }
-      .dl-opt:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(124, 255, 196, 0.4); }
-      .dl-opt.disabled:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
-      .dl-share:hover { color: #7cffc4; border-color: rgba(124, 255, 196, 0.6); background: rgba(124, 255, 196, 0.06); }
-      .dl-close:hover { background: rgba(255, 255, 255, 0.16); }
-      .dl-linkbtn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
-      .dl-linkbtn.mirror:hover { background: rgba(124, 255, 196, 0.16); border-color: rgba(124, 255, 196, 0.7); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Игровой центр</title>
+<meta property="og:title" content="Игровой центр">
+<meta property="og:description" content="Мини-игры: выбирай, играй и делись рекордами с друзьями.">
+<meta property="og:image" content="https://ip19760118-code.github.io/games/icon-512.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070b16">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237cffc4'/%3E%3Cstop offset='1' stop-color='%2333d6ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M22 24h20c7 0 12 5 12 12v3c0 5-4 9-9 9-3 0-5-1-7-3l-2-2H28l-2 2c-2 2-4 3-7 3-5 0-9-4-9-9v-3c0-7 5-12 12-12z' fill='url(%23g)'/%3E%3Cpath d='M17 36h9M21.5 31.5v9' stroke='%230b1220' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='34' r='2.6' fill='%230b1220'/%3E%3Ccircle cx='46' cy='39.5' r='2.6' fill='%230b1220'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b1220'/%3E%3Cpath d='M22 24h20c7 0 12 5 12 12v3c0 5-4 9-9 9-3 0-5-1-7-3l-2-2H28l-2 2c-2 2-4 3-7 3-5 0-9-4-9-9v-3c0-7 5-12 12-12z' fill='%237cffc4'/%3E%3C/svg%3E">
+<script src="./js/platform.js"></script>
+<script>
+/* Автономный режим: если js/platform.js недоступен, подставляем совместимую заглушку. */
+(function(){
+if(window.Platform&&typeof window.Platform.init==='function')return;
+var noop=function(){};
+function t(msg){try{
+var e=document.getElementById('__pt');
+if(!e){e=document.createElement('div');e.id='__pt';e.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);background:rgba(20,140,90,.96);color:#fff;font:700 13px system-ui,sans-serif;padding:9px 16px;border-radius:22px;z-index:9999;max-width:92vw;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none';document.body.appendChild(e)}
+e.textContent=msg;e.style.opacity='1';clearTimeout(e.__t);e.__t=setTimeout(function(){e.style.opacity='0'},2400);
+}catch(x){}}
+function copy(s){try{
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){t('Ссылка скопирована')},function(){t(s)});return}
+var a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();t('Ссылка скопирована');
+}catch(x){t(s)}}
+window.Platform={
+name:'web',
+init:function(o){try{if(o&&o.bg)document.documentElement.style.background=o.bg}catch(x){}},
+haptic:noop,toast:t,
+close:function(){try{if(history.length>1)history.back()}catch(x){}},
+goToHub:function(){location.href='./index.html'},
+maxClientReal:function(){return false},
+share:function(url,text){try{if(navigator.share){navigator.share({title:'Игровой центр',text:text||'',url:url}).catch(function(){copy(url)});return}}catch(x){}copy(url)},
+shareGame:function(key,text){var u=location.href.split('?')[0].replace(/[^/]*$/,'')+key+'/';this.share(u,text)}
+};
+})();
+</script>
+<!-- GA4: статическая загрузка ВСЕГДА (в т.ч. в оболочках ПК/Android).
+     page_location задаём каноническим https — иначе GA4 отбрасывает хиты с file://. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR" onload="this.dataset.ok='1'" onerror="this.dataset.err='1'"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+var GA_ID='G-ZD8QE6XKTR';
+var GA_BASE='https://ip19760118-code.github.io/games/';
+var GA_DEBUG=false;
+try{GA_DEBUG=new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){}
+gtag('js',new Date());
+gtag('config',GA_ID,{
+page_title:'Игровой центр',
+page_path:'/hub',
+page_location:GA_BASE,
+transport_type:'beacon',
+send_page_view:true,
+debug_mode:GA_DEBUG
+});
+</script>
+<style>
+*, *::before, *::after { box-sizing: border-box; overscroll-behavior: none; overscroll-behavior-y: none; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #070b16; font-family: system-ui, -apple-system, sans-serif; touch-action: pan-y; user-select: none; -webkit-user-select: none; overscroll-behavior: none; overscroll-behavior-y: none; }
+.wrap { width: 100vw; height: 100vh; display: flex; padding: 16px; padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: #7cffc4 rgba(0,0,0,.35); }
+.wrap::-webkit-scrollbar { width: 10px; }
+.wrap::-webkit-scrollbar-track { background: rgba(0,0,0,.35); }
+.wrap::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#7cffc4,#33d6ff); border-radius: 9px; border: 2px solid rgba(0,0,0,.35); }
+.wrap::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,#a8ffd9,#5ce4ff); }
+.panel { position: relative; margin: auto; width: 100%; max-width: min(420px, 100%); padding: 22px 16px; border-radius: 24px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28); text-align: center; color: #eaf0ff; flex-shrink: 0; }
+h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
+.hub-logo { width: 34px; height: 34px; border-radius: 9px; margin-right: 8px; vertical-align: -4px; box-shadow: 0 2px 10px rgba(124, 255, 196, 0.35); }
+.hub-subtitle { margin: 0 0 8px; color: #7cffc4; font-size: clamp(13px, 3.6vw, 15px); font-weight: 700; }
+.hub-desc { margin: 0 16px; color: #a8b4d8; font-size: clamp(12px, 3.4vw, 14px); line-height: 1.45; }
+.download-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 16px; margin-bottom: 16px; border-radius: 18px; border: 1px solid rgba(124, 255, 196, 0.5); background: linear-gradient(135deg, rgba(124, 255, 196, 0.14), rgba(51, 214, 255, 0.12)); color: #7cffc4; font-size: clamp(14px, 4vw, 16px); font-weight: 700; cursor: pointer; transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease; font-family: inherit; }
+.download-btn:active { transform: scale(0.98); background: linear-gradient(135deg, rgba(124, 255, 196, 0.24), rgba(51, 214, 255, 0.22)); }
+.set-btn { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.07); color: #eaf0ff; font-size: 19px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit; transition: background .15s ease, border-color .15s ease, transform .3s ease; }
+.set-btn:active { transform: scale(.94) rotate(40deg); }
+.game-btn { width: 100%; display: flex; align-items: center; gap: 12px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; background: rgba(255, 255, 255, 0.06); color: #eaf0ff; padding: 12px; margin-bottom: 10px; cursor: pointer; text-align: left; transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease; font-family: inherit; font-size: inherit; touch-action: manipulation; min-width: 0; }
+.game-btn:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.10); }
+.game-btn.disabled { opacity: 0.45; cursor: default; }
+.game-emoji { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; background: rgba(124, 255, 196, 0.12); border: 1px solid rgba(124, 255, 196, 0.18); flex-shrink: 0; }
+.game-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.game-text b { font-size: clamp(15px, 4.2vw, 17px); color: #ffffff; }
+.game-text small { font-size: clamp(11px, 3.2vw, 13px); color: #a8b4d8; line-height: 1.25; }
+.tag-new { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 10px; background: rgba(255, 209, 102, 0.16); border: 1px solid rgba(255, 209, 102, 0.55); color: #ffd166; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; vertical-align: middle; animation: newPulse 1.6s ease-in-out infinite; }
+@keyframes newPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 209, 102, 0); } 50% { box-shadow: 0 0 10px 2px rgba(255, 209, 102, 0.35); } }
+.game-ver { margin-left: auto; align-self: center; font-family: monospace; font-size: 10px; color: #8a94a6; background: rgba(0, 0, 0, 0.25); border-radius: 8px; padding: 2px 6px; flex-shrink: 0; }
+.hub-foot { margin: 12px 0 0; color: #6b7699; font-size: 12px; }
+.hub-ver { margin: 6px 0 0; color: #4d5670; font-size: 10px; font-family: monospace; letter-spacing: 1px; }
+.hub-ver .plat { color: #7cffc4; font-weight: 700; }
+.tag-online { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 10px; background: rgba(124, 255, 196, 0.15); border: 1px solid rgba(124, 255, 196, 0.4); color: #7cffc4; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; vertical-align: middle; }
+.snowlayer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; display: block; }
+.dl-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(5px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 16px; }
+.dl-overlay.show { display: flex; }
+.dl-card { background: #1b2228; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 24px; padding: 22px; max-width: 420px; width: 100%; text-align: center; position: relative; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); color: #eaf0ff; max-height: 88vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #7cffc4 rgba(0,0,0,.35); }
+.dl-card::-webkit-scrollbar { width: 9px; }
+.dl-card::-webkit-scrollbar-track { background: rgba(0,0,0,.35); border-radius: 9px; }
+.dl-card::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#7cffc4,#33d6ff); border-radius: 9px; border: 2px solid rgba(0,0,0,.3); }
+.dl-card h2 { font-size: 20px; margin: 0 0 14px; color: #7cffc4; }
+.dl-opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 8px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); cursor: pointer; text-align: left; font-family: inherit; color: #eaf0ff; width: 100%; transition: background 0.15s ease, border-color 0.15s ease; }
+.dl-opt:active { background: rgba(255, 255, 255, 0.1); }
+.dl-opt .emoji { font-size: 28px; width: 44px; height: 44px; border-radius: 12px; background: rgba(124, 255, 196, 0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dl-opt .txt { flex: 1; min-width: 0; }
+.dl-opt .txt b { display: block; font-size: 15px; margin-bottom: 2px; }
+.dl-opt .txt small { display: block; font-size: 12px; color: #8a94a6; }
+.dl-share { margin-top: 10px; padding: 12px; border-radius: 16px; border: 1px dashed rgba(124, 255, 196, 0.3); background: transparent; color: #a8b4d8; cursor: pointer; font-family: inherit; width: 100%; font-size: 13px; transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease; }
+.dl-share:active { color: #7cffc4; border-color: rgba(124, 255, 196, 0.6); }
+.dl-note { font-size: 11px; color: #8a94a6; margin-top: 10px; line-height: 1.45; text-align: left; }
+.dl-close { position: absolute; top: 12px; right: 12px; background: rgba(255, 255, 255, 0.08); border: none; color: #eaf0ff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; transition: background 0.15s ease; }
+.dl-plat { border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; text-align: left; }
+.dl-plat-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.dl-plat-head .emoji { font-size: 26px; width: 42px; height: 42px; border-radius: 12px; background: rgba(124, 255, 196, 0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dl-plat-head .txt { flex: 1; min-width: 0; }
+.dl-plat-head .txt b { display: block; font-size: 15px; margin-bottom: 2px; color: #ffffff; }
+.dl-plat-head .txt small { display: block; font-size: 12px; color: #8a94a6; }
+.dl-links { display: flex; gap: 8px; }
+.dl-linkbtn { flex: 1; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); color: #eaf0ff; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease; }
+.dl-linkbtn:active { transform: scale(0.97); }
+.dl-linkbtn.mirror { border-color: rgba(124, 255, 196, 0.5); color: #7cffc4; background: rgba(124, 255, 196, 0.08); }
+.set-sec { display: flex; align-items: center; gap: 9px; margin: 16px 0 9px; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #7cffc4; }
+.set-sec::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(124,255,196,.45), transparent); }
+.set-sec:first-of-type { margin-top: 4px; }
+.sn-chk { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); cursor: pointer; font-size: 14px; color: #eaf0ff; margin-bottom: 8px; text-align: left; }
+.sn-chk input { width: 19px; height: 19px; accent-color: #7cffc4; flex: 0 0 auto; }
+.sn-row { margin: 12px 0; text-align: left; }
+.sn-row > label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #8a94a6; margin-bottom: 7px; }
+.sn-row input[type=range] { width: 100%; height: 7px; -webkit-appearance: none; appearance: none; border-radius: 6px; border: none; cursor: pointer; background: linear-gradient(90deg, #2b4a6b, #7cffc4); }
+.sn-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffffff, #7cffc4 55%, #2b8f68); border: 1px solid #06231a; box-shadow: 0 0 10px rgba(124,255,196,.6); }
+.sn-row input[type=range]::-moz-range-thumb { width: 19px; height: 19px; border: 1px solid #06231a; border-radius: 50%; background: #7cffc4; }
+.sn-val { color: #7cffc4; font-weight: 800; }
+.ga-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12.5px; text-align: left; }
+.ga-row b { color: #7cffc4; font-family: monospace; font-size: 12px; text-align: right; word-break: break-all; }
+.ga-row b.bad { color: #ffb3b3; }
+@media (hover: hover) and (pointer: fine) {
+.game-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(124, 255, 196, 0.45); transform: translateY(-1px); }
+.game-btn.disabled:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.08); transform: none; }
+.download-btn:hover { background: linear-gradient(135deg, rgba(124, 255, 196, 0.26), rgba(51, 214, 255, 0.22)); box-shadow: 0 4px 18px rgba(124, 255, 196, 0.25); }
+.set-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(124, 255, 196, 0.45); transform: rotate(45deg); }
+.dl-opt:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(124, 255, 196, 0.4); }
+.dl-share:hover { color: #7cffc4; border-color: rgba(124, 255, 196, 0.6); background: rgba(124, 255, 196, 0.06); }
+.dl-close:hover { background: rgba(255, 255, 255, 0.16); }
+.dl-linkbtn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
+.dl-linkbtn.mirror:hover { background: rgba(124, 255, 196, 0.16); border-color: rgba(124, 255, 196, 0.7); }
+}
+@media (prefers-reduced-motion: reduce) { .snowlayer { opacity: .5; } }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="panel">
-      <button class="set-btn" id="hubSetBtn" aria-label="Настройки">⚙️</button>
-      <h1><img class="hub-logo" src="./icon-512.png" alt="">Игровой центр</h1>
-      <p class="hub-subtitle" id="hubSubtitle">Мини-игры в Telegram, VK и MAX</p>
+<canvas id="snowLayer" class="snowlayer" aria-hidden="true"></canvas>
+<div class="wrap" id="hubWrap">
+<div class="panel" id="hubPanel">
+<button class="set-btn" id="hubSetBtn" aria-label="Настройки хаба" title="Настройки хаба">⚙️</button>
+<h1><img class="hub-logo" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237cffc4'/%3E%3Cstop offset='1' stop-color='%2333d6ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M22 24h20c7 0 12 5 12 12v3c0 5-4 9-9 9-3 0-5-1-7-3l-2-2H28l-2 2c-2 2-4 3-7 3-5 0-9-4-9-9v-3c0-7 5-12 12-12z' fill='url(%23g)'/%3E%3Cpath d='M17 36h9M21.5 31.5v9' stroke='%230b1220' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='34' r='2.6' fill='%230b1220'/%3E%3Ccircle cx='46' cy='39.5' r='2.6' fill='%230b1220'/%3E%3C/svg%3E">Игровой центр</h1>
+<p class="hub-subtitle" id="hubSubtitle">Мини-игры в Telegram, VK и MAX</p>
+<button class="download-btn" id="downloadBtn">📥 Приложение для ПК и Android</button>
+<p class="hub-desc" id="hubDesc">Аркады, головоломки, классика и онлайн‑партии — всё в одном центре. В браузере и мессенджерах игры запускаются без установки: нажми и играй. Для ПК есть приложение Windows: оно устанавливается один раз, хранит игры на устройстве (работают офлайн) и само обновляет контент. Для Android — лёгкое приложение с офлайн-играми. Ссылки на установщики — в кнопке выше: скопируй или отправь другу, открой в браузере и скачай. Список игр умный: новинки сами поднимаются наверх, любимые игры держатся выше остальных, а недели без запуска опускают игру вниз. Новинки неделю помечены значком NEW. Новые игры добавляются регулярно.</p>
+<div id="gamesList">
+<button class="game-btn" data-game="trend-catch" id="trendCatchBtn"><span class="game-emoji">📈</span><span class="game-text"><b>Trend Catch</b><small>Лови тренды интернета и избегай инфошум</small></span></button>
+<button class="game-btn" data-game="lights-out" id="lightsOutBtn"><span class="game-emoji">💡</span><span class="game-text"><b>Выключи Свет</b><small>Логическая головоломка</small></span></button>
+<button class="game-btn" data-game="arkanoid" id="arkanoidBtn"><span class="game-emoji">🧱</span><span class="game-text"><b>Neon Arkanoid 3D</b><small>Классический арканоид с бонусами и ловушками</small></span></button>
+<button class="game-btn" data-game="domino" id="dominoBtn"><span class="game-emoji">🧩</span><span class="game-text"><b>Домино <span class="tag-online">ONLINE</span></b><small>Классика, игра с ИИ или друзьями до 4</small></span></button>
+<button class="game-btn" data-game="shooter" id="shooterBtn"><span class="game-emoji">🔫</span><span class="game-text"><b>3D Shooter</b><small>3D-шутер с волнами врагов и тремя видами оружия</small></span></button>
+<button class="game-btn" data-game="fruit-samurai" id="fruitSamuraiBtn"><span class="game-emoji">🍉</span><span class="game-text"><b>Фруктовый самурай</b><small>Режь фрукты на лету и уворачивайся от бомб</small></span></button>
+<button class="game-btn" data-game="chess" id="chessBtn"><span class="game-emoji">♟️</span><span class="game-text"><b>Шахматы <span class="tag-online">ONLINE</span></b><small>Игра с ИИ или с другом онлайн</small></span></button>
+<button class="game-btn" data-game="durak" id="durakBtn"><span class="game-emoji">🃏</span><span class="game-text"><b>Дурак <span class="tag-online">ONLINE</span></b><small>Подкидной, переводной, игра с ИИ или друзьями до 4</small></span></button>
+<button class="game-btn" data-game="poker" id="pokerBtn"><span class="game-emoji">♠️</span><span class="game-text"><b>Покер <span class="tag-online">ONLINE</span></b><small>Техасский Холдем No-Limit, до 9 игроков</small></span></button>
+<button class="game-btn" data-game="nardy" id="nardyBtn"><span class="game-emoji">🎲</span><span class="game-text"><b>Нарды <span class="tag-online">ONLINE</span></b><small>Классические длинные, игра с ИИ или с другом онлайн</small></span></button>
+<button class="game-btn" data-game="shashki" id="shashkiBtn"><span class="game-emoji">⚫</span><span class="game-text"><b>Шашки <span class="tag-online">ONLINE</span></b><small>Русские шашки, игра с ИИ или с другом онлайн</small></span></button>
+<button class="game-btn" data-game="minesweeper" id="minesBtn"><span class="game-emoji">💣</span><span class="game-text"><b>Сапёр</b><small>3 жизни, 3 уровня, скины, очки за жизни</small></span></button>
+<button class="game-btn" data-game="crystals" id="crystalsBtn"><span class="game-emoji">💎</span><span class="game-text"><b>Кристаллы</b><small>Match‑3: бонусы, молнии, котики, корзины, 4 режима</small></span></button>
+<button class="game-btn" data-game="solitaire" id="solitaireBtn"><span class="game-emoji">♠️</span><span class="game-text"><b>Косынка</b><small>Классический пасьянс</small></span></button>
+<button class="game-btn" data-game="seabattle" id="seabattleBtn"><span class="game-emoji">🚢</span><span class="game-text"><b>Морской бой <span class="tag-online">ONLINE</span></b><small>Дуэль с ИИ или с другом онлайн</small></span></button>
+<button class="game-btn" data-game="mahjong" id="mahjongBtn"><span class="game-emoji">🀄</span><span class="game-text"><b>Маджонг</b><small>Пасьянс</small></span></button>
+<button class="game-btn" data-game="tetris" id="tetrisBtn"><span class="game-emoji">🧱</span><span class="game-text"><b>Тетрис</b><small>Классика, 6 уровней</small></span></button>
+<button class="game-btn" data-game="pyatnashki" id="pyatnashkiBtn"><span class="game-emoji">🧩</span><span class="game-text"><b>Пятнашки</b><small>Классическая головоломка</small></span></button>
+<button class="game-btn" data-game="tictactoe" id="tictactoeBtn"><span class="game-emoji">❌</span><span class="game-text"><b>Крестики-нолики <span class="tag-online">ONLINE</span></b><small>Игра с ИИ или с другом онлайн</small></span></button>
+<button class="game-btn" data-game="findpair" id="findpairBtn"><span class="game-emoji">🎴</span><span class="game-text"><b>Найди пару</b><small>Тренировка памяти: запомни картинки и собери все пары</small></span></button>
+<button class="game-btn" data-game="spider" id="spiderBtn"><span class="game-emoji">🕷</span><span class="game-text"><b>Паук</b><small>Пасьянс: 104 карты, 1–4 масти, отмена и подсказки</small></span></button>
+<button class="game-btn" data-game="dungeon" id="dungeonBtn"><span class="game-emoji">🕯</span><span class="game-text"><b>Подземелье Сапёра</b><small>Рогалик-сапёр: копай, обходи опасности, собирай монеты</small></span></button>
+<button class="game-btn" data-game="pyramid" id="pyramidBtn"><span class="game-emoji">🔺</span><span class="game-text"><b>Пирамида</b><small>Пасьянс: убери 28 карт парами в сумме 13, короли — сами</small></span></button>
+<button class="game-btn disabled" disabled><span class="game-emoji">🚧</span><span class="game-text"><b>Скоро</b><small>Здесь появится новая игра</small></span></button>
+</div>
+<p class="hub-foot">Новые игры появляются здесь регулярно</p>
+<p class="hub-ver" id="hubVer">hub v3.62 · <span class="plat" id="platTag">web</span></p>
+</div>
+</div>
 
-      <button class="download-btn" id="downloadBtn">📥 Приложение для ПК и Android</button>
+<div class="dl-overlay" id="dlOverlay" data-screen="1">
+<div class="dl-card">
+<button class="dl-close" id="dlClose" aria-label="Закрыть">×</button>
+<div id="dlScreen1">
+<h2>📤 Ссылки на приложение</h2>
+<button class="dl-opt" id="dlActShare"><span class="emoji">📤</span><span class="txt"><b>Отправить ссылку</b><small>Почта, мессенджеры, SMS — системный выбор</small></span></button>
+<button class="dl-opt" id="dlActLink"><span class="emoji">💾</span><span class="txt"><b>Скачать ссылку</b><small>Скопировать ссылку в буфер обмена — вставь куда угодно</small></span></button>
+</div>
+<div id="dlScreen2" style="display:none">
+<button class="dl-share" id="dlBack" style="margin-top:0;margin-bottom:12px">← Назад к действиям</button>
+<h2 id="dlScreen2Title">Выберите платформу</h2>
+<div class="dl-plat">
+<div class="dl-plat-head"><span class="emoji">🪟</span><span class="txt"><b>Windows 7 и новее</b><small>Установщик для ПК и ноутбуков</small></span></div>
+<div class="dl-links"><button class="dl-linkbtn" id="dlWinDirect">Прямая ссылка</button><button class="dl-linkbtn mirror" id="dlWinMirror">Зеркало</button></div>
+</div>
+<div class="dl-plat">
+<div class="dl-plat-head"><span class="emoji">🤖</span><span class="txt"><b>Android 8 и новее</b><small>APK лёгкого приложения</small></span></div>
+<div class="dl-links"><button class="dl-linkbtn" id="dlAndDirect">Прямая ссылка</button><button class="dl-linkbtn mirror" id="dlAndMirror">Зеркало</button></div>
+</div>
+<div class="dl-note">«Прямая ссылка» — GitHub; «Зеркало» — резервный сервер (если GitHub недоступен). Получатель открывает ссылку в браузере и скачивает установщик.</div>
+</div>
+</div>
+</div>
 
-      <p class="hub-desc" id="hubDesc">Аркады, головоломки, классика и онлайн‑партии — всё в одном центре. В браузере и мессенджерах игры запускаются без установки: нажми и играй. Для ПК есть приложение Windows: оно устанавливается один раз, хранит игры на устройстве (работают офлайн) и само обновляет контент. Для Android — лёгкое приложение с офлайн-играми. Ссылки на установщики — в кнопке выше: скопируй или отправь другу, открой в браузере и скачай. Список игр умный: новинки сами поднимаются наверх, любимые игры держатся выше остальных, а недели без запуска опускают игру вниз. Новинки неделю помечены значком NEW. Новые игры добавляются регулярно.</p>
+<div class="dl-overlay" id="hubSetOverlay">
+<div class="dl-card">
+<button class="dl-close" id="hubSetClose" aria-label="Закрыть">×</button>
+<h2>⚙️ Настройки хаба</h2>
 
-      <div id="gamesList">
-        <button class="game-btn" data-game="trend-catch" id="trendCatchBtn"><span class="game-emoji">📈</span><span class="game-text"><b>Trend Catch</b><small>Лови тренды интернета и избегай инфошум</small></span></button>
-        <button class="game-btn" data-game="lights-out" id="lightsOutBtn"><span class="game-emoji">💡</span><span class="game-text"><b>Выключи Свет</b><small>Логическая головоломка</small></span></button>
-        <button class="game-btn" data-game="arkanoid" id="arkanoidBtn"><span class="game-emoji">🧱</span><span class="game-text"><b>Neon Arkanoid 3D</b><small>Классический арканоид с бонусами и ловушками</small></span></button>
-        <button class="game-btn" data-game="domino" id="dominoBtn"><span class="game-emoji">🧩</span><span class="game-text"><b>Домино <span class="tag-online">ONLINE</span></b><small>Классика, игра с ИИ или друзьями до 4</small></span></button>
-        <button class="game-btn" data-game="shooter" id="shooterBtn"><span class="game-emoji">🔫</span><span class="game-text"><b>3D Shooter</b><small>3D-шутер с волнами врагов и тремя видами оружия</small></span></button>
-        <button class="game-btn" data-game="fruit-samurai" id="fruitSamuraiBtn"><span class="game-emoji">🍉</span><span class="game-text"><b>Фруктовый самурай</b><small>Режь фрукты на лету и уворачивайся от бомб</small></span></button>
-        <button class="game-btn" data-game="chess" id="chessBtn"><span class="game-emoji">♟️</span><span class="game-text"><b>Шахматы <span class="tag-online">ONLINE</span></b><small>Игра с ИИ или с другом онлайн</small></span></button>
-        <button class="game-btn" data-game="durak" id="durakBtn"><span class="game-emoji">🃏</span><span class="game-text"><b>Дурак <span class="tag-online">ONLINE</span></b><small>Подкидной, переводной, игра с ИИ или друзьями до 4</small></span></button>
-        <button class="game-btn" data-game="poker" id="pokerBtn"><span class="game-emoji">♠️</span><span class="game-text"><b>Покер <span class="tag-online">ONLINE</span></b><small>Техасский Холдем No-Limit, до 9 игроков</small></span></button>
-        <button class="game-btn" data-game="nardy" id="nardyBtn"><span class="game-emoji">🎲</span><span class="game-text"><b>Нарды <span class="tag-online">ONLINE</span></b><small>Классические длинные, игра с ИИ или с другом онлайн</small></span></button>
-        <button class="game-btn" data-game="shashki" id="shashkiBtn"><span class="game-emoji">⚫</span><span class="game-text"><b>Шашки <span class="tag-online">ONLINE</span></b><small>Русские шашки, игра с ИИ или с другом онлайн</small></span></button>
-        <button class="game-btn" data-game="minesweeper" id="minesBtn"><span class="game-emoji">💣</span><span class="game-text"><b>Сапёр</b><small>3 жизни, 3 уровня, скины, очки за жизни</small></span></button>
-        <button class="game-btn" data-game="crystals" id="crystalsBtn"><span class="game-emoji">💎</span><span class="game-text"><b>Кристаллы</b><small>Match‑3: бонусы, молнии, котики, корзины, 4 режима</small></span></button>
-        <button class="game-btn" data-game="solitaire" id="solitaireBtn"><span class="game-emoji">♠️</span><span class="game-text"><b>Косынка</b><small>Классический пасьянс</small></span></button>
-        <button class="game-btn" data-game="seabattle" id="seabattleBtn"><span class="game-emoji">🚢</span><span class="game-text"><b>Морской бой <span class="tag-online">ONLINE</span></b><small>Дуэль с ИИ или с другом онлайн</small></span></button>
-        <button class="game-btn" data-game="mahjong" id="mahjongBtn"><span class="game-emoji">🀄</span><span class="game-text"><b>Маджонг</b><small>Пасьянс</small></span></button>
-        <button class="game-btn" data-game="tetris" id="tetrisBtn"><span class="game-emoji">🧱</span><span class="game-text"><b>Тетрис</b><small>Классика, 6 уровней</small></span></button>
-        <button class="game-btn" data-game="pyatnashki" id="pyatnashkiBtn"><span class="game-emoji">🧩</span><span class="game-text"><b>Пятнашки</b><small>Классическая головоломка</small></span></button>
-        <button class="game-btn" data-game="tictactoe" id="tictactoeBtn"><span class="game-emoji">❌</span><span class="game-text"><b>Крестики-нолики <span class="tag-online">ONLINE</span></b><small>Игра с ИИ или с другом онлайн</small></span></button>
-        <button class="game-btn" data-game="findpair" id="findpairBtn"><span class="game-emoji">🎴</span><span class="game-text"><b>Найди пару</b><small>Тренировка памяти: запомни картинки и собери все пары</small></span></button>
-        <button class="game-btn" data-game="spider" id="spiderBtn"><span class="game-emoji">🕷</span><span class="game-text"><b>Паук</b><small>Пасьянс: 104 карты, 1–4 масти, отмена и подсказки</small></span></button>
-        <button class="game-btn" data-game="dungeon" id="dungeonBtn"><span class="game-emoji">🕯</span><span class="game-text"><b>Подземелье Сапёра</b><small>Рогалик-сапёр: копай, обходи опасности, собирай монеты</small></span></button>
-        <button class="game-btn" data-game="pyramid" id="pyramidBtn"><span class="game-emoji">🔺</span><span class="game-text"><b>Пирамида</b><small>Пасьянс: убери 28 карт парами в сумме 13, короли — сами</small></span></button>
-        <button class="game-btn disabled" disabled><span class="game-emoji">🚧</span><span class="game-text"><b>Скоро</b><small>Здесь появится новая игра</small></span></button>
-      </div>
+<div class="set-sec">❄️ Снег</div>
+<label class="sn-chk"><input type="checkbox" id="snowOnChk"> Снежинки включены</label>
+<div class="sn-row">
+<label>Количество на экране · <span class="sn-val" id="snowNumV">110</span></label>
+<input type="range" id="snowNum" min="20" max="320" step="10" value="110">
+</div>
+<label class="sn-chk"><input type="checkbox" id="snowDriftChk"> Сугроб по нижней границе экрана</label>
+<button class="dl-share" id="snowResetDrift" style="margin-top:2px">🧹 Счистить сугроб</button>
+<div class="dl-note">Вихрь закручивает снежинки только рядом с касанием — радиус около <b>30 % ширины экрана</b>, сила одинакова на ПК и смартфоне. Сугроб копится <b>по нижней кромке экрана</b> и не превышает 15 px.</div>
 
-      <p class="hub-foot">Новые игры появляются здесь регулярно</p>
-      <p class="hub-ver" id="hubVer">hub v3.56 · <span class="plat" id="platTag">web</span></p>
-    </div>
-  </div>
+<div class="set-sec">📋 Список игр</div>
+<button class="dl-share" id="sortResetBtn" style="margin-top:2px">↕️ Сбросить умный порядок</button>
+<div class="dl-note">Порядок строится по частоте запусков и свежести новинок. Сброс вернёт исходную редакционную последовательность.</div>
 
-  <div class="dl-overlay" id="dlOverlay" data-screen="1">
-    <div class="dl-card">
-      <button class="dl-close" id="dlClose" aria-label="Закрыть">×</button>
-      <div id="dlScreen1">
-        <h2>📤 Ссылки на приложение</h2>
-        <button class="dl-opt" id="dlActShare">
-          <span class="emoji">📤</span>
-          <span class="txt"><b>Отправить ссылку</b><small>Почта, мессенджеры, SMS — системный выбор</small></span>
-        </button>
-        <button class="dl-opt" id="dlActLink">
-          <span class="emoji">💾</span>
-          <span class="txt"><b>Скачать ссылку</b><small>Скопировать ссылку в буфер обмена — вставь куда угодно</small></span>
-        </button>
-      </div>
-      <div id="dlScreen2" style="display:none">
-        <button class="dl-share" id="dlBack" style="margin-top:0;margin-bottom:12px">← Назад к действиям</button>
-        <h2 id="dlScreen2Title">Выберите платформу</h2>
+<div class="set-sec">📊 Аналитика</div>
+<div class="ga-row"><span>Поток GA4</span><b id="gaId">—</b></div>
+<div class="ga-row"><span>Скрипт gtag.js</span><b id="gaState">—</b></div>
+<div class="ga-row"><span>Платформа</span><b id="gaPlat">—</b></div>
+<div class="ga-row"><span>Адрес страницы</span><b id="gaLoc">—</b></div>
+<button class="dl-share" id="gaTestBtn" style="margin-top:8px">🧪 Отправить тестовое событие</button>
+<div class="dl-note">События уходят через <b>beacon</b> и не теряются при переходе в игру. Адрес страницы всегда канонический https — иначе GA4 отбрасывает хиты из приложений ПК/Android. Если статус «заблокирован», данные не придут: мешает адблок или сеть. Для отладки открой хаб с <b>?ga_debug=1</b> и смотри GA4 → Администратор → DebugView.</div>
 
-        <div class="dl-plat">
-          <div class="dl-plat-head">
-            <span class="emoji">🪟</span>
-            <span class="txt"><b>Windows 7 и новее</b><small>Установщик для ПК и ноутбуков</small></span>
-          </div>
-          <div class="dl-links">
-            <button class="dl-linkbtn" id="dlWinDirect">Прямая ссылка</button>
-            <button class="dl-linkbtn mirror" id="dlWinMirror">Зеркало</button>
-          </div>
-        </div>
+<div class="set-sec" id="appSecTitle" style="display:none">📱 Приложение</div>
+<button class="dl-share" id="appSetBtn" style="display:none;margin-top:2px">⚙️ Настройки приложения Android</button>
 
-        <div class="dl-plat">
-          <div class="dl-plat-head">
-            <span class="emoji">🤖</span>
-            <span class="txt"><b>Android 8 и новее</b><small>APK лёгкого приложения</small></span>
-          </div>
-          <div class="dl-links">
-            <button class="dl-linkbtn" id="dlAndDirect">Прямая ссылка</button>
-            <button class="dl-linkbtn mirror" id="dlAndMirror">Зеркало</button>
-          </div>
-        </div>
+<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:16px">hub v3.62 · web</div>
+</div>
+</div>
 
-        <div class="dl-note">«Прямая ссылка» — GitHub; «Зеркало» — резервный сервер (если GitHub недоступен). Получатель открывает ссылку в браузере и скачивает установщик.</div>
-      </div>
-    </div>
-  </div>
+<script>
+const HUB_VER='3.62';
+const WIN_EXE_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr-Setup.exe';
+const APK_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr.apk';
+const WIN_EXE_MIRROR='https://igrovoj-centr-mirror.ru/IgrovojCentr-Setup.exe';
+const APK_MIRROR='https://igrovoj-centr-mirror.ru/IgrovojCentr.apk';
+const MANIFEST_REMOTE='https://ip19760118-code.github.io/games/versions.json';
+const MIRROR_REMOTE='https://igrovoj-centr-mirror.ru';
+const IS_FILE=(location.protocol!=='http:'&&location.protocol!=='https:');
+const PLAT=(window.Platform&&Platform.name)||'web';
 
-  <script>
-    const HUB_VER = '3.56';
-    const WIN_EXE_URL = 'https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr-Setup.exe';
-    const APK_URL = 'https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr.apk';
-    const WIN_EXE_MIRROR = 'https://igrovoj-centr-mirror.ru/IgrovojCentr-Setup.exe';
-    const APK_MIRROR = 'https://igrovoj-centr-mirror.ru/IgrovojCentr.apk';
-    const RELEASE_URL = 'https://github.com/ip19760118-code/games/releases/latest';
-    const MANIFEST_REMOTE = 'https://ip19760118-code.github.io/games/versions.json';
-    const MIRROR_REMOTE = 'https://igrovoj-centr-mirror.ru';
+Platform.init({bg:'#070b16',back:function(){
+var so=document.getElementById('hubSetOverlay');
+if(so&&so.classList.contains('show')){so.classList.remove('show');return}
+var ov=document.getElementById('dlOverlay');
+if(ov&&ov.classList.contains('show')){
+if(ov.dataset.screen==='2'){document.getElementById('dlBack').click();return}
+ov.classList.remove('show');return}
+Platform.close();
+}});
 
-    Platform.init({
-      bg: '#070b16',
-      back: function() {
-        var ov = document.getElementById('dlOverlay');
-        if (ov && ov.classList.contains('show')) {
-          if (ov.dataset.screen === '2') { document.getElementById('dlBack').click(); return; }
-          ov.classList.remove('show'); return;
-        }
-        Platform.close();
-      }
-    });
+try{document.getElementById('platTag').textContent=PLAT}catch(e){}
+try{gtag('set','user_properties',{platform:PLAT,hub_ver:HUB_VER})}catch(e){}
 
-    try { document.getElementById('platTag').textContent = Platform.name; } catch(e) {}
+(function vkCompliance(){
+try{
+if(PLAT!=='vk')return;
+var db=document.getElementById('downloadBtn');if(db)db.style.display='none';
+var ov=document.getElementById('dlOverlay');if(ov){ov.classList.remove('show');ov.style.display='none'}
+var sub=document.getElementById('hubSubtitle');if(sub)sub.textContent='Мини-игры ВКонтакте';
+var desc=document.getElementById('hubDesc');
+if(desc)desc.textContent='Аркады, головоломки, классика и онлайн‑партии — всё в одном центре. Нажми на игру и играй прямо здесь, без установки. Список игр умный: новинки сами поднимаются наверх, любимые игры держатся выше остальных. Новинки неделю помечены значком NEW. Новые игры добавляются регулярно.';
+var og=document.querySelector('meta[property="og:description"]');
+if(og)og.setAttribute('content','Мини-игры ВКонтакте: выбирай, играй и делись рекордами с друзьями.');
+}catch(e){}
+})();
 
-    /* VK-комплаенс (п.4.1.8 / 4.2.6): убираем упоминания и ссылки на другие площадки. */
-    (function vkCompliance(){
-      try {
-        if (Platform.name !== 'vk') return;
-        var db = document.getElementById('downloadBtn'); if (db) db.style.display = 'none';
-        var ov = document.getElementById('dlOverlay'); if (ov) { ov.classList.remove('show'); ov.style.display = 'none'; }
-        var sub = document.getElementById('hubSubtitle'); if (sub) sub.textContent = 'Мини-игры ВКонтакте';
-        var desc = document.getElementById('hubDesc');
-        if (desc) desc.textContent = 'Аркады, головоломки, классика и онлайн‑партии — всё в одном центре. Нажми на игру и играй прямо здесь, без установки. Список игр умный: новинки сами поднимаются наверх, любимые игры держатся выше остальных. Новинки неделю помечены значком NEW. Новые игры добавляются регулярно.';
-        var og = document.querySelector('meta[property="og:description"]');
-        if (og) og.setAttribute('content', 'Мини-игры ВКонтакте: выбирай, играй и делись рекордами с друзьями.');
-      } catch(e) {}
-    })();
+function trackEvent(name,params){
+try{
+params=params||{};
+params.platform=PLAT;
+params.transport_type='beacon';
+if(GA_DEBUG)params.debug_mode=true;
+if(typeof gtag==='function')gtag('event',name,params);
+}catch(e){}
+}
+function gaScriptState(){
+var s=document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+if(!s)return{txt:'не подключён',bad:true};
+if(s.dataset.err==='1')return{txt:'заблокирован',bad:true};
+if(s.dataset.ok==='1')return{txt:'загружен',bad:false};
+return{txt:'загрузка…',bad:false};
+}
 
-    (function(){
-      try {
-        if (Platform.name === 'android' && window.AppBridge && window.AppBridge.openSettings) {
-          var b = document.getElementById('hubSetBtn');
-          if (b) {
-            b.style.display = 'flex';
-            b.addEventListener('click', function(){
-              try { Platform.haptic('light'); } catch(e){}
-              try { window.AppBridge.openSettings(); } catch(e){}
-            });
-          }
-        }
-      } catch(e){}
-    })();
+(function(){
+try{if(!sessionStorage.getItem('hub_session_tracked')){sessionStorage.setItem('hub_session_tracked','1');trackEvent('hub_open',{source:PLAT,ver:HUB_VER})}}catch(e){}
+})();
 
-    function trackEvent(name, params){
-      params = params || {};
-      params.platform = Platform.name;
-      try { if (typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
-    }
+const SORT_KEY='hub_sort_stats',HALF_LIFE_DAYS=30,NEW_BOOST=40,NEW_HALF_LIFE_DAYS=1.5,NEW_WINDOW_DAYS=7;
+var MANIFEST_ADDED={},CURATOR_ORDER=null;
+function loadSortStats(){try{return JSON.parse(localStorage.getItem(SORT_KEY))||{}}catch(e){return{}}}
+function saveSortStats(s){try{localStorage.setItem(SORT_KEY,JSON.stringify(s))}catch(e){}}
+function bumpGameStat(key){if(!key)return;const s=loadSortStats(),e=s[key]||{n:0,t:0};e.n=(e.n||0)+1;e.t=Date.now();s[key]=e;saveSortStats(s)}
+function scoreOf(e){if(!e||!e.n)return 0;const days=(Date.now()-(e.t||0))/86400000;return e.n*Math.pow(0.5,days/HALF_LIFE_DAYS)}
+function freshnessOf(id){const t=MANIFEST_ADDED[id];if(!t)return 0;const age=(Date.now()-t)/86400000;if(!(age>=0)||age>NEW_WINDOW_DAYS)return 0;return NEW_BOOST*Math.pow(0.5,age/NEW_HALF_LIFE_DAYS)}
+function applySmartSort(){
+const list=document.getElementById('gamesList');if(!list)return;
+if(!CURATOR_ORDER)CURATOR_ORDER=Array.prototype.slice.call(list.children);
+const stats=loadSortStats();
+const items=CURATOR_ORDER.map(function(el,i){
+const key=el.getAttribute('data-game')||'',soon=!key||el.classList.contains('disabled');
+return{el:el,orig:i,score:soon?-1:scoreOf(stats[key])+freshnessOf(key)};
+});
+items.sort(function(a,b){if(b.score!==a.score)return b.score-a.score;return a.orig-b.orig});
+items.forEach(function(it){list.appendChild(it.el)});
+}
+(function(){try{if(new URL(location.href).searchParams.get('sort')==='reset')localStorage.removeItem(SORT_KEY)}catch(e){}})();
 
-    (function(){
-      try {
-        const k = 'hub_session_tracked';
-        if (!sessionStorage.getItem(k)) {
-          sessionStorage.setItem(k, '1');
-          trackEvent('hub_open', { source: Platform.name, ver: HUB_VER });
-        }
-      } catch (e) {}
-    })();
+(function loadGamesMeta(){
+if(IS_FILE)return;
+const NEW_MS=7*24*3600*1000;
+function apply(man){
+const games=(man&&man.games)||{};
+document.querySelectorAll('.game-btn[data-game]').forEach(function(btn){
+const id=btn.getAttribute('data-game'),m=games[id];if(!m)return;
+if(m.version&&!btn.querySelector('.game-ver')){const v=document.createElement('span');v.className='game-ver';v.textContent='v'+m.version;btn.appendChild(v)}
+if(m.addedAt&&!btn.querySelector('.tag-new')){
+const t=new Date(m.addedAt).getTime(),now=Date.now();
+if(isFinite(t)&&now-t>=0&&now-t<=NEW_MS){const b=btn.querySelector('.game-text b');if(b)b.insertAdjacentHTML('beforeend',' <span class="tag-new">NEW</span>')}
+}
+});
+MANIFEST_ADDED={};
+Object.keys(games).forEach(function(id){const t=new Date(games[id].addedAt||0).getTime();if(isFinite(t)&&t>0)MANIFEST_ADDED[id]=t});
+applySmartSort();
+}
+function asJson(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+function load(){
+return fetch('versions.json?cb='+Date.now(),{cache:'no-store'}).then(asJson)
+.catch(function(){return fetch(MANIFEST_REMOTE+'?cb='+Date.now(),{cache:'no-store'}).then(asJson)})
+.catch(function(){return fetch(MIRROR_REMOTE+'/versions.json?cb='+Date.now(),{cache:'no-store'}).then(asJson)});
+}
+try{load().then(apply).catch(function(){})}catch(e){}
+})();
 
-    const SORT_KEY = 'hub_sort_stats';
-    const HALF_LIFE_DAYS = 30;
-    /* v3.55: новинка сама всплывает наверх и тонет по мере игры в другие игры. */
-    const NEW_BOOST = 40;
-    const NEW_HALF_LIFE_DAYS = 1.5;
-    const NEW_WINDOW_DAYS = 7;
-    var MANIFEST_ADDED = {};
-    var CURATOR_ORDER = null;
+/* Переход в игру — только после отправки события (event_callback) либо через 320 мс. */
+function openGame(url,gameName){
+try{bumpGameStat(String(url).replace(/^\.\//,'').replace(/\/$/,''))}catch(e){}
+try{Platform.haptic('light')}catch(e){}
+const sep=url.indexOf('?')>=0?'&':'?';
+let target=url+sep+'plat='+PLAT;
+try{const rm=new URL(location.href).searchParams.get('room');if(rm)target+='&room='+encodeURIComponent(rm)}catch(e){}
+let abs=target;try{abs=new URL(target,location.href).href}catch(e){}
+let maxReal=false;
+if(PLAT==='max'){try{maxReal=Platform.maxClientReal()}catch(e){}}
+var done=false;
+function go(){
+if(done)return;done=true;
+if(maxReal){
+try{Platform.toast('Открываю игру…')}catch(e){}
+try{if(window.WebApp&&window.WebApp.openLink){window.WebApp.openLink(abs);return}}catch(e){}
+try{window.open(abs,'_blank');return}catch(e){}
+}
+location.href=target;
+}
+var p={game_name:gameName,platform:PLAT,transport_type:'beacon',event_callback:go};
+if(GA_DEBUG)p.debug_mode=true;
+try{if(typeof gtag==='function'){gtag('event','hub_game_click',p);setTimeout(go,320);return}}catch(e){}
+go();
+}
 
-    function loadSortStats(){ try { return JSON.parse(localStorage.getItem(SORT_KEY)) || {}; } catch(e){ return {}; } }
-    function saveSortStats(s){ try { localStorage.setItem(SORT_KEY, JSON.stringify(s)); } catch(e){} }
-    function bumpGameStat(key){
-      if (!key) return;
-      const s = loadSortStats();
-      const e = s[key] || { n: 0, t: 0 };
-      e.n = (e.n || 0) + 1;
-      e.t = Date.now();
-      s[key] = e;
-      saveSortStats(s);
-    }
-    function scoreOf(e){
-      if (!e || !e.n) return 0;
-      const days = (Date.now() - (e.t || 0)) / 86400000;
-      return e.n * Math.pow(0.5, days / HALF_LIFE_DAYS);
-    }
-    function freshnessOf(id){
-      const t = MANIFEST_ADDED[id];
-      if (!t) return 0;
-      const age = (Date.now() - t) / 86400000;
-      if (!(age >= 0) || age > NEW_WINDOW_DAYS) return 0;
-      return NEW_BOOST * Math.pow(0.5, age / NEW_HALF_LIFE_DAYS);
-    }
-    function applySmartSort(){
-      const list = document.getElementById('gamesList');
-      if (!list) return;
-      if (!CURATOR_ORDER) CURATOR_ORDER = Array.prototype.slice.call(list.children);
-      const stats = loadSortStats();
-      const items = CURATOR_ORDER.map(function(el, i){
-        const key = el.getAttribute('data-game') || '';
-        const soon = !key || el.classList.contains('disabled');
-        return { el: el, orig: i, score: soon ? -1 : scoreOf(stats[key]) + freshnessOf(key) };
-      });
-      items.sort(function(a, b){
-        if (b.score !== a.score) return b.score - a.score;
-        return a.orig - b.orig;
-      });
-      items.forEach(function(it){ list.appendChild(it.el); });
-    }
-    (function handleSortReset(){
-      try {
-        const u = new URL(location.href);
-        if (u.searchParams.get('sort') === 'reset') {
-          localStorage.removeItem(SORT_KEY);
-        }
-      } catch (e) {}
-    })();
+(function prefetchTop(){
+if(IS_FILE)return;
+try{
+if(navigator.connection&&navigator.connection.saveData)return;
+setTimeout(function(){
+['chess','seabattle','durak','poker','tetris','tictactoe','findpair','spider','dungeon','pyramid'].forEach(function(g){
+var l=document.createElement('link');l.rel='prefetch';l.href='./'+g+'/';document.head.appendChild(l);
+});
+},1500);
+}catch(e){}
+})();
 
-    (function loadGamesMeta(){
-      const NEW_MS = 7 * 24 * 3600 * 1000;
-      function apply(man){
-        const games = (man && man.games) || {};
-        document.querySelectorAll('.game-btn[data-game]').forEach(function(btn){
-          const id = btn.getAttribute('data-game');
-          const m = games[id];
-          if (!m) return;
-          if (m.version && !btn.querySelector('.game-ver')) {
-            const v = document.createElement('span');
-            v.className = 'game-ver';
-            v.textContent = 'v' + m.version;
-            btn.appendChild(v);
-          }
-          if (m.addedAt && !btn.querySelector('.tag-new')) {
-            const t = new Date(m.addedAt).getTime();
-            const now = Date.now();
-            if (isFinite(t) && now - t >= 0 && now - t <= NEW_MS) {
-              const b = btn.querySelector('.game-text b');
-              if (b) b.insertAdjacentHTML('beforeend', ' <span class="tag-new">NEW</span>');
-            }
-          }
-        });
-        MANIFEST_ADDED = {};
-        Object.keys(games).forEach(function(id){
-          const t = new Date(games[id].addedAt || 0).getTime();
-          if (isFinite(t) && t > 0) MANIFEST_ADDED[id] = t;
-        });
-        applySmartSort();
-      }
-      function asJson(r){
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      }
-      function load(){
-        return fetch('versions.json?cb=' + Date.now(), { cache: 'no-store' }).then(asJson)
-          .catch(function(){
-            return fetch(MANIFEST_REMOTE + '?cb=' + Date.now(), { cache: 'no-store' }).then(asJson);
-          })
-          .catch(function(){
-            return fetch(MIRROR_REMOTE + '/versions.json?cb=' + Date.now(), { cache: 'no-store' }).then(asJson);
-          });
-      }
-      try { load().then(apply).catch(function(){}); } catch(e){}
-    })();
+const GAME_MAP={
+'trend_catch':'./trend-catch/','trend':'./trend-catch/','trend-catch':'./trend-catch/',
+'lights_out':'./lights-out/','lights':'./lights-out/','lights-out':'./lights-out/',
+'arkanoid':'./arkanoid/','domino':'./domino/','shooter':'./shooter/',
+'fruit_samurai':'./fruit-samurai/','samurai':'./fruit-samurai/','fruit-samurai':'./fruit-samurai/',
+'chess':'./chess/','durak':'./durak/','nardy':'./nardy/','shashki':'./shashki/',
+'poker':'./poker/','holdem':'./poker/','холдем':'./poker/','покер':'./poker/','texas':'./poker/',
+'minesweeper':'./minesweeper/','mines':'./minesweeper/',
+'crystals':'./crystals/','solitaire':'./solitaire/',
+'spider':'./spider/','паук':'./spider/','spider_solitaire':'./spider/',
+'dungeon':'./dungeon/','подземелье':'./dungeon/','dungeon_sweeper':'./dungeon/',
+'pyramid':'./pyramid/','пирамида':'./pyramid/','pyramid_solitaire':'./pyramid/',
+'seabattle':'./seabattle/','mahjong':'./mahjong/',
+'tetris':'./tetris/','tetris_classic':'./tetris/',
+'pyatnashki':'./pyatnashki/','15':'./pyatnashki/','fifteen':'./pyatnashki/',
+'tictactoe':'./tictactoe/','xo':'./tictactoe/','крестики':'./tictactoe/','крестикинолики':'./tictactoe/',
+'findpair':'./findpair/','pairs':'./findpair/','pair':'./findpair/','найди пару':'./findpair/','память':'./findpair/','мемори':'./findpair/'
+};
 
-    function openGame(url, gameName) {
-      trackEvent('hub_game_click', { game_name: gameName });
-      try {
-        const key = String(url).replace(/^\.\//, '').replace(/\/$/, '');
-        bumpGameStat(key);
-      } catch (e) {}
-      try { Platform.haptic('light'); } catch (e) {}
-      const sep = url.indexOf('?') >= 0 ? '&' : '?';
-      let target = url + sep + 'plat=' + Platform.name;
-      try { const rm = new URL(location.href).searchParams.get('room'); if (rm) target += '&room=' + encodeURIComponent(rm); } catch (e) {}
-      let abs = target;
-      try { abs = new URL(target, location.href).href; } catch (e) {}
+[['trendCatchBtn','trend-catch'],['lightsOutBtn','lights-out'],['arkanoidBtn','arkanoid'],['dominoBtn','domino'],
+['shooterBtn','shooter'],['fruitSamuraiBtn','fruit-samurai'],['chessBtn','chess'],['durakBtn','durak'],
+['pokerBtn','poker'],['nardyBtn','nardy'],['shashkiBtn','shashki'],['minesBtn','minesweeper'],
+['crystalsBtn','crystals'],['solitaireBtn','solitaire'],['seabattleBtn','seabattle'],['mahjongBtn','mahjong'],
+['tetrisBtn','tetris'],['pyatnashkiBtn','pyatnashki'],['tictactoeBtn','tictactoe'],['findpairBtn','findpair'],
+['spiderBtn','spider'],['dungeonBtn','dungeon'],['pyramidBtn','pyramid']].forEach(function(p){
+var el=document.getElementById(p[0]);
+if(el)el.addEventListener('click',function(){openGame('./'+p[1]+'/',p[1])});
+});
 
-      if (Platform.name === 'max') {
-        let real = false;
-        try { real = Platform.maxClientReal(); } catch (e) {}
-        if (real) {
-          try { Platform.toast('Открываю игру…'); } catch (e) {}
-          try { if (window.WebApp && window.WebApp.openLink) { window.WebApp.openLink(abs); return; } } catch (e) {}
-          try { window.open(abs, '_blank'); return; } catch (e) {}
-          location.href = target;
-          return;
-        }
-        location.href = target;
-        return;
-      }
-      location.href = target;
-    }
+document.getElementById('hubVer').innerHTML='hub v'+HUB_VER+' · <span class="plat">'+PLAT+'</span>';
+document.getElementById('setVerNote').textContent='hub v'+HUB_VER+' · '+PLAT;
 
-    (function prefetchTop(){
-      try {
-        if (navigator.connection && navigator.connection.saveData) return;
-        setTimeout(function(){
-          ['chess','seabattle','durak','poker','tetris','tictactoe','findpair','spider','dungeon','pyramid'].forEach(function(g){
-            var l = document.createElement('link');
-            l.rel = 'prefetch';
-            l.href = './' + g + '/';
-            document.head.appendChild(l);
-          });
-        }, 1500);
-      } catch (e) {}
-    })();
+(function(){
+const ov=document.getElementById('dlOverlay'),s1=document.getElementById('dlScreen1'),s2=document.getElementById('dlScreen2'),s2Title=document.getElementById('dlScreen2Title');
+let dlAction=null;
+const ACTION_TITLES={share:'📤 Отправить ссылку',link:'💾 Скачать ссылку'};
+function showScreen(n){s1.style.display=(n===1)?'':'none';s2.style.display=(n===2)?'':'none';ov.dataset.screen=String(n)}
+function openPlatformChoice(action){dlAction=action;s2Title.textContent=ACTION_TITLES[action]+' — выберите платформу и источник';showScreen(2)}
+function fallbackCopy(text){
+try{
+const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+document.body.appendChild(ta);ta.focus();ta.select();const ok=document.execCommand('copy');ta.remove();
+try{Platform.toast(ok?'Ссылка скопирована — вставь её в браузер и скачай приложение':'Не удалось скопировать. Ссылка: '+text)}catch(e){}
+}catch(e){try{Platform.toast('Ссылка: '+text)}catch(e2){}}
+}
+function copyLink(link){
+trackEvent('hub_download_link',{action:dlAction||'link'});
+try{Platform.haptic('light')}catch(e){}
+try{
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(link).then(function(){try{Platform.toast('Ссылка скопирована — вставь её в браузер и скачай приложение')}catch(e){}}).catch(function(){fallbackCopy(link)});
+}else fallbackCopy(link);
+}catch(e){fallbackCopy(link)}
+}
+function shareAppLink(url,platformLabel){
+trackEvent('hub_download_share',{action:'share',target:platformLabel});
+try{Platform.haptic('light')}catch(e){}
+const text='Скопируй ссылку в браузер и скачай приложение для '+platformLabel+':\n🎮 Игровой центр — классика и новинки, онлайн и офлайн';
+try{Platform.share(url,text,{title:'Игровой центр — скачать приложение',copiedToast:'Ссылка скопирована — отправь другу!'})}
+catch(e){fallbackCopy(text+'\n'+url)}
+}
+function actOn(url,label,source){
+trackEvent('hub_download_platform',{platform_target:label,link:source,action:dlAction||''});
+if(dlAction==='share'){shareAppLink(url,label+(source==='mirror'?' [зеркало]':''));ov.classList.remove('show');return}
+copyLink(url);ov.classList.remove('show');
+}
+document.getElementById('downloadBtn').addEventListener('click',function(){
+trackEvent('hub_download_open',{});try{Platform.haptic('light')}catch(e){}
+showScreen(1);ov.classList.add('show');
+});
+document.getElementById('dlClose').addEventListener('click',function(){ov.classList.remove('show')});
+ov.addEventListener('click',function(ev){if(ev.target===ov)ov.classList.remove('show')});
+document.getElementById('dlBack').addEventListener('click',function(){showScreen(1)});
+document.getElementById('dlActShare').addEventListener('click',function(){openPlatformChoice('share')});
+document.getElementById('dlActLink').addEventListener('click',function(){openPlatformChoice('link')});
+document.getElementById('dlWinDirect').addEventListener('click',function(){actOn(WIN_EXE_URL,'windows','direct')});
+document.getElementById('dlWinMirror').addEventListener('click',function(){actOn(WIN_EXE_MIRROR,'windows','mirror')});
+document.getElementById('dlAndDirect').addEventListener('click',function(){actOn(APK_URL,'android','direct')});
+document.getElementById('dlAndMirror').addEventListener('click',function(){actOn(APK_MIRROR,'android','mirror')});
+})();
 
-    const GAME_MAP = {
-      'trend_catch': './trend-catch/', 'trend': './trend-catch/', 'trend-catch': './trend-catch/',
-      'lights_out': './lights-out/', 'lights': './lights-out/', 'lights-out': './lights-out/',
-      'arkanoid': './arkanoid/', 'domino': './domino/', 'shooter': './shooter/',
-      'fruit_samurai': './fruit-samurai/', 'samurai': './fruit-samurai/', 'fruit-samurai': './fruit-samurai/',
-      'chess': './chess/', 'durak': './durak/', 'nardy': './nardy/', 'shashki': './shashki/',
-      'poker': './poker/', 'holdem': './poker/', 'холдем': './poker/', 'покер': './poker/', 'texas': './poker/',
-      'minesweeper': './minesweeper/', 'mines': './minesweeper/',
-      'crystals': './crystals/', 'solitaire': './solitaire/',
-      'spider': './spider/', 'паук': './spider/', 'spider_solitaire': './spider/',
-      'dungeon': './dungeon/', 'подземелье': './dungeon/', 'dungeon_sweeper': './dungeon/',
-      'pyramid': './pyramid/', 'пирамида': './pyramid/', 'pyramid_solitaire': './pyramid/',
-      'seabattle': './seabattle/', 'mahjong': './mahjong/',
-      'tetris': './tetris/', 'tetris_classic': './tetris/',
-      'pyatnashki': './pyatnashki/', '15': './pyatnashki/', 'fifteen': './pyatnashki/',
-      'tictactoe': './tictactoe/', 'xo': './tictactoe/', 'крестики': './tictactoe/', 'крестикинолики': './tictactoe/',
-      'findpair': './findpair/', 'pairs': './findpair/', 'pair': './findpair/', 'найди пару': './findpair/', 'память': './findpair/', 'мемори': './findpair/'
-    };
+(function handleDeepLink(){
+try{
+const g=(new URL(location.href).searchParams.get('game')||'').toLowerCase();
+if(g&&GAME_MAP[g])setTimeout(function(){trackEvent('hub_deeplink',{game:g});openGame(GAME_MAP[g],g)},150);
+}catch(e){}
+})();
 
-    document.getElementById('trendCatchBtn').addEventListener('click', () => openGame('./trend-catch/', 'trend-catch'));
-    document.getElementById('lightsOutBtn').addEventListener('click', () => openGame('./lights-out/', 'lights-out'));
-    document.getElementById('arkanoidBtn').addEventListener('click', () => openGame('./arkanoid/', 'arkanoid'));
-    document.getElementById('dominoBtn').addEventListener('click', () => openGame('./domino/', 'domino'));
-    document.getElementById('shooterBtn').addEventListener('click', () => openGame('./shooter/', 'shooter'));
-    document.getElementById('fruitSamuraiBtn').addEventListener('click', () => openGame('./fruit-samurai/', 'fruit-samurai'));
-    document.getElementById('chessBtn').addEventListener('click', () => openGame('./chess/', 'chess'));
-    document.getElementById('durakBtn').addEventListener('click', () => openGame('./durak/', 'durak'));
-    document.getElementById('pokerBtn').addEventListener('click', () => openGame('./poker/', 'poker'));
-    document.getElementById('nardyBtn').addEventListener('click', () => openGame('./nardy/', 'nardy'));
-    document.getElementById('shashkiBtn').addEventListener('click', () => openGame('./shashki/', 'shashki'));
-    document.getElementById('minesBtn').addEventListener('click', () => openGame('./minesweeper/', 'minesweeper'));
-    document.getElementById('crystalsBtn').addEventListener('click', () => openGame('./crystals/', 'crystals'));
-    document.getElementById('solitaireBtn').addEventListener('click', () => openGame('./solitaire/', 'solitaire'));
-    document.getElementById('seabattleBtn').addEventListener('click', () => openGame('./seabattle/', 'seabattle'));
-    document.getElementById('mahjongBtn').addEventListener('click', () => openGame('./mahjong/', 'mahjong'));
-    document.getElementById('tetrisBtn').addEventListener('click', () => openGame('./tetris/', 'tetris'));
-    document.getElementById('pyatnashkiBtn').addEventListener('click', () => openGame('./pyatnashki/', 'pyatnashki'));
-    document.getElementById('tictactoeBtn').addEventListener('click', () => openGame('./tictactoe/', 'tictactoe'));
-    document.getElementById('findpairBtn').addEventListener('click', () => openGame('./findpair/', 'findpair'));
-    document.getElementById('spiderBtn').addEventListener('click', () => openGame('./spider/', 'spider'));
-    document.getElementById('dungeonBtn').addEventListener('click', () => openGame('./dungeon/', 'dungeon'));
-    document.getElementById('pyramidBtn').addEventListener('click', () => openGame('./pyramid/', 'pyramid'));
+applySmartSort();
+</script>
 
-    document.getElementById('hubVer').innerHTML = 'hub v' + HUB_VER + ' · <span class="plat">' + Platform.name + '</span>';
+<script>
+/* Снег: локальный вихрь одинаковой силы на ПК и смартфоне; сугроб копится
+   по нижней границе ЭКРАНА, набор ×2, потолок 15 px. Регуляторы — в ⚙️. */
+(function snowFX(){
+var cv=document.getElementById('snowLayer');if(!cv)return;
+var ctx=cv.getContext('2d');if(!ctx)return;
+var dlov=document.getElementById('dlOverlay'),setov=document.getElementById('hubSetOverlay');
+var reduced=false,coarse=false,saveData=false;
+try{reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
+try{coarse=!!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches)||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')}catch(e){}
+try{saveData=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
 
-    (function(){
-      const ov = document.getElementById('dlOverlay');
-      const s1 = document.getElementById('dlScreen1');
-      const s2 = document.getElementById('dlScreen2');
-      const s2Title = document.getElementById('dlScreen2Title');
-      let dlAction = null;
-      const ACTION_TITLES = {
-        share: '📤 Отправить ссылку',
-        link: '💾 Скачать ссылку'
-      };
+var SKEY='hub_snow_set',ss={on:true,count:0,drift:true};
+try{ss=Object.assign(ss,JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){}
+function saveSS(){try{localStorage.setItem(SKEY,JSON.stringify(ss))}catch(e){}}
+function autoCount(){return reduced?34:(saveData?60:(coarse?110:220))}
+function wantCount(){var n=+ss.count||0;return n>=20?Math.min(320,n):autoCount()}
 
-      function showScreen(n){
-        s1.style.display = (n === 1) ? '' : 'none';
-        s2.style.display = (n === 2) ? '' : 'none';
-        ov.dataset.screen = String(n);
-      }
-      function openPlatformChoice(action){
-        dlAction = action;
-        s2Title.textContent = ACTION_TITLES[action] + ' — выберите платформу и источник';
-        showScreen(2);
-      }
+var SWIRL=145,DRAGX=.22,DRAGY=.12,SUCK=28,INFL=4.5,MAXSP=520,BURST=95;
+var W=0,H=0,dpr=1,R=120,R2=R*R;
+var flakes=[],trail=[],raf=null,last=0,t=0,blank=false,lastP=null;
+var SPRS=[];
+var NB=96,MAXD=15,drift=new Float32Array(NB),smoothT=0;
+var COL=['234,240,255','234,240,255','234,240,255','234,240,255','124,255,196','51,214,255'];
 
-      function fallbackCopy(text){
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          const ok = document.execCommand('copy');
-          ta.remove();
-          try { Platform.toast(ok ? 'Ссылка скопирована — вставь её в браузер и скачай приложение' : 'Не удалось скопировать. Ссылка: ' + text); } catch(e){}
-        } catch(e){
-          try { Platform.toast('Ссылка: ' + text); } catch(e2){}
-        }
-      }
-      function copyLink(link){
-        trackEvent('hub_download_link', { action: dlAction || 'link' });
-        try { Platform.haptic('light'); } catch(e){}
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(link).then(function(){
-              try { Platform.toast('Ссылка скопирована — вставь её в браузер и скачай приложение'); } catch(e){}
-            }).catch(function(){ fallbackCopy(link); });
-          } else {
-            fallbackCopy(link);
-          }
-        } catch(e){
-          fallbackCopy(link);
-        }
-      }
+function rnd(a,b){return a+Math.random()*(b-a)}
+function clamp(v,a,b){return v<a?a:(v>b?b:v)}
+function make(above){
+var k=Math.random(),r=.7+k*k*2.7;
+return{x:rnd(-20,W+20),y:above?rnd(-H*.5,-6):rnd(-20,H+20),r:r,
+a:.2+(r/3.4)*.62,sp:22+r*30,ph:rnd(0,6.283),dq:rnd(.22,.8),
+vx:0,vy:0,rot:rnd(0,6.283),vr:rnd(-.9,.9),si:(Math.random()*5)|0,
+fill:'rgb('+COL[(Math.random()*COL.length)|0]+')'};
+}
+function syncCount(){var want=wantCount();while(flakes.length>want)flakes.pop();while(flakes.length<want)flakes.push(make(flakes.length%3===0))}
+function resize(){
+W=window.innerWidth;H=window.innerHeight;
+dpr=Math.min(coarse?1.5:2,window.devicePixelRatio||1);
+cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr);
+cv.style.width=W+'px';cv.style.height=H+'px';
+ctx.setTransform(dpr,0,0,dpr,0,0);
+R=Math.max(80,W*(coarse?.30:.34));R2=R*R;
+syncCount();
+}
+function driftBox(){return{l:0,r:W,b:H-1}}
+function push(x,y,vx,vy,e){
+if(reduced||!ss.on)return;
+if(trail.length>=8)trail.shift();
+trail.push({x:x,y:y,vx:vx,vy:vy,e:e,spin:vx>=0?1:-1});
+}
+function onMove(e){
+if(!ss.on)return;
+var now=performance.now(),x=e.clientX,y=e.clientY;
+if(lastP){
+var dx=x-lastP.x,dy=y-lastP.y,dt=Math.max(8,now-lastP.t)/1000;
+if(dx*dx+dy*dy<25&&now-lastP.t<40)return;
+push(x,y,clamp(dx/dt,-1800,1800),clamp(dy/dt,-1800,1800),.85);
+}else push(x,y,0,0,.6);
+lastP={x:x,y:y,t:now};
+}
+function onDown(e){
+if(!ss.on)return;
+var x=e.clientX,y=e.clientY,rad=R*.55;
+push(x,y,0,0,.9);
+for(var i=0;i<flakes.length;i++){
+var f=flakes[i],dx=f.x-x,dy=f.y-y,d2=dx*dx+dy*dy;
+if(d2>rad*rad)continue;
+var d=Math.sqrt(d2)||.001,w=1-d/rad;
+f.vx+=dx/d*BURST*w;f.vy+=dy/d*BURST*w;
+}
+lastP={x:x,y:y,t:performance.now()};
+}
+function ovOpen(){return !!((dlov&&dlov.classList.contains('show'))||(setov&&setov.classList.contains('show')))}
 
-      function shareAppLink(url, platformLabel){
-        trackEvent('hub_download_share', { action: 'share', target: platformLabel });
-        try { Platform.haptic('light'); } catch(e){}
-        const text = 'Скопируй ссылку в браузер и скачай приложение для ' + platformLabel + ':\n🎮 Игровой центр — классика и новинки, онлайн и офлайн';
-        try {
-          Platform.share(url, text, {
-            title: 'Игровой центр — скачать приложение',
-            copiedToast: 'Ссылка скопирована — отправь другу!'
-          });
-        } catch(e){ fallbackCopy(text + '\n' + url); }
-      }
+function drawDrift(box){
+var any=false,i;
+for(i=0;i<NB;i++)if(drift[i]>.25){any=true;break}
+if(!any)return;
+var L=box.l,Rr=box.r,span=Rr-L;
+if(span<20)return;
+ctx.globalCompositeOperation='source-over';
+ctx.beginPath();ctx.moveTo(L,box.b+4);
+for(i=0;i<NB;i++){
+var edge=Math.min(1,.45+i/2.5,(NB-1-i)/2.5+.45);
+ctx.lineTo(L+(i+.5)/NB*span,box.b-drift[i]*edge);
+}
+ctx.lineTo(Rr,box.b+4);ctx.closePath();
+var g=ctx.createLinearGradient(0,box.b-MAXD,0,box.b+4);
+g.addColorStop(0,'rgba(255,255,255,.97)');
+g.addColorStop(.5,'rgba(228,241,255,.9)');
+g.addColorStop(1,'rgba(184,211,246,.66)');
+ctx.fillStyle=g;ctx.fill();
+ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1;ctx.stroke();
+}
 
-      /* v3.53: выполнить выбранное действие (share/copy) с выбранным источником (direct/mirror). */
-      function actOn(url, label, source){
-        trackEvent('hub_download_platform', { platform_target: label, link: source, action: dlAction || '' });
-        if (dlAction === 'share') { shareAppLink(url, label + (source === 'mirror' ? ' [зеркало]' : '')); ov.classList.remove('show'); return; }
-        copyLink(url);
-        ov.classList.remove('show');
-      }
+function loop(now){
+raf=requestAnimationFrame(loop);
+var dt=Math.min(.05,(now-last)/1000);last=now;
+if(!ss.on||ovOpen()){if(!blank){ctx.clearRect(0,0,W,H);blank=true}return}
+blank=false;t+=dt;
+var box=ss.drift?driftBox():null;
+var calm=1-Math.exp(-dt*1.35),decay=Math.exp(-dt*1.35),vdec=Math.exp(-dt*2.4);
+var wind=Math.sin(t*.13)*9+Math.sin(t*.07+1.7)*5;
+for(var j=trail.length-1;j>=0;j--){var p=trail[j];p.e*=decay;p.vx*=vdec;p.vy*=vdec;if(p.e<.02)trail.splice(j,1)}
+smoothT+=dt;
+if(smoothT>.25){
+smoothT=0;var cp=new Float32Array(NB);
+for(var s=0;s<NB;s++){
+var a=drift[s>0?s-1:0],b=drift[s<NB-1?s+1:NB-1];
+cp[s]=Math.min(MAXD,drift[s]+((a+b)*.5-drift[s])*.08);
+}
+drift=cp;
+}
+ctx.clearRect(0,0,W,H);
+var useSpr=SPRS.length>0;
+ctx.globalCompositeOperation=useSpr?'source-over':'lighter';
+for(var i=0;i<flakes.length;i++){
+var f=flakes[i];
+for(var q=0;q<trail.length;q++){
+var g2=trail[q],dx=f.x-g2.x,dy=f.y-g2.y,d2=dx*dx+dy*dy;
+if(d2>R2)continue;
+var d=Math.sqrt(d2)||.001,w=1-d/R;w*=w;
+var infl=w*g2.e*dt*INFL,ux=dx/d,uy=dy/d;
+f.vx+=(-uy*g2.spin*SWIRL+g2.vx*DRAGX-ux*SUCK)*infl;
+f.vy+=(ux*g2.spin*SWIRL+g2.vy*DRAGY-uy*SUCK)*infl;
+}
+var ax=Math.sin(t*f.dq+f.ph)*(8+f.r*5)+wind,ay=f.sp;
+f.vx+=(ax-f.vx)*calm;f.vy+=(ay-f.vy)*calm;
+var sp=Math.sqrt(f.vx*f.vx+f.vy*f.vy);
+if(sp>MAXSP){f.vx*=MAXSP/sp;f.vy*=MAXSP/sp}
+var py=f.y;
+f.x+=f.vx*dt;f.y+=f.vy*dt;f.rot+=f.vr*dt;
+if(box&&f.vy>0){
+var by=box.b-2;
+if(py+f.r<by&&f.y+f.r>=by){
+var idx=clamp(Math.floor(f.x/W*NB),0,NB-1);
+drift[idx]=Math.min(MAXD,drift[idx]+1.4+f.r*.4);
+f.y=-rnd(6,70);f.x=rnd(-20,W+20);f.vx=0;f.vy=f.sp;
+}
+}
+if(f.y>H+30){f.y=-rnd(6,70);f.x=rnd(-20,W+20);f.vx=0;f.vy=f.sp}
+else if(f.y<-140){f.y=-140;if(f.vy<0)f.vy*=-.3}
+if(f.x<-30)f.x+=W+60;else if(f.x>W+30)f.x-=W+60;
+if(useSpr){
+var im=SPRS[f.si%SPRS.length],sz=7+f.r*6;
+if(im){ctx.globalAlpha=Math.min(1,f.a+.22);
+ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.drawImage(im,-sz/2,-sz/2,sz,sz);ctx.restore()}
+}else{
+ctx.globalAlpha=f.a;ctx.fillStyle=f.fill;
+ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.2832);ctx.fill();
+if(f.r>2.3){ctx.globalAlpha=f.a*.13;ctx.beginPath();ctx.arc(f.x,f.y,f.r*2.5,0,6.2832);ctx.fill()}
+}
+}
+ctx.globalAlpha=1;
+if(box)drawDrift(box);
+ctx.globalCompositeOperation='source-over';
+}
+function start(){if(raf||!ss.on)return;last=performance.now();raf=requestAnimationFrame(loop)}
+function stop(){if(raf){cancelAnimationFrame(raf);raf=null}}
+function applyOn(){
+cv.style.display=ss.on?'block':'none';
+if(!ss.on){stop();trail.length=0;ctx.clearRect(0,0,W,H)}else start();
+}
+(function probeSprites(){
+var im=new Image();
+im.onload=function(){
+if(!im.naturalWidth)return;
+SPRS.push(im);
+for(var n=2;n<=5;n++)(function(k){
+var q=new Image();
+q.onload=function(){if(q.naturalWidth)SPRS.push(q)};
+q.onerror=function(){};q.src='jpg/snow'+k+'.png';
+})(n);
+};
+im.onerror=function(){};im.src='jpg/snow1.png';
+})();
 
-      document.getElementById('downloadBtn').addEventListener('click', function(){
-        trackEvent('hub_download_open', {});
-        try { Platform.haptic('light'); } catch(e){}
-        showScreen(1);
-        ov.classList.add('show');
-      });
-      document.getElementById('dlClose').addEventListener('click', function(){ ov.classList.remove('show'); });
-      ov.addEventListener('click', function(ev){ if (ev.target === ov) ov.classList.remove('show'); });
-      document.getElementById('dlBack').addEventListener('click', function(){ showScreen(1); });
+resize();applyOn();
+window.addEventListener('pointermove',onMove,{passive:true});
+window.addEventListener('pointerdown',onDown,{passive:true});
+window.addEventListener('pointerup',function(){lastP=null},{passive:true});
+window.addEventListener('pointercancel',function(){lastP=null},{passive:true});
+var rt=null;
+function relayout(){clearTimeout(rt);rt=setTimeout(resize,90)}
+window.addEventListener('resize',relayout);
+window.addEventListener('orientationchange',function(){relayout();setTimeout(relayout,420)});
+document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});
+window.addEventListener('pagehide',stop);
+window.addEventListener('blur',function(){lastP=null});
 
-      document.getElementById('dlActShare').addEventListener('click', function(){ openPlatformChoice('share'); });
-      document.getElementById('dlActLink').addEventListener('click', function(){ openPlatformChoice('link'); });
-
-      document.getElementById('dlWinDirect').addEventListener('click', function(){ actOn(WIN_EXE_URL, 'windows', 'direct'); });
-      document.getElementById('dlWinMirror').addEventListener('click', function(){ actOn(WIN_EXE_MIRROR, 'windows', 'mirror'); });
-      document.getElementById('dlAndDirect').addEventListener('click', function(){ actOn(APK_URL, 'android', 'direct'); });
-      document.getElementById('dlAndMirror').addEventListener('click', function(){ actOn(APK_MIRROR, 'android', 'mirror'); });
-    })();
-
-    (function handleDeepLink() {
-      try {
-        const u = new URL(location.href);
-        const g = (u.searchParams.get('game') || '').toLowerCase();
-        if (g && GAME_MAP[g]) {
-          setTimeout(function() {
-            trackEvent('hub_deeplink', { game: g });
-            openGame(GAME_MAP[g], g);
-          }, 150);
-        }
-      } catch (e) {}
-    })();
-
-    applySmartSort();
-  </script>
+var setBtn=document.getElementById('hubSetBtn'),setClose=document.getElementById('hubSetClose');
+var chk=document.getElementById('snowOnChk'),num=document.getElementById('snowNum'),numV=document.getElementById('snowNumV');
+var dchk=document.getElementById('snowDriftChk'),clr=document.getElementById('snowResetDrift');
+var sortBtn=document.getElementById('sortResetBtn'),gaBtn=document.getElementById('gaTestBtn');
+function gaRefresh(){
+try{
+document.getElementById('gaId').textContent=GA_ID;
+var st=gaScriptState(),e=document.getElementById('gaState');
+e.textContent=st.txt;e.classList.toggle('bad',st.bad);
+document.getElementById('gaPlat').textContent=PLAT+(IS_FILE?' · file://':'');
+document.getElementById('gaLoc').textContent=GA_BASE;
+}catch(e){}
+}
+function fillUI(){chk.checked=!!ss.on;dchk.checked=!!ss.drift;var v=wantCount();num.value=String(v);numV.textContent=String(v);gaRefresh()}
+if(setBtn)setBtn.addEventListener('click',function(){
+try{Platform.haptic('light')}catch(e){}
+fillUI();setov.classList.add('show');trackEvent('hub_settings_open',{});
+});
+if(setClose)setClose.addEventListener('click',function(){setov.classList.remove('show')});
+if(setov)setov.addEventListener('click',function(ev){if(ev.target===setov)setov.classList.remove('show')});
+if(chk)chk.addEventListener('change',function(){ss.on=!!chk.checked;saveSS();applyOn();trackEvent('hub_snow_toggle',{on:ss.on?1:0})});
+if(num)num.addEventListener('input',function(){var v=clamp(+num.value||0,20,320);numV.textContent=String(v);ss.count=v;saveSS();syncCount()});
+if(dchk)dchk.addEventListener('change',function(){ss.drift=!!dchk.checked;saveSS();if(!ss.drift)drift=new Float32Array(NB)});
+if(clr)clr.addEventListener('click',function(){drift=new Float32Array(NB);try{Platform.toast('Сугроб счищен')}catch(e){}});
+if(sortBtn)sortBtn.addEventListener('click',function(){
+try{localStorage.removeItem(SORT_KEY)}catch(e){}
+applySmartSort();try{Platform.toast('Порядок игр сброшен')}catch(e){}
+trackEvent('hub_sort_reset',{});
+});
+if(gaBtn)gaBtn.addEventListener('click',function(){
+var st=gaScriptState();
+trackEvent('hub_ga_test',{state:st.txt,debug:1});
+try{Platform.toast(st.bad?'gtag.js '+st.txt+' — событие не уйдёт':'Событие отправлено · ищи hub_ga_test в DebugView')}catch(e){}
+setTimeout(gaRefresh,600);
+});
+try{
+if(PLAT==='android'&&window.AppBridge&&window.AppBridge.openSettings){
+var ab=document.getElementById('appSetBtn'),at=document.getElementById('appSecTitle');
+if(ab){ab.style.display='';ab.addEventListener('click',function(){try{window.AppBridge.openSettings()}catch(e){}})}
+if(at)at.style.display='';
+}
+}catch(e){}
+})();
+</script>
 </body>
 </html>
