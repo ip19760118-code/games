@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T12:18:46.291Z",
+ "generatedAt": "2026-12-10T12:22:23.343Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.63",
@@ -68,19 +68,19 @@
  },
  "games": {
   "chess": {
-   "version": "3.2",
+   "version": "3.3",
    "online": true,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "chess/index.html",
-     "sha256": "211f662371577a2cbb2baa8d91b5593e743fd696bb4f30d6ce8a53b45c7525cd",
-     "size": 78064
+     "sha256": "368974e1b857b3f196cce444d979f9fe7b5da779ce927864d348975b61da28f1",
+     "size": 78680
     }
    ]
   },
   "seabattle": {
-   "version": "4.31",
+   "version": "4.32",
    "online": true,
    "addedAt": "2026-10-01",
    "files": [
@@ -131,13 +131,13 @@
     },
     {
      "path": "seabattle/index.html",
-     "sha256": "7705e9293066b57a4fb76ec77a16c983cdcff8a333949a0f5052e1dee9294aa9",
-     "size": 64334
+     "sha256": "8858afb0d82f0bd0f81c3f5d3dd1cc3ba23cf3e54bef252a7cb852cff27b08db",
+     "size": 64966
     }
    ]
   },
   "durak": {
-   "version": "3.41",
+   "version": "3.42",
    "online": true,
    "addedAt": "2026-10-01",
    "files": [
@@ -168,49 +168,49 @@
     },
     {
      "path": "durak/index.html",
-     "sha256": "dfcf9b0a23a815775da7c3a1b77a6967968d0fea175e6536b46dc5a4ec132499",
-     "size": 100908
+     "sha256": "215ab5996ca94d71538d86173fdd75e5cfdc8a45592b936d649f8cbec7325e9b",
+     "size": 101532
     }
    ]
   },
   "domino": {
-   "version": "2.4",
+   "version": "2.5",
    "online": true,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "domino/index.html",
-     "sha256": "f675ec92f0fe7eb948ea89c13934dba649303c0887088efbbe626b0a9019f6e8",
-     "size": 86330
+     "sha256": "6660523a7fc997d0e039f3653c93ba815ddb9fc6bb48944d9380d9dfab2703e7",
+     "size": 86948
     }
    ]
   },
   "shashki": {
-   "version": "1.10",
+   "version": "1.11",
    "online": true,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "shashki/index.html",
-     "sha256": "330203113c2b33b05c3ba0511cd90e6bcb83cdca60484b45fba8369184070dbb",
-     "size": 72633
+     "sha256": "73d7ba1c8666f5efa53507a5ba106f43cda1c59ae221c70b49ae39866e1130b9",
+     "size": 73261
     }
    ]
   },
   "nardy": {
-   "version": "2.13",
+   "version": "2.14",
    "online": true,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "nardy/index.html",
-     "sha256": "90a8d7a908645edf4da4a0a9e5917653dec4dc3d0cd31710e2515b4ae4d08d67",
-     "size": 89797
+     "sha256": "cbcc80a88f7a251a0647024866c12632e274f6f048d438a9e5e37870d721ae5f",
+     "size": 90421
     }
    ]
   },
   "tictactoe": {
-   "version": "2.1",
+   "version": "2.2",
    "online": true,
    "addedAt": "2026-11-04",
    "files": [
@@ -226,13 +226,13 @@
     },
     {
      "path": "tictactoe/index.html",
-     "sha256": "91f8dc1ccf92ec613818aba3992df5928fd2cfc7640b5303b498c9b033d94846",
-     "size": 96893
+     "sha256": "0edb4f2c7ac4991ff21642008277f06499f0477d2a44946c83c0ad8ad6a5453d",
+     "size": 97525
     }
    ]
   },
   "poker": {
-   "version": "0.5",
+   "version": "0.6",
    "online": true,
    "addedAt": "2026-11-11",
    "files": [
@@ -263,37 +263,37 @@
     },
     {
      "path": "poker/index.html",
-     "sha256": "19608b940edabd2c436067c8424d9d6136bf125821b62f782d5f69581e0bba2e",
-     "size": 76305
+     "sha256": "a60357c3c17f8b73908ddbf6b2ba0cf4e0335bbd10d21966b4b6c23e9b21fc0f",
+     "size": 76929
     }
    ]
   },
   "tetris": {
-   "version": "1.4",
+   "version": "1.5",
    "online": false,
    "addedAt": "2026-10-31",
    "files": [
     {
      "path": "tetris/index.html",
-     "sha256": "1113fbe5e5cc85ccc26f29aeedb0b4ddcf4821df66f753ec3371edf6975b7492",
-     "size": 35036
+     "sha256": "5d3ced9d45cdcfccd140106ac13589f3a2e50e8e3c44f4ab722849ff965f905f",
+     "size": 35662
     }
    ]
   },
   "minesweeper": {
-   "version": "1.7",
+   "version": "1.8",
    "online": false,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "minesweeper/index.html",
-     "sha256": "1ac716ad6697022dcfe5efc0aedcf2bb2e539445c04d6558f6ef9b54139d5e90",
-     "size": 26232
+     "sha256": "9c4439013f9c9cad23d7a573c7a7f63b8bb216eb8989561a20d43014bf4867bc",
+     "size": 26868
     }
    ]
   },
   "crystals": {
-   "version": "4.17",
+   "version": "4.18",
    "online": false,
    "addedAt": "2026-10-01",
    "files": [
@@ -404,13 +404,13 @@
     },
     {
      "path": "crystals/index.html",
-     "sha256": "0faf676823343375cb849dc288108417d0895cd85f43b8b2fbb2383ebe23b948",
-     "size": 67166
+     "sha256": "348c7f2d9f77fe0d3a618c6a9c513c97e2d2c393447c4878bde11e35a7a7d700",
+     "size": 67796
     }
    ]
   },
   "solitaire": {
-   "version": "2.25",
+   "version": "2.26",
    "online": false,
    "addedAt": "2026-10-01",
    "files": [
@@ -441,20 +441,20 @@
     },
     {
      "path": "solitaire/index.html",
-     "sha256": "8480da62c6cfa10650ecbb1a0b32143b503799917188777c7220cba04168c642",
-     "size": 86154
+     "sha256": "50ba6ebfd44b219e3ac3370ac5900f6f150d668ddac648f14340ad76573d012c",
+     "size": 86786
     }
    ]
   },
   "mahjong": {
-   "version": "2.14",
+   "version": "2.15",
    "online": false,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "mahjong/index.html",
-     "sha256": "b5d0835aca4a233fd217444baaaee0e4cf06d83557be465128025fb7e351b072",
-     "size": 34394
+     "sha256": "7a19da0cb827406c5344c870fd88d90881a595395cdfc96b1885ff1b87b2f94d",
+     "size": 35022
     }
    ]
   },
@@ -465,73 +465,73 @@
    "files": [
     {
      "path": "arkanoid/index.html",
-     "sha256": "1e062d035450663019764a812662b3aca1d457741d118d44b7f615f3b3578aea",
-     "size": 46985
+     "sha256": "e67922b80514c7ac476efdcc2e76502463dd5b0cf87680d1c0210867a7830342",
+     "size": 47594
     }
    ]
   },
   "shooter": {
-   "version": "1.1",
+   "version": "1.2",
    "online": false,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "shooter/index.html",
-     "sha256": "552fecae846fc0fbc63e016d5247df2227b6f58af5243e1628ad6ef642a49196",
-     "size": 54642
+     "sha256": "bc97b58e105c09c203d78878db31d07d67a9e6c3c320f6e7cbcabee1e4e57b7f",
+     "size": 55237
     }
    ]
   },
   "fruit-samurai": {
-   "version": "1.3",
+   "version": "1.4",
    "online": false,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "fruit-samurai/index.html",
-     "sha256": "f27ab1c4986d15a99900697fa6b80a39f8a5bc93a9345e89a30294588c626a91",
-     "size": 43751
+     "sha256": "3cffc29adac6b703cdb2d9e94403df909047e54d3ed88e089db75e9e8462941b",
+     "size": 44370
     }
    ]
   },
   "lights-out": {
-   "version": "2.4",
+   "version": "2.5",
    "online": false,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "lights-out/index.html",
-     "sha256": "ec84f262e5ee80c42cc7da90e648b79d0a19898326eacf327c9076a93e5a044a",
-     "size": 26729
+     "sha256": "ed2ef3d7c438bf895a8b22e5821658248f46ec01f70f6f6ba4e3bf8a104e7d32",
+     "size": 27342
     }
    ]
   },
   "trend-catch": {
-   "version": "1.1",
+   "version": "1.2",
    "online": false,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "trend-catch/index.html",
-     "sha256": "2069778329f67624867a36dbab41216f9ac5eb0097139fcb92968e7f2b2560cf",
-     "size": 38119
+     "sha256": "1632838e31375f7b97fa13e422608f6bf6360184c5bd04bf6208d84ebbccd16f",
+     "size": 38728
     }
    ]
   },
   "pyatnashki": {
-   "version": "1.4",
+   "version": "1.5",
    "online": false,
    "addedAt": "2026-11-03",
    "files": [
     {
      "path": "pyatnashki/index.html",
-     "sha256": "2198a3f230f227ea71956d497c749467c55317887c63830a1de4f119f103904f",
-     "size": 27320
+     "sha256": "3b42e93c8a16911b53ae535ba50952f259f552a0279263243f0d850426f11d68",
+     "size": 27954
     }
    ]
   },
   "findpair": {
-   "version": "1.5",
+   "version": "1.6",
    "online": false,
    "addedAt": "2026-11-05",
    "files": [
@@ -542,13 +542,13 @@
     },
     {
      "path": "findpair/index.html",
-     "sha256": "6b4581cc2dae50307748607b1beafad96f5f81967317badee23811fdaaeb295e",
-     "size": 25970
+     "sha256": "000915b08841aa71cfe605c0a8133eafa23448d325de9733075422629ce3563c",
+     "size": 26600
     }
    ]
   },
   "spider": {
-   "version": "2.3",
+   "version": "2.4",
    "online": false,
    "addedAt": "2026-11-21",
    "files": [
@@ -579,13 +579,13 @@
     },
     {
      "path": "spider/index.html",
-     "sha256": "126bdd70041da1532d5ac785e5170a11f7e21630e57ae4baeb9df27e1469cd22",
-     "size": 69818
+     "sha256": "5d1f0ab0e7d3734c3528b193582b8b33a7d708125b9b10a47040cee9987de3a6",
+     "size": 70444
     }
    ]
   },
   "dungeon": {
-   "version": "1.13",
+   "version": "1.14",
    "online": false,
    "addedAt": "2026-12-06",
    "files": [
@@ -1096,13 +1096,13 @@
     },
     {
      "path": "dungeon/index.html",
-     "sha256": "aad10d04bdc9c57f9d4f87aba02f58e2ec36e61288a9995e1f4e70dd6655be18",
-     "size": 149512
+     "sha256": "94cfd24d0c263baa74dfc6ea3039f171518227511e94f952ed4ea4833a943720",
+     "size": 150140
     }
    ]
   },
   "pyramid": {
-   "version": "1.5",
+   "version": "1.6",
    "online": false,
    "addedAt": "2026-12-09",
    "files": [
@@ -1133,8 +1133,8 @@
     },
     {
      "path": "pyramid/index.html",
-     "sha256": "39035e3b326a3acfa701f428d357ee855e59bbb62f8ae74e644008bf0205da2d",
-     "size": 99703
+     "sha256": "8a66290b94cc4ef8c3466afca9fae11e1dfd8e88c16f6ee2ef1b7ed370425c17",
+     "size": 100331
     }
    ]
   }
