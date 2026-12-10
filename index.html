@@ -10,11 +10,11 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#070b16">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237cffc4'/%3E%3Cstop offset='1' stop-color='%2333d6ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M22 24h20c7 0 12 5 12 12v3c0 5-4 9-9 9-3 0-5-1-7-3l-2-2H28l-2 2c-2 2-4 3-7 3-5 0-9-4-9-9v-3c0-7 5-12 12-12z' fill='url(%23g)'/%3E%3Cpath d='M17 36h9M21.5 31.5v9' stroke='%230b1220' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='34' r='2.6' fill='%230b1220'/%3E%3Ccircle cx='46' cy='39.5' r='2.6' fill='%230b1220'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b1220'/%3E%3Cpath d='M22 24h20c7 0 12 5 12 12v3c0 5-4 9-9 9-3 0-5-1-7-3l-2-2H28l-2 2c-2 2-4 3-7 3-5 0-9-4-9-9v-3c0-7 5-12 12-12z' fill='%237cffc4'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <script src="./js/platform.js"></script>
 <script>
-/* Автономный режим: если js/platform.js недоступен, подставляем совместимую заглушку. */
+/* Автономный режим: если js/platform.js недоступен — совместимая заглушка. */
 (function(){
 if(window.Platform&&typeof window.Platform.init==='function')return;
 var noop=function(){};
@@ -27,37 +27,21 @@ function copy(s){try{
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){t('Ссылка скопирована')},function(){t(s)});return}
 var a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();t('Ссылка скопирована');
 }catch(x){t(s)}}
-window.Platform={
-name:'web',
-init:function(o){try{if(o&&o.bg)document.documentElement.style.background=o.bg}catch(x){}},
-haptic:noop,toast:t,
-close:function(){try{if(history.length>1)history.back()}catch(x){}},
-goToHub:function(){location.href='./index.html'},
-maxClientReal:function(){return false},
+window.Platform={name:'web',init:function(o){try{if(o&&o.bg)document.documentElement.style.background=o.bg}catch(x){}},haptic:noop,toast:t,
+close:function(){try{if(history.length>1)history.back()}catch(x){}},goToHub:function(){location.href='./index.html'},maxClientReal:function(){return false},
 share:function(url,text){try{if(navigator.share){navigator.share({title:'Игровой центр',text:text||'',url:url}).catch(function(){copy(url)});return}}catch(x){}copy(url)},
-shareGame:function(key,text){var u=location.href.split('?')[0].replace(/[^/]*$/,'')+key+'/';this.share(u,text)}
-};
+shareGame:function(key,text){var u=location.href.split('?')[0].replace(/[^/]*$/,'')+key+'/';this.share(u,text)}};
 })();
 </script>
-<!-- GA4: статическая загрузка ВСЕГДА (в т.ч. в оболочках ПК/Android).
-     page_location задаём каноническим https — иначе GA4 отбрасывает хиты с file://. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR" onload="this.dataset.ok='1'" onerror="this.dataset.err='1'"></script>
+<!-- GA4: статическая загрузка всегда; канонический page_location — иначе хиты с file:// отбрасываются. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
-var GA_ID='G-ZD8QE6XKTR';
-var GA_BASE='https://ip19760118-code.github.io/games/';
-var GA_DEBUG=false;
+var GA_ID='G-ZD8QE6XKTR',GA_BASE='https://ip19760118-code.github.io/games/',GA_DEBUG=false;
 try{GA_DEBUG=new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){}
 gtag('js',new Date());
-gtag('config',GA_ID,{
-page_title:'Игровой центр',
-page_path:'/hub',
-page_location:GA_BASE,
-transport_type:'beacon',
-send_page_view:true,
-debug_mode:GA_DEBUG
-});
+gtag('config',GA_ID,{page_title:'Игровой центр',page_path:'/hub',page_location:GA_BASE,transport_type:'beacon',send_page_view:true,debug_mode:GA_DEBUG});
 </script>
 <style>
 *, *::before, *::after { box-sizing: border-box; overscroll-behavior: none; overscroll-behavior-y: none; }
@@ -70,9 +54,9 @@ html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: 
 .panel { position: relative; margin: auto; width: 100%; max-width: min(420px, 100%); padding: 22px 16px; border-radius: 24px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28); text-align: center; color: #eaf0ff; flex-shrink: 0; }
 h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .hub-logo { width: 34px; height: 34px; border-radius: 9px; margin-right: 8px; vertical-align: -4px; box-shadow: 0 2px 10px rgba(124, 255, 196, 0.35); }
-.hub-subtitle { margin: 0 0 8px; color: #7cffc4; font-size: clamp(13px, 3.6vw, 15px); font-weight: 700; }
-.hub-desc { margin: 0 16px; color: #a8b4d8; font-size: clamp(12px, 3.4vw, 14px); line-height: 1.45; }
-.download-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 16px; margin-bottom: 16px; border-radius: 18px; border: 1px solid rgba(124, 255, 196, 0.5); background: linear-gradient(135deg, rgba(124, 255, 196, 0.14), rgba(51, 214, 255, 0.12)); color: #7cffc4; font-size: clamp(14px, 4vw, 16px); font-weight: 700; cursor: pointer; transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease; font-family: inherit; }
+.hub-subtitle { margin: 0 0 10px; color: #7cffc4; font-size: clamp(13px, 3.6vw, 15px); font-weight: 700; }
+.hub-desc { margin: 0 10px 4px; color: #a8b4d8; font-size: clamp(12px, 3.4vw, 13.5px); line-height: 1.45; }
+.download-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 16px; margin-bottom: 14px; border-radius: 18px; border: 1px solid rgba(124, 255, 196, 0.5); background: linear-gradient(135deg, rgba(124, 255, 196, 0.14), rgba(51, 214, 255, 0.12)); color: #7cffc4; font-size: clamp(14px, 4vw, 16px); font-weight: 700; cursor: pointer; transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease; font-family: inherit; }
 .download-btn:active { transform: scale(0.98); background: linear-gradient(135deg, rgba(124, 255, 196, 0.24), rgba(51, 214, 255, 0.22)); }
 .set-btn { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.07); color: #eaf0ff; font-size: 19px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit; transition: background .15s ease, border-color .15s ease, transform .3s ease; }
 .set-btn:active { transform: scale(.94) rotate(40deg); }
@@ -118,9 +102,14 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .dl-linkbtn { flex: 1; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); color: #eaf0ff; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease; }
 .dl-linkbtn:active { transform: scale(0.97); }
 .dl-linkbtn.mirror { border-color: rgba(124, 255, 196, 0.5); color: #7cffc4; background: rgba(124, 255, 196, 0.08); }
-.set-sec { display: flex; align-items: center; gap: 9px; margin: 16px 0 9px; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #7cffc4; }
-.set-sec::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(124,255,196,.45), transparent); }
-.set-sec:first-of-type { margin-top: 4px; }
+/* шторки настроек */
+.acc { border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.04); margin-bottom: 8px; overflow: hidden; }
+.acc > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #7cffc4; transition: background .15s ease; }
+.acc > summary::-webkit-details-marker { display: none; }
+.acc > summary::after { content: '▾'; margin-left: auto; font-size: 13px; opacity: .75; transition: transform .2s ease; }
+.acc[open] > summary::after { transform: rotate(180deg); }
+.acc[open] > summary { border-bottom: 1px solid rgba(255,255,255,.08); }
+.accBody { padding: 12px 14px 14px; }
 .sn-chk { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); cursor: pointer; font-size: 14px; color: #eaf0ff; margin-bottom: 8px; text-align: left; }
 .sn-chk input { width: 19px; height: 19px; accent-color: #7cffc4; flex: 0 0 auto; }
 .sn-row { margin: 12px 0; text-align: left; }
@@ -129,14 +118,12 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .sn-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffffff, #7cffc4 55%, #2b8f68); border: 1px solid #06231a; box-shadow: 0 0 10px rgba(124,255,196,.6); }
 .sn-row input[type=range]::-moz-range-thumb { width: 19px; height: 19px; border: 1px solid #06231a; border-radius: 50%; background: #7cffc4; }
 .sn-val { color: #7cffc4; font-weight: 800; }
-.ga-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12.5px; text-align: left; }
-.ga-row b { color: #7cffc4; font-family: monospace; font-size: 12px; text-align: right; word-break: break-all; }
-.ga-row b.bad { color: #ffb3b3; }
 @media (hover: hover) and (pointer: fine) {
 .game-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(124, 255, 196, 0.45); transform: translateY(-1px); }
 .game-btn.disabled:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.08); transform: none; }
 .download-btn:hover { background: linear-gradient(135deg, rgba(124, 255, 196, 0.26), rgba(51, 214, 255, 0.22)); box-shadow: 0 4px 18px rgba(124, 255, 196, 0.25); }
 .set-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(124, 255, 196, 0.45); transform: rotate(45deg); }
+.acc > summary:hover { background: rgba(255,255,255,.07); }
 .dl-opt:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(124, 255, 196, 0.4); }
 .dl-share:hover { color: #7cffc4; border-color: rgba(124, 255, 196, 0.6); background: rgba(124, 255, 196, 0.06); }
 .dl-close:hover { background: rgba(255, 255, 255, 0.16); }
@@ -151,10 +138,10 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <div class="wrap" id="hubWrap">
 <div class="panel" id="hubPanel">
 <button class="set-btn" id="hubSetBtn" aria-label="Настройки хаба" title="Настройки хаба">⚙️</button>
-<h1><img class="hub-logo" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237cffc4'/%3E%3Cstop offset='1' stop-color='%2333d6ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M22 24h20c7 0 12 5 12 12v3c0 5-4 9-9 9-3 0-5-1-7-3l-2-2H28l-2 2c-2 2-4 3-7 3-5 0-9-4-9-9v-3c0-7 5-12 12-12z' fill='url(%23g)'/%3E%3Cpath d='M17 36h9M21.5 31.5v9' stroke='%230b1220' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='34' r='2.6' fill='%230b1220'/%3E%3Ccircle cx='46' cy='39.5' r='2.6' fill='%230b1220'/%3E%3C/svg%3E">Игровой центр</h1>
+<h1><img class="hub-logo" alt="" src="./icon-512.png" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%230b1220%22/%3E%3Cpath d=%22M22 24h20c7 0 12 5 12 12v3c0 5-4 9-9 9-3 0-5-1-7-3l-2-2H28l-2 2c-2 2-4 3-7 3-5 0-9-4-9-9v-3c0-7 5-12 12-12z%22 fill=%22%237cffc4%22/%3E%3C/svg%3E'">Игровой центр</h1>
 <p class="hub-subtitle" id="hubSubtitle">Мини-игры в Telegram, VK и MAX</p>
 <button class="download-btn" id="downloadBtn">📥 Приложение для ПК и Android</button>
-<p class="hub-desc" id="hubDesc">Аркады, головоломки, классика и онлайн‑партии — всё в одном центре. В браузере и мессенджерах игры запускаются без установки: нажми и играй. Для ПК есть приложение Windows: оно устанавливается один раз, хранит игры на устройстве (работают офлайн) и само обновляет контент. Для Android — лёгкое приложение с офлайн-играми. Ссылки на установщики — в кнопке выше: скопируй или отправь другу, открой в браузере и скачай. Список игр умный: новинки сами поднимаются наверх, любимые игры держатся выше остальных, а недели без запуска опускают игру вниз. Новинки неделю помечены значком NEW. Новые игры добавляются регулярно.</p>
+<p class="hub-desc" id="hubDesc">Игры онлайн и офлайн. В браузере и мессенджерах — запуск без установки. Приложения для Windows и Android хранят все игры на устройстве и работают офлайн.</p>
 <div id="gamesList">
 <button class="game-btn" data-game="trend-catch" id="trendCatchBtn"><span class="game-emoji">📈</span><span class="game-text"><b>Trend Catch</b><small>Лови тренды интернета и избегай инфошум</small></span></button>
 <button class="game-btn" data-game="lights-out" id="lightsOutBtn"><span class="game-emoji">💡</span><span class="game-text"><b>Выключи Свет</b><small>Логическая головоломка</small></span></button>
@@ -182,7 +169,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <button class="game-btn disabled" disabled><span class="game-emoji">🚧</span><span class="game-text"><b>Скоро</b><small>Здесь появится новая игра</small></span></button>
 </div>
 <p class="hub-foot">Новые игры появляются здесь регулярно</p>
-<p class="hub-ver" id="hubVer">hub v3.62 · <span class="plat" id="platTag">web</span></p>
+<p class="hub-ver" id="hubVer">hub v3.63 · <span class="plat" id="platTag">web</span></p>
 </div>
 </div>
 
@@ -215,7 +202,9 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <button class="dl-close" id="hubSetClose" aria-label="Закрыть">×</button>
 <h2>⚙️ Настройки хаба</h2>
 
-<div class="set-sec">❄️ Снег</div>
+<details class="acc" id="accSnow">
+<summary>❄️ Снег</summary>
+<div class="accBody">
 <label class="sn-chk"><input type="checkbox" id="snowOnChk"> Снежинки включены</label>
 <div class="sn-row">
 <label>Количество на экране · <span class="sn-val" id="snowNumV">110</span></label>
@@ -223,29 +212,31 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 </div>
 <label class="sn-chk"><input type="checkbox" id="snowDriftChk"> Сугроб по нижней границе экрана</label>
 <button class="dl-share" id="snowResetDrift" style="margin-top:2px">🧹 Счистить сугроб</button>
-<div class="dl-note">Вихрь закручивает снежинки только рядом с касанием — радиус около <b>30 % ширины экрана</b>, сила одинакова на ПК и смартфоне. Сугроб копится <b>по нижней кромке экрана</b> и не превышает 15 px.</div>
+<div class="dl-note">Вихрь работает только рядом с касанием — радиус около 30 % ширины экрана, сила одинакова на ПК и смартфоне. Сугроб копится по нижней кромке экрана, не выше 15 px.</div>
+</div>
+</details>
 
-<div class="set-sec">📋 Список игр</div>
-<button class="dl-share" id="sortResetBtn" style="margin-top:2px">↕️ Сбросить умный порядок</button>
+<details class="acc" id="accList">
+<summary>📋 Список игр</summary>
+<div class="accBody">
+<button class="dl-share" id="sortResetBtn" style="margin-top:0">↕️ Сбросить умный порядок</button>
 <div class="dl-note">Порядок строится по частоте запусков и свежести новинок. Сброс вернёт исходную редакционную последовательность.</div>
+</div>
+</details>
 
-<div class="set-sec">📊 Аналитика</div>
-<div class="ga-row"><span>Поток GA4</span><b id="gaId">—</b></div>
-<div class="ga-row"><span>Скрипт gtag.js</span><b id="gaState">—</b></div>
-<div class="ga-row"><span>Платформа</span><b id="gaPlat">—</b></div>
-<div class="ga-row"><span>Адрес страницы</span><b id="gaLoc">—</b></div>
-<button class="dl-share" id="gaTestBtn" style="margin-top:8px">🧪 Отправить тестовое событие</button>
-<div class="dl-note">События уходят через <b>beacon</b> и не теряются при переходе в игру. Адрес страницы всегда канонический https — иначе GA4 отбрасывает хиты из приложений ПК/Android. Если статус «заблокирован», данные не придут: мешает адблок или сеть. Для отладки открой хаб с <b>?ga_debug=1</b> и смотри GA4 → Администратор → DebugView.</div>
+<details class="acc" id="appAcc" style="display:none">
+<summary>📱 Приложение</summary>
+<div class="accBody">
+<button class="dl-share" id="appSetBtn" style="margin-top:0">⚙️ Настройки приложения Android</button>
+</div>
+</details>
 
-<div class="set-sec" id="appSecTitle" style="display:none">📱 Приложение</div>
-<button class="dl-share" id="appSetBtn" style="display:none;margin-top:2px">⚙️ Настройки приложения Android</button>
-
-<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:16px">hub v3.62 · web</div>
+<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.63 · web</div>
 </div>
 </div>
 
 <script>
-const HUB_VER='3.62';
+const HUB_VER='3.63';
 const WIN_EXE_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr-Setup.exe';
 const APK_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr.apk';
 const WIN_EXE_MIRROR='https://igrovoj-centr-mirror.ru/IgrovojCentr-Setup.exe';
@@ -275,32 +266,17 @@ var db=document.getElementById('downloadBtn');if(db)db.style.display='none';
 var ov=document.getElementById('dlOverlay');if(ov){ov.classList.remove('show');ov.style.display='none'}
 var sub=document.getElementById('hubSubtitle');if(sub)sub.textContent='Мини-игры ВКонтакте';
 var desc=document.getElementById('hubDesc');
-if(desc)desc.textContent='Аркады, головоломки, классика и онлайн‑партии — всё в одном центре. Нажми на игру и играй прямо здесь, без установки. Список игр умный: новинки сами поднимаются наверх, любимые игры держатся выше остальных. Новинки неделю помечены значком NEW. Новые игры добавляются регулярно.';
+if(desc)desc.textContent='Игры онлайн и офлайн. Нажми на игру — запуск прямо здесь, без установки.';
 var og=document.querySelector('meta[property="og:description"]');
 if(og)og.setAttribute('content','Мини-игры ВКонтакте: выбирай, играй и делись рекордами с друзьями.');
 }catch(e){}
 })();
 
 function trackEvent(name,params){
-try{
-params=params||{};
-params.platform=PLAT;
-params.transport_type='beacon';
-if(GA_DEBUG)params.debug_mode=true;
-if(typeof gtag==='function')gtag('event',name,params);
-}catch(e){}
+try{params=params||{};params.platform=PLAT;params.transport_type='beacon';if(GA_DEBUG)params.debug_mode=true;
+if(typeof gtag==='function')gtag('event',name,params)}catch(e){}
 }
-function gaScriptState(){
-var s=document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
-if(!s)return{txt:'не подключён',bad:true};
-if(s.dataset.err==='1')return{txt:'заблокирован',bad:true};
-if(s.dataset.ok==='1')return{txt:'загружен',bad:false};
-return{txt:'загрузка…',bad:false};
-}
-
-(function(){
-try{if(!sessionStorage.getItem('hub_session_tracked')){sessionStorage.setItem('hub_session_tracked','1');trackEvent('hub_open',{source:PLAT,ver:HUB_VER})}}catch(e){}
-})();
+(function(){try{if(!sessionStorage.getItem('hub_session_tracked')){sessionStorage.setItem('hub_session_tracked','1');trackEvent('hub_open',{source:PLAT,ver:HUB_VER})}}catch(e){}})();
 
 const SORT_KEY='hub_sort_stats',HALF_LIFE_DAYS=30,NEW_BOOST=40,NEW_HALF_LIFE_DAYS=1.5,NEW_WINDOW_DAYS=7;
 var MANIFEST_ADDED={},CURATOR_ORDER=null;
@@ -348,7 +324,6 @@ return fetch('versions.json?cb='+Date.now(),{cache:'no-store'}).then(asJson)
 try{load().then(apply).catch(function(){})}catch(e){}
 })();
 
-/* Переход в игру — только после отправки события (event_callback) либо через 320 мс. */
 function openGame(url,gameName){
 try{bumpGameStat(String(url).replace(/^\.\//,'').replace(/\/$/,''))}catch(e){}
 try{Platform.haptic('light')}catch(e){}
@@ -356,8 +331,7 @@ const sep=url.indexOf('?')>=0?'&':'?';
 let target=url+sep+'plat='+PLAT;
 try{const rm=new URL(location.href).searchParams.get('room');if(rm)target+='&room='+encodeURIComponent(rm)}catch(e){}
 let abs=target;try{abs=new URL(target,location.href).href}catch(e){}
-let maxReal=false;
-if(PLAT==='max'){try{maxReal=Platform.maxClientReal()}catch(e){}}
+let maxReal=false;if(PLAT==='max'){try{maxReal=Platform.maxClientReal()}catch(e){}}
 var done=false;
 function go(){
 if(done)return;done=true;
@@ -478,8 +452,8 @@ applySmartSort();
 </script>
 
 <script>
-/* Снег: локальный вихрь одинаковой силы на ПК и смартфоне; сугроб копится
-   по нижней границе ЭКРАНА, набор ×2, потолок 15 px. Регуляторы — в ⚙️. */
+/* Снег: локальный вихрь одинаковой силы на ПК и смартфоне; сугроб по нижней
+   границе ЭКРАНА, набор ×2, потолок 15 px. Регуляторы — в шторках ⚙️. */
 (function snowFX(){
 var cv=document.getElementById('snowLayer');if(!cv)return;
 var ctx=cv.getContext('2d');if(!ctx)return;
@@ -669,18 +643,8 @@ window.addEventListener('blur',function(){lastP=null});
 
 var setBtn=document.getElementById('hubSetBtn'),setClose=document.getElementById('hubSetClose');
 var chk=document.getElementById('snowOnChk'),num=document.getElementById('snowNum'),numV=document.getElementById('snowNumV');
-var dchk=document.getElementById('snowDriftChk'),clr=document.getElementById('snowResetDrift');
-var sortBtn=document.getElementById('sortResetBtn'),gaBtn=document.getElementById('gaTestBtn');
-function gaRefresh(){
-try{
-document.getElementById('gaId').textContent=GA_ID;
-var st=gaScriptState(),e=document.getElementById('gaState');
-e.textContent=st.txt;e.classList.toggle('bad',st.bad);
-document.getElementById('gaPlat').textContent=PLAT+(IS_FILE?' · file://':'');
-document.getElementById('gaLoc').textContent=GA_BASE;
-}catch(e){}
-}
-function fillUI(){chk.checked=!!ss.on;dchk.checked=!!ss.drift;var v=wantCount();num.value=String(v);numV.textContent=String(v);gaRefresh()}
+var dchk=document.getElementById('snowDriftChk'),clr=document.getElementById('snowResetDrift'),sortBtn=document.getElementById('sortResetBtn');
+function fillUI(){chk.checked=!!ss.on;dchk.checked=!!ss.drift;var v=wantCount();num.value=String(v);numV.textContent=String(v)}
 if(setBtn)setBtn.addEventListener('click',function(){
 try{Platform.haptic('light')}catch(e){}
 fillUI();setov.classList.add('show');trackEvent('hub_settings_open',{});
@@ -696,17 +660,11 @@ try{localStorage.removeItem(SORT_KEY)}catch(e){}
 applySmartSort();try{Platform.toast('Порядок игр сброшен')}catch(e){}
 trackEvent('hub_sort_reset',{});
 });
-if(gaBtn)gaBtn.addEventListener('click',function(){
-var st=gaScriptState();
-trackEvent('hub_ga_test',{state:st.txt,debug:1});
-try{Platform.toast(st.bad?'gtag.js '+st.txt+' — событие не уйдёт':'Событие отправлено · ищи hub_ga_test в DebugView')}catch(e){}
-setTimeout(gaRefresh,600);
-});
 try{
 if(PLAT==='android'&&window.AppBridge&&window.AppBridge.openSettings){
-var ab=document.getElementById('appSetBtn'),at=document.getElementById('appSecTitle');
-if(ab){ab.style.display='';ab.addEventListener('click',function(){try{window.AppBridge.openSettings()}catch(e){}})}
-if(at)at.style.display='';
+var ab=document.getElementById('appSetBtn'),acc=document.getElementById('appAcc');
+if(acc)acc.style.display='';
+if(ab)ab.addEventListener('click',function(){try{window.AppBridge.openSettings()}catch(e){}});
 }
 }catch(e){}
 })();
