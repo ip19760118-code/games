@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T14:45:41.112Z",
+ "generatedAt": "2026-12-10T14:49:12.145Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.65",
@@ -66,8 +66,8 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "dc2c8fffe42078364c9eecbd1c451b7a10e3f4e468796bcbab45ef1b8feb367b",
-    "size": 1587
+    "sha256": "564b93e59e5e84e0963821a630237e50b7ff66f9fdadc92926c2aa61de761fc9",
+    "size": 1652
    }
   ]
  },
@@ -460,6 +460,18 @@
      "path": "mahjong/index.html",
      "sha256": "7a19da0cb827406c5344c870fd88d90881a595395cdfc96b1885ff1b87b2f94d",
      "size": 35022
+    }
+   ]
+  },
+  "arkanoid": {
+   "version": "0",
+   "online": false,
+   "addedAt": "2026-10-01",
+   "files": [
+    {
+     "path": "arkanoid/index.html",
+     "sha256": "e67922b80514c7ac476efdcc2e76502463dd5b0cf87680d1c0210867a7830342",
+     "size": 47594
     }
    ]
   },
