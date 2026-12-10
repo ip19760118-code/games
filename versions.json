@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-10T11:47:03.798Z",
+ "generatedAt": "2026-12-10T12:18:46.291Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
-  "version": "3.62",
+  "version": "3.63",
   "files": [
    {
     "path": "index.html",
-    "sha256": "f4c16b7f1bb82761be6e96475bc09cfeb1bd9d840c1a7bf43d42f418116d43f8",
-    "size": 54564
+    "sha256": "29bb10cd6b6bcaa23cd2a5600dc4dcc2f98b78de514b09306c3191f40ea5f265",
+    "size": 49746
    },
    {
     "path": "js/platform.js",
