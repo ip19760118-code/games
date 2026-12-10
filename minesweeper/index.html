@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/><title>Сапёр</title>
 <script src="../js/platform.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:location.pathname});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/minesweeper/',page_location:'https://ip19760118-code.github.io/games/minesweeper/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--bg1:#101418;--bg2:#1c2430;--bg3:#080a0d;--panel:rgba(24,32,44,.9);--text:#e8ecf2;--accent:#7cffc4;--cellClosed:#bdbdbd;--cellOpen:#e6e6e6;--frame:#4a4a52;--num1:#2743ff;--num2:#1c8a1c;--num3:#e33;--num4:#1919c8;--num5:#a11;--num6:#0aa;--num7:#111;--num8:#888}
 [data-skin="emerald"]{--cellClosed:#79b28a;--cellOpen:#dcefd8;--frame:#2c5e46}
@@ -88,7 +89,7 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 <div class="btns"><button class="btn primary" id="endNew">🔄 Новая игра</button><button class="btn" id="endShare">📤 Отправить результат</button><button class="btn" id="endHub">🏠 В меню</button></div>
 </div></div>
 <script>
-const VER='1.7';
+const VER='1.8';
 
 function backHandler(){
   try {

@@ -4,7 +4,8 @@
 <script src="../js/platform.js"></script>
 <script src="../js/snd.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:location.pathname});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/seabattle/',page_location:'https://ip19760118-code.github.io/games/seabattle/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--bg1:#101418;--bg2:#1b2228;--bg3:#0a0d10;--panel:rgba(24,30,36,.92);--text:#eef2f6;--accent:#7cffc4;--cell:30px;--fs:calc(var(--cell)*10);--gl:rgba(110,150,215,.45);--red:#c1121f;--pen:#2440b3;color-scheme:light}
 [data-skin="classic"]{--pen:#2440b3}[data-skin="graphite"]{--pen:#3a3f45}[data-skin="green"]{--pen:#1b7a3a}
@@ -166,7 +167,7 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
 <script>
 var FB={apiKey:"AIzaSyAE_64LRvG7ac6Y3fvqXDV5bzHUOD4Liz4",authDomain:"tg-games-69c06.firebaseapp.com",databaseURL:"https://tg-games-69c06-default-rtdb.firebaseio.com",projectId:"tg-games-69c06",storageBucket:"tg-games-69c06.firebasestorage.app",messagingSenderId:"797878618357",appId:"1:797878618357:web:7a1b91ff76fe4ea85c9dbc"};
-var VER='4.31',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
+var VER='4.32',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
 var fieldViewMode=false,qrLibLoading=null,pendingJoinCode=null,exitAction=null,MYNAME='';
 var HEARTBEAT_INTERVAL=5000,HEARTBEAT_TTL=15000,heartbeatTimer=null;
 var myRound=0;

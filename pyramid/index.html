@@ -2,7 +2,8 @@
 <script>window.addEventListener('error',function(e){window.__ERR=(e.message||'error')+' @'+(e.lineno||'?')});window.addEventListener('unhandledrejection',function(e){window.__ERR=(window.__ERR||'')+' promise: '+(e.reason&&e.reason.message||e.reason)});</script>
 <script src="../js/platform.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:location.pathname});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/pyramid/',page_location:'https://ip19760118-code.github.io/games/pyramid/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--bg1:#080d1c;--bg2:#141d3d;--bg3:#04060f;--panel:rgba(12,18,38,.93);--text:#f4ecd8;--dim:#b6a988;--gold:#ffc94a;--gold2:#ffe6a3;--turq:#35e0d0;--terra:#ff5d55;--winB:rgba(255,201,74,.5);--felt1:#1b2a55;--felt2:#080f22;--cw:64px;--ch:calc(var(--cw)*1.42);--backimg:none}
 [data-table="sand"]{--felt1:#6d5533;--felt2:#2b1f11;--bg1:#241a0e;--bg2:#3f2d17;--bg3:#120b05}
@@ -238,7 +239,7 @@ body.zen.gameover .zenMenu{display:flex}
 <div class="overlay" id="confirmOverlay"><div class="cardbox"><h2 id="cfTitle">❓ Подтверждение</h2><div class="sub" id="cfMsg"></div><div class="btns"><button class="btn" id="cfNo">Отмена</button><button class="btn primary" id="cfYes">Да</button></div></div></div>
 <div class="overlay" id="endOverlay"><div class="endStack"><div class="skeleBar" id="skeleBar"></div><div class="cardbox"><h2 id="endTitle">🏆</h2><div class="sub" id="endSub"></div><div class="btns" id="endBtns"></div></div></div></div>
 <script>"use strict";
-const VER='1.5',RANKS=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],SUITS={s:{ch:'♠',red:false},h:{ch:'♥',red:true},d:{ch:'♦',red:true},c:{ch:'♣',red:false}},$=id=>document.getElementById(id);
+const VER='1.6',RANKS=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],SUITS={s:{ch:'♠',red:false},h:{ch:'♥',red:true},d:{ch:'♦',red:true},c:{ch:'♣',red:false}},$=id=>document.getElementById(id);
 (function(){function g(e){if(e.cancelable===false)e.stopPropagation()}try{window.addEventListener('touchmove',g,{capture:true,passive:true});document.addEventListener('touchmove',g,{capture:true,passive:true})}catch(e){}})();
 function trk(n,p){p=p||{};try{p.platform=Platform.name;if(typeof gtag==='function')gtag('event',n,p)}catch(e){}}
 try{if(!sessionStorage.getItem('pyramid_session')){sessionStorage.setItem('pyramid_session','1');trk('game_open',{game_name:'pyramid',ver:VER})}}catch(e){}

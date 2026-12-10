@@ -11,8 +11,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-ZD8QE6XKTR', {'page_title': document.title,'page_path': location.pathname});
+  gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/domino/',page_location:'https://ip19760118-code.github.io/games/domino/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});
 </script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--bg1:#1a3a1a;--bg2:#2d5e2d;--bg3:#0f2a0f;--card:#fcf9f0;--border:#d0c8b0;--text:#f5f0d7;--shadow:rgba(0,0,0,0.8);--accent:#f5c542;--panel:rgba(30,70,30,0.7);--label:#9bb88a;--score:#fff5d6;--btn-bg:rgba(255,255,255,0.06);--btn-border:rgba(255,255,255,0.12);--btn-text:#e8e0c8;--msg:#e8ddc0}
 [data-theme="light"]{--bg1:#e8e0d0;--bg2:#d5cdb8;--bg3:#c0b8a0;--card:#fcf9f0;--border:#b0a890;--text:#2a2a1a;--shadow:rgba(0,0,0,0.15);--accent:#c9a84c;--panel:rgba(220,210,190,0.85);--label:#6a6a5a;--score:#2a2a1a;--btn-bg:rgba(0,0,0,0.06);--btn-border:rgba(0,0,0,0.12);--btn-text:#2a2a1a;--msg:#3a3a2a}
@@ -290,7 +291,7 @@
 </div>
 
 <script>
-const VER='2.4';
+const VER='2.5';
 const HEARTBEAT_INTERVAL=5000,HEARTBEAT_TTL=15000;
 let heartbeatTimer=null,myRound=0,qrLibLoading=null,pendingJoinCode=null,botCount=1,exitAction=null;
 

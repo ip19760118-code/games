@@ -3,7 +3,8 @@
 <!-- Единый слой платформ (TG / VK / MAX / web) -->
 <script src="../js/platform.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:location.pathname});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/mahjong/',page_location:'https://ip19760118-code.github.io/games/mahjong/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--bg1:#101418;--bg2:#1b2228;--bg3:#0a0d10;--panel:rgba(24,30,36,.92);--text:#eef2f6;--accent:#7cffc4;--tw:52px;--th:68px;--ink:#2440b3}
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -76,7 +77,7 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 <div class="note">• Снимай пары одинаковых плиток: тап‑тап ИЛИ перетащи плитку на такую же свободную (неверный бросок плавно возвращается).<br>• Плитка свободна, если НЕ накрыта сверху и открыта слева ИЛИ справа.<br>• ↩️ Отмена возвращает последнюю снятую пару.<br>• 💡 Подсказка обводит пару жёлтым; лимит на партию: Лёгкая 5, Средняя 3, Сложная 1 (остаток на кнопке).<br>• 🔀 перемешает, если ходов нет.<br>• Сложности: 72 / 120 / 180 плиток. Собери все пары — победа!<br>• Кости плавно растут и центрируются по мере освобождения места (только если изменение больше 10px; максимум роста — 1/4 ширины поля).<br>• Окно победы всплывает с задержкой, чтобы последний тап не нажал лишнюю кнопку.<br>• В мессенджере кнопка «Назад» закрывает окна и возвращает в хаб.</div>
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
 <script>
-var VER='2.14';
+var VER='2.15';
 var HINTLIMIT={easy:5,medium:3,hard:1};
 
 /* ========== ЕДИНЫЙ СЛОЙ ПЛАТФОРМ (TG / VK / MAX / web) ========== */

@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="icon" type="image/png" sizes="32x32" href="../icon-32.png"><title>Найди пару</title>
 <script src="../js/platform.js"></script><script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:location.pathname});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/findpair/',page_location:'https://ip19760118-code.github.io/games/findpair/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--bg1:#0d1117;--bg2:#161b22;--bg3:#010409;--panel:rgba(22,27,34,.94);--text:#e6edf3;--accent:#7cffc4;--accent2:#33d6ff;--tileA:#2a3440;--tileB:#1b2228;--shirt1:#274b7a;--shirt2:#1d3557;--border:rgba(124,255,196,.25);--btnBg:rgba(255,255,255,.07);--win:rgba(124,255,196,.22);--priTx:#061019;--bw:min(calc(100vw - 46px),440px)}
 [data-skin=emerald]{--bg1:#0f2419;--bg2:#143826;--bg3:#060f0a;--panel:rgba(20,56,38,.94);--accent:#7dff9a;--accent2:#33d6aa;--tileA:#1d3a29;--tileB:#12271b;--border:rgba(125,255,154,.25);--win:rgba(125,255,154,.22)}
@@ -90,7 +91,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at center,var(--bg2),va
 <div class="btns"><button class="btn primary" id="setClose">Готово</button></div></div></div>
 <div class="overlay" id="rulesOverlay"><div class="cardbox" style="text-align:left"><h2 style="text-align:center">📖 Правила</h2><div class="sub">• Нажми «▶ Старт» — все картинки откроются на <b>3 секунды</b>: запоминай расклад.<br>• Затем карты перевернутся рубашкой вверх (рубашка зависит от набора картинок).<br>• Открывай по две карты: совпали — пара исчезает; не совпали — карты перевернутся обратно.<br>• Цель — открыть все пары за минимум ходов и времени.<br>• Ход = одна попытка пары (два открытия). Точность = пары / ходы × 100%.<br>• После финала «🏠 В меню игры» возвращает на свежее поле с кнопкой «Старт».<br>• Сложность и набор картинок меняются в ⚙️ Настройках.</div><div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
 <script>
-const VER='1.5',PREVIEW_MS=3000,MISMATCH_MS=900;
+const VER='1.6',PREVIEW_MS=3000,MISMATCH_MS=900;
 const LEVELS={easy:6,medium:8,hard:10,expert:12};
 /* v1.5: наборы картинок и эмблемы рубашек собраны из кодпоинтов —
    эмодзи не теряются при передаче кода, пустых плиток не бывает */

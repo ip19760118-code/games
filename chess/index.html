@@ -12,8 +12,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-ZD8QE6XKTR', {'page_title': document.title,'page_path': location.pathname});
+  gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/chess/',page_location:'https://ip19760118-code.github.io/games/chess/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});
 </script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--bg1:#101418;--bg2:#1c2430;--bg3:#080a0d;--panel:rgba(24,32,44,.88);--text:#e8ecf2;--accent:#7cffc4;--cyan:#33d6ff;--gold:#ffd166;--danger:#ff6b6b;--sq-light:#f0d9b5;--sq-dark:#b58863;--shadow:rgba(0,0,0,.6);--glowW:#ffe6a8;--glowB:#7cc4ff;--bs:clamp(228px,min(calc(100vw - 56px),calc(100vh - 336px)),460px)}
 [data-theme="green"]{--sq-light:#eeeed2;--sq-dark:#769656}
@@ -295,7 +296,7 @@ body::-webkit-scrollbar-thumb:hover,.modal-content::-webkit-scrollbar-thumb:hove
 </div>
 
 <script>
-const VER='3.2';
+const VER='3.3';
 const HEARTBEAT_INTERVAL=5000, HEARTBEAT_TTL=15000;
 let heartbeatTimer=null, myRound=0, fieldViewMode=false;
 let confirmResolver=null, lastRoomStatus=null;

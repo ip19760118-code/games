@@ -8,11 +8,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-ZD8QE6XKTR', {
-    'page_title': document.title,
-    'page_path': location.pathname
-  });
+  gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/fruit-samurai/',page_location:'https://ip19760118-code.github.io/games/fruit-samurai/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});
 </script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -136,7 +134,7 @@ input[type=range]{width:100%;accent-color:#ff5b3a}
 </div>
 
 <script>
-var VER = '1.3';
+var VER = '1.4';
 
 /* ========== ЕДИНЫЙ СЛОЙ ПЛАТФОРМ (TG / VK / MAX / web) ========== */
 function backButtonHandler() {

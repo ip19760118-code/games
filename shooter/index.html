@@ -18,11 +18,9 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-ZD8QE6XKTR', {
-        'page_title': document.title,
-        'page_path': location.pathname
-      });
+      gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/shooter/',page_location:'https://ip19760118-code.github.io/games/shooter/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});
     </script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
     <!-- ============ КОНЕЦ БЛОКА GOOGLE ANALYTICS ================== -->
 
     <style>
@@ -530,7 +528,7 @@
     <script type="module">
         import * as THREE from 'three';
 
-        const VER = '1.1';
+        const VER = '1.2';
 
         /* ========== ЕДИНЫЙ СЛОЙ ПЛАТФОРМ (TG / VK / MAX / web) ========== */
         /* v1.1: BackButton-логика перенесена в callback back.

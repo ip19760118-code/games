@@ -2,7 +2,8 @@
 <script>window.addEventListener('error',function(e){window.__ERR=(e.message||'error')+' @'+(e.lineno||'?');});window.addEventListener('unhandledrejection',function(e){window.__ERR=(window.__ERR||'')+' promise: '+(e.reason&&e.reason.message||e.reason);});</script>
 <script src="../js/platform.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:location.pathname});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/dungeon/',page_location:'https://ip19760118-code.github.io/games/dungeon/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--void:#0a0e15;--earth:#8a5f34;--ed:#5d3f22;--el:#b98a4e;--ex:#d8a862;--stone:#5b6775;--sd:#2f3742;--sl:#8b98a8;--amber:#ffb02e;--flame:#ff7a1a;--gold:#ffd24a;--blood:#e23b2e;--venom:#5ce65c;--azure:#4aa8ff;--violet:#c084fc;--pink:#ff5ea8;--parch:#eddfba;--pd:#c4ac7e;--l1:#241a10;--l2:#3a2818;--l3:#4d3620;--hudH:66px;--icon:54px;--barH:0px}
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;overscroll-behavior:none;overscroll-behavior-y:none}
@@ -167,7 +168,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:1px solid #150
 <div class="stNote"><b>Первый тап всегда безопасен:</b> под ним гарантированно нулевая клетка — опасности расступаются, и зона раскрывается сама.<br><b>Сложность</b> — доля клеток с опасностями: Легко 6 %, Обычно 11 %, Сложно 17 %, Жёстко 22 %, <b>Беспредел 26 %</b>. Смена пересобирает текущий уровень.<br><b>Спуск бесконечный:</b> зал растёт до 80×15, кладовых и стражей больше. Прогресс сохраняется автоматически.<br><b>🧱 Тайники</b> — раз в 2–3 уровня с 11-го (только динамит). <b>🚪 Сокровищница</b> — раз в 2–3 уровня с 4-го.</div>
 </div>
 <script>"use strict";
-var VER='1.13';
+var VER='1.14';
 var S=64,$=function(i){return document.getElementById(i)},SAVE_KEY="dungeon_sweeper_save_v9",SIG_KEY="dungeon_layouts_v1";
 (function(){
 function guard(e){if(e.cancelable===false)e.stopPropagation()}

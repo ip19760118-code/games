@@ -2,7 +2,8 @@
 <script>window.addEventListener('error',function(e){var s=document.getElementById('scoreLcd');if(s&&s.parentNode){var n=document.createElement('div');n.style.color='#ff8f8f';n.style.textAlign='center';n.style.fontSize='12px';n.textContent='⚠️ '+(e&&e.message||'');s.parentNode.insertBefore(n,s.nextSibling);}});</script>
 <script src="../js/platform.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:location.pathname});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/crystals/',page_location:'https://ip19760118-code.github.io/games/crystals/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--bg1:#0d1026;--bg2:#1a1f45;--bg3:#070818;--panel:rgba(22,26,58,.9);--text:#eef0ff;--accent:#7cffc4}
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -175,7 +176,7 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 <div class="note" style="text-align:left">• Управление: тап по кристаллу → тап по соседу, ИЛИ свайп от кристалла к соседу (направление берётся из движения пальца).<br>• ОЧКИ УРОВНЯ (слева); БАНК ⭐ (в шторке «🧰 Инструменты» над полем).<br>• Задание, прогресс и плитки цели — в полосах над полем.<br>• Режимы: «На время», «На ходы», «Проведи котиков» (∞), «Бесконечно».<br>• Уровни: каждый 3‑й плитки, каждый 4‑й котики, каждый 6‑й корзины.<br>• 🐱 Кот в пустой клетке; засчитывается сразу у низа; свап бонуса с котом активирует бонус; без разрушения — откат.<br>• 🧺 Корзины: цифра = осталось; собрал — исчезает; 3+ цвета сгорают, проваливаются 1–2.<br>• Звёзды: ≥70% ★★★, 40–69% ★★, 10–39% ★; бонус 3000/2000/1000. Овертайм −50/ход, −10/сек; пропуск −1000.<br>• Шторка «🧰 Инструменты» сворачивается кликом — больше места для поля.</div>
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
 <script>
-var VER='4.17';
+var VER='4.18';
 var IMG='img/';
 var SWAP_MS=240,FALL_MS=240;
 (function(){var t=new Image();t.onerror=function(){document.body.classList.add('noarrow');};t.src=IMG+'arrow_h.png';})();

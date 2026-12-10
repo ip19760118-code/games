@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" sizes="32x32" href="../icon-32.png"><title>Пятнашки</title>
 <script src="../js/platform.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:location.pathname});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/pyatnashki/',page_location:'https://ip19760118-code.github.io/games/pyatnashki/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--bg1:#171310;--bg2:#241c14;--bg3:#0d0a07;--panel:rgba(40,32,24,.92);--text:#f0e6d2;--accent:#e6b366;--shadow:rgba(0,0,0,.6)}
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -122,7 +123,7 @@ body.light-mode .mini-board span.empty{background:rgba(90,60,30,.14);box-shadow:
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div>
 </div></div>
 <script>
-const VER='1.4';
+const VER='1.5';
 const $=id=>document.getElementById(id);
 const DIFFS={easy:{n:30,label:'Лёгкая'},medium:{n:90,label:'Средняя'},hard:{n:180,label:'Сложная'},expert:{n:320,label:'Эксперт'}};
 let set=Object.assign({vol:.7,diff:'medium',skin:'classic'},JSON.parse(localStorage.pyatnashki_set||'{}'));

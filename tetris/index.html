@@ -8,7 +8,8 @@
 <script src="../js/platform.js"></script>
 <script src="../js/snd.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:location.pathname});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/tetris/',page_location:'https://ip19760118-code.github.io/games/tetris/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
+<script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--bg1:#0a0e1a;--bg2:#121722;--bg3:#060810;--panel:rgba(20,26,38,.94);--text:#eef2f6;--accent:#7cffc4;--red:#ff5765}
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -132,7 +133,7 @@ canvas#board{display:block;border-radius:6px;border:2px solid rgba(124,255,196,.
 </div></div>
 <div class="overlay" id="endOverlay"><div class="cardbox"><h2 id="endTitle">💥 Игра окончена</h2><div class="sub" id="endSub"></div><div class="stat-row"><span>Очки</span><b id="endScore">0</b></div><div class="stat-row"><span>Линии</span><b id="endLines">0</b></div><div class="stat-row"><span>Уровень</span><b id="endLevel">1</b></div><div class="stat-row"><span>Рекорд</span><b id="endBest">0</b></div><div class="btns"><button class="btn primary" id="againBtn">🔄 Ещё раз</button><button class="btn" id="shareBtn">📤 Отправить результат</button><button class="btn" id="endMenuBtn">В меню</button></div></div></div>
 <script>
-var VER='1.4';
+var VER='1.5';
 var W=10,H=20,CELL=30;
 var SKINS={
  classic:{bg:'#05070d',I:'#4dd0e1',O:'#ffd54f',T:'#ba68c8',S:'#81c784',Z:'#e57373',J:'#64b5f6',L:'#ffb74d',ghost:'rgba(255,255,255,.18)'},
