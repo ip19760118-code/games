@@ -43,6 +43,8 @@ try{GA_DEBUG=new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){
 gtag('js',new Date());
 gtag('config',GA_ID,{page_title:'Игровой центр',page_path:'/hub',page_location:GA_BASE,transport_type:'beacon',send_page_view:true,debug_mode:GA_DEBUG});
 </script>
+<!-- Метаданные игр из пака: работают офлайн и на file:// (ПК-оболочка). -->
+<script src="./games-meta.js" onerror="void 0"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; overscroll-behavior: none; overscroll-behavior-y: none; }
 html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #070b16; font-family: system-ui, -apple-system, sans-serif; touch-action: pan-y; user-select: none; -webkit-user-select: none; overscroll-behavior: none; overscroll-behavior-y: none; }
@@ -171,7 +173,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <button class="game-btn disabled" disabled><span class="game-emoji">🚧</span><span class="game-text"><b>Скоро</b><small>Здесь появится новая игра</small></span></button>
 </div>
 <p class="hub-foot">Новые игры появляются здесь регулярно</p>
-<p class="hub-ver" id="hubVer">hub v3.64 · <span class="plat" id="platTag">web</span></p>
+<p class="hub-ver" id="hubVer">hub v3.65 · <span class="plat" id="platTag">web</span></p>
 </div>
 </div>
 
@@ -237,12 +239,12 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 </div>
 </details>
 
-<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.64 · web</div>
+<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.65 · web</div>
 </div>
 </div>
 
 <script>
-const HUB_VER='3.64';
+const HUB_VER='3.65';
 const WIN_EXE_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr-Setup.exe';
 const APK_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr.apk';
 const WIN_EXE_MIRROR='https://igrovoj-centr-mirror.ru/IgrovojCentr-Setup.exe';
@@ -305,31 +307,39 @@ items.forEach(function(it){list.appendChild(it.el)});
 }
 (function(){try{if(new URL(location.href).searchParams.get('sort')==='reset')localStorage.removeItem(SORT_KEY)}catch(e){}})();
 
-(function loadGamesMeta(){
-if(IS_FILE)return;
-const NEW_MS=7*24*3600*1000;
-function apply(man){
-const games=(man&&man.games)||{};
+/* Чипы версий и бейджи NEW. Источник — games-meta.js из пака (офлайн, file://)
+   либо свежий манифест по http(s). Без этого ПК-оболочка не показывала метки. */
+function applyMeta(games){
+if(!games)return;
 GAMES_COUNT=Object.keys(games).length;
+var NEW_MS=7*24*3600*1000,now=Date.now();
 document.querySelectorAll('.game-btn[data-game]').forEach(function(btn){
-const id=btn.getAttribute('data-game'),m=games[id];if(!m)return;
-if(m.version&&!btn.querySelector('.game-ver')){const v=document.createElement('span');v.className='game-ver';v.textContent='v'+m.version;btn.appendChild(v)}
+var id=btn.getAttribute('data-game'),m=games[id];if(!m)return;
+if(m.version&&!btn.querySelector('.game-ver')){
+var v=document.createElement('span');v.className='game-ver';v.textContent='v'+m.version;btn.appendChild(v);
+}
 if(m.addedAt&&!btn.querySelector('.tag-new')){
-const t=new Date(m.addedAt).getTime(),now=Date.now();
-if(isFinite(t)&&now-t>=0&&now-t<=NEW_MS){const b=btn.querySelector('.game-text b');if(b)b.insertAdjacentHTML('beforeend',' <span class="tag-new">NEW</span>')}
+var t=new Date(m.addedAt).getTime();
+if(isFinite(t)&&now-t>=0&&now-t<=NEW_MS){
+var b=btn.querySelector('.game-text b');
+if(b)b.insertAdjacentHTML('beforeend',' <span class="tag-new">NEW</span>');
+}
 }
 });
 MANIFEST_ADDED={};
-Object.keys(games).forEach(function(id){const t=new Date(games[id].addedAt||0).getTime();if(isFinite(t)&&t>0)MANIFEST_ADDED[id]=t});
+Object.keys(games).forEach(function(id){var t=new Date(games[id].addedAt||0).getTime();if(isFinite(t)&&t>0)MANIFEST_ADDED[id]=t});
 applySmartSort();
 }
+
+(function loadGamesMeta(){
+if(IS_FILE)return;
 function asJson(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 function load(){
 return fetch('versions.json?cb='+Date.now(),{cache:'no-store'}).then(asJson)
 .catch(function(){return fetch(MANIFEST_REMOTE+'?cb='+Date.now(),{cache:'no-store'}).then(asJson)})
 .catch(function(){return fetch(MIRROR_REMOTE+'/versions.json?cb='+Date.now(),{cache:'no-store'}).then(asJson)});
 }
-try{load().then(apply).catch(function(){})}catch(e){}
+try{load().then(function(man){applyMeta((man&&man.games)||{})}).catch(function(){})}catch(e){}
 })();
 
 function openGame(url,gameName){
@@ -457,6 +467,7 @@ if(g&&GAME_MAP[g])setTimeout(function(){trackEvent('hub_deeplink',{game:g});open
 })();
 
 applySmartSort();
+try{if(window.GAMES_META&&window.GAMES_META.games)applyMeta(window.GAMES_META.games)}catch(e){}
 </script>
 
 <script>
