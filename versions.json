@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-09T14:17:21.962Z",
+ "generatedAt": "2026-12-10T11:47:03.798Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
-  "version": "3.56",
+  "version": "3.62",
   "files": [
    {
     "path": "index.html",
-    "sha256": "3beb9279df64277d5c2b09c7f1c9129f86af81d93151d1ae8e360abac7f4393b",
-    "size": 40112
+    "sha256": "f4c16b7f1bb82761be6e96475bc09cfeb1bd9d840c1a7bf43d42f418116d43f8",
+    "size": 54564
    },
    {
     "path": "js/platform.js",
@@ -38,6 +38,31 @@
     "path": "sw.js",
     "sha256": "c1898cce473e5cd3fa60d39d03bf20d67880db3b3678c1613562a00df80386e6",
     "size": 2209
+   },
+   {
+    "path": "jpg/snow1.png",
+    "sha256": "0245fb943b3b1da7c12f22a9efc9b9b931e891d38d3de4ffff117883d02d9fd9",
+    "size": 17959
+   },
+   {
+    "path": "jpg/snow2.png",
+    "sha256": "1ca23cb0e4eb2d1d268fa6bdfaebb916d9d14f34df7aa9415ba973976659681b",
+    "size": 13071
+   },
+   {
+    "path": "jpg/snow3.png",
+    "sha256": "6dfd973ce6d6e64f86346d5085ffa1a0c54fe4e6f159f584915f8855b1eb926f",
+    "size": 11267
+   },
+   {
+    "path": "jpg/snow4.png",
+    "sha256": "e9b583c0334fe83d0016dab87c4a5e90bff929f5f2c7191ed37dee987e698d48",
+    "size": 18434
+   },
+   {
+    "path": "jpg/snow5.png",
+    "sha256": "b355beb8c9ecf4d4363c40cbb5a5d8466cd6e65b6422079afec52e269117ae4f",
+    "size": 17753
    }
   ]
  },
