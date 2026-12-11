@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-11T11:47:50.958Z",
+ "generatedAt": "2026-12-11T11:56:17.482Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
-  "version": "3.66",
+  "version": "3.71",
   "files": [
    {
     "path": "index.html",
-    "sha256": "e864c4500b15abf77c507d43b3908f98f31170d452831ecf50ffdf96a0c8f8b1",
-    "size": 58373
+    "sha256": "6b5404f90f573ceaf7c482c1a72db38e490e997c17f7f43468f3acca525230b3",
+    "size": 71630
    },
    {
     "path": "js/platform.js",
@@ -40,6 +40,36 @@
     "size": 2209
    },
    {
+    "path": "jpg/dm1.png",
+    "sha256": "8640a3a66794679be1b8743dfd838f6903ac34bc6540dc760e6256f9930fa39d",
+    "size": 69166
+   },
+   {
+    "path": "jpg/dm2.png",
+    "sha256": "b793d1096bf8cb11458b72dab06a529ecc745eeab647f7fbbbfac73c9cca61bc",
+    "size": 64458
+   },
+   {
+    "path": "jpg/dm3.png",
+    "sha256": "8025df535225d2c297b20f1ce211ffc2c027d815871e231c8ad1e8436ba9e2aa",
+    "size": 70886
+   },
+   {
+    "path": "jpg/dm4.png",
+    "sha256": "dfbdf3a74f0c76537a4310f9b324fd3662ab9684267bd15dfbaa4be520af351c",
+    "size": 72869
+   },
+   {
+    "path": "jpg/dm5.png",
+    "sha256": "997acc5457be4e49420d09c480b19139ca7a46980950a3144fad714d80f05cfc",
+    "size": 72781
+   },
+   {
+    "path": "jpg/dm6.png",
+    "sha256": "faa2f77d9929f668711d454937153c91a3ec6b47b119ae9a384c1b45e53a29ba",
+    "size": 64717
+   },
+   {
     "path": "jpg/snow1.png",
     "sha256": "0245fb943b3b1da7c12f22a9efc9b9b931e891d38d3de4ffff117883d02d9fd9",
     "size": 17959
@@ -66,7 +96,7 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "ad6d1c9cf4fc27103ddc8061a7918a4f0d11a7aaddcd9b9b64e25ba1fb31414f",
+    "sha256": "01c7504c2222ac1921d7220f0cb7f3305558c90a57bb4817039809f2009a34cb",
     "size": 1654
    }
   ]
