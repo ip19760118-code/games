@@ -58,8 +58,15 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .hub-logo { width: 34px; height: 34px; border-radius: 9px; margin-right: 8px; vertical-align: -4px; box-shadow: 0 2px 10px rgba(124, 255, 196, 0.35); }
 .hub-subtitle { margin: 0 0 10px; color: #7cffc4; font-size: clamp(13px, 3.6vw, 15px); font-weight: 700; }
 .hub-desc { margin: 0 10px 4px; color: #a8b4d8; font-size: clamp(12px, 3.4vw, 13.5px); line-height: 1.45; }
-.download-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 16px; margin-bottom: 14px; border-radius: 18px; border: 1px solid rgba(124, 255, 196, 0.5); background: linear-gradient(135deg, rgba(124, 255, 196, 0.14), rgba(51, 214, 255, 0.12)); color: #7cffc4; font-size: clamp(14px, 4vw, 16px); font-weight: 700; cursor: pointer; transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease; font-family: inherit; }
+.download-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 16px; margin-bottom: 10px; border-radius: 18px; border: 1px solid rgba(124, 255, 196, 0.5); background: linear-gradient(135deg, rgba(124, 255, 196, 0.14), rgba(51, 214, 255, 0.12)); color: #7cffc4; font-size: clamp(14px, 4vw, 16px); font-weight: 700; cursor: pointer; transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease; font-family: inherit; }
 .download-btn:active { transform: scale(0.98); background: linear-gradient(135deg, rgba(124, 255, 196, 0.24), rgba(51, 214, 255, 0.22)); }
+/* Счётчик НГ: +10% кегль, сверхжирный, оранжевый градиент — ярко в сердцевине
+   глифа, темнеет к кромкам. Fallback на сплошной оранжевый без background-clip. */
+.ny-line { margin: 0 0 12px; font-size: clamp(13.2px, 3.85vw, 15.95px); font-weight: 900; letter-spacing: .3px; line-height: 1.25; white-space: nowrap; color: #ff9a1f; filter: drop-shadow(0 1px 0 rgba(58,18,0,.6)) drop-shadow(0 0 10px rgba(255,138,20,.3)); }
+.ny-line.off { display: none; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+.ny-line { background-image: radial-gradient(120% 165% at 50% 50%, rgba(94,30,0,0) 0%, rgba(94,30,0,0) 44%, rgba(94,30,0,.46) 78%, rgba(58,18,0,.88) 100%), linear-gradient(180deg, #5e1e00 0%, #8f3200 12%, #d95f04 28%, #ff9a1f 42%, #ffb347 50%, #ff9a1f 58%, #d95f04 72%, #8f3200 88%, #5e1e00 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+}
 .set-btn { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.07); color: #eaf0ff; font-size: 19px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit; transition: background .15s ease, border-color .15s ease, transform .3s ease; }
 .set-btn:active { transform: scale(.94) rotate(40deg); }
 .set-btn.upd { border-color: rgba(255,209,102,.6); }
@@ -157,6 +164,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <p class="hub-subtitle" id="hubSubtitle">Мини-игры в Telegram, VK и MAX</p>
 <button class="upd-banner" id="updBanner"><span>Доступна новая версия хаба <b id="updBannerVer"></b></span><b>Обновить →</b></button>
 <button class="download-btn" id="downloadBtn">📥 Приложение для ПК и Android</button>
+<p class="ny-line" id="nyLine">Осталось … дней до нового года!</p>
 <p class="hub-desc" id="hubDesc">Игры онлайн и офлайн. В браузере и мессенджерах — запуск без установки. Приложения для Windows и Android хранят все игры на устройстве и работают офлайн.</p>
 <div id="gamesList">
 <button class="game-btn" data-game="trend-catch" id="trendCatchBtn"><span class="game-emoji">📈</span><span class="game-text"><b>Trend Catch</b><small>Лови тренды интернета и избегай инфошум</small></span></button>
@@ -185,7 +193,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <button class="game-btn disabled" disabled><span class="game-emoji">🚧</span><span class="game-text"><b>Скоро</b><small>Здесь появится новая игра</small></span></button>
 </div>
 <p class="hub-foot">Новые игры появляются здесь регулярно</p>
-<p class="hub-ver" id="hubVer">hub v3.66 · <span class="plat" id="platTag">web</span></p>
+<p class="hub-ver" id="hubVer">hub v3.71 · <span class="plat" id="platTag">web</span></p>
 </div>
 </div>
 
@@ -232,7 +240,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 </details>
 
 <details class="acc" id="accSnow">
-<summary>❄️ Снег</summary>
+<summary>❄️ Снег и дней до НГ</summary>
 <div class="accBody">
 <label class="sn-chk"><input type="checkbox" id="snowOnChk"> Снежинки включены</label>
 <div class="sn-row">
@@ -240,8 +248,11 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <input type="range" id="snowNum" min="20" max="320" step="10" value="150">
 </div>
 <label class="sn-chk"><input type="checkbox" id="snowDriftChk"> Сугроб по нижней границе экрана</label>
+<label class="sn-chk"><input type="checkbox" id="nyOnChk"> Показывать дни до Нового года</label>
 <button class="dl-share" id="snowResetDrift" style="margin-top:2px">🧹 Счистить сугроб</button>
 <div class="dl-note">Вихрь закручивает снежинки рядом с пальцем или курсором — радиус и сила одинаковы на ПК и смартфоне, следование за пальцем работает и во время прокрутки списка. Сугроб копится по нижней кромке экрана, не выше 15 px.</div>
+<div class="dl-note">Счётчик пересчитывается при каждом запуске, сегодняшний день не считается: «Остался 21 день…», «Осталось 20 дней…». 31 декабря надпись меняется на «Завтра новый год!».</div>
+<div class="dl-note">Секрет: два быстрых прохода вправо-влево у нижней кромки экрана, каждый на 100 px и больше. На телефоне засчитывается вся нижняя полоса экрана (примерно 170 px), палец можно вести неровно; на ПК — полоса 35–120 px от низа, мышью можно вести без нажатия. Кто-то придёт убирать снег.</div>
 </div>
 </details>
 
@@ -264,12 +275,12 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 </div>
 </details>
 
-<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.66 · web</div>
+<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.71 · web</div>
 </div>
 </div>
 
 <script>
-const HUB_VER='3.66';
+const HUB_VER='3.71';
 const WIN_EXE_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr-Setup.exe';
 const APK_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr.apk';
 const WIN_EXE_MIRROR='https://igrovoj-centr-mirror.ru/IgrovojCentr-Setup.exe';
@@ -293,6 +304,39 @@ Platform.close();
 try{document.getElementById('platTag').textContent=PLAT}catch(e){}
 try{gtag('set','user_properties',{platform:PLAT,hub_ver:HUB_VER})}catch(e){}
 
+/* Дни до Нового года: сегодняшний день НЕ считается. Разница календарных
+   полуночей в UTC — целое число без поправок на часовой пояс и летнее время.
+   Согласование: «Остался 1/21/31 день», «Осталось 2 дня / 5 дней / 11 дней».
+   Последний день (31 декабря) — «Завтра новый год!». */
+var NY_KEY='hub_ny_on',nyOn=true;
+try{nyOn=localStorage.getItem(NY_KEY)!=='0'}catch(e){}
+function nyDays(){
+var n=new Date();
+var t0=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
+var t1=Date.UTC(n.getFullYear()+1,0,1);
+return Math.max(0,Math.round((t1-t0)/86400000));
+}
+function nyPlural(n){var m=n%100;if(m>=11&&m<=14)return'дней';var k=n%10;return k===1?'день':(k>=2&&k<=4?'дня':'дней')}
+function nyVerb(n){return (n%10===1&&n%100!==11)?'Остался':'Осталось'}
+function nyText(d){
+if(d===1)return'Завтра новый год!';
+if(d===0)return'С новым годом!';
+return nyVerb(d)+' '+d+' '+nyPlural(d)+' до нового года!';
+}
+function nyRender(){
+var e=document.getElementById('nyLine');if(!e)return;
+e.textContent=nyText(nyDays());
+e.classList.toggle('off',!nyOn);
+}
+(function(){
+var c=document.getElementById('nyOnChk');
+if(c){c.checked=nyOn;c.addEventListener('change',function(){
+nyOn=!!c.checked;try{localStorage.setItem(NY_KEY,nyOn?'1':'0')}catch(e){}
+nyRender();trackEvent('hub_ny_toggle',{on:nyOn?1:0});
+})}
+nyRender();
+})();
+
 (function vkCompliance(){
 try{
 if(PLAT!=='vk')return;
@@ -310,7 +354,7 @@ function trackEvent(name,params){
 try{params=params||{};params.platform=PLAT;params.transport_type='beacon';if(GA_DEBUG)params.debug_mode=true;
 if(typeof gtag==='function')gtag('event',name,params)}catch(e){}
 }
-(function(){try{if(!sessionStorage.getItem('hub_session_tracked')){sessionStorage.setItem('hub_session_tracked','1');trackEvent('hub_open',{source:PLAT,ver:HUB_VER})}}catch(e){}})();
+(function(){try{if(!sessionStorage.getItem('hub_session_tracked')){sessionStorage.setItem('hub_session_tracked','1');trackEvent('hub_open',{source:PLAT,ver:HUB_VER,ny_days:nyDays()})}}catch(e){}})();
 
 const SORT_KEY='hub_sort_stats',HALF_LIFE_DAYS=30,NEW_BOOST=40,NEW_HALF_LIFE_DAYS=1.5,NEW_WINDOW_DAYS=7;
 var MANIFEST_ADDED={},CURATOR_ORDER=null;
@@ -332,7 +376,6 @@ items.forEach(function(it){list.appendChild(it.el)});
 }
 (function(){try{if(new URL(location.href).searchParams.get('sort')==='reset')localStorage.removeItem(SORT_KEY)}catch(e){}})();
 
-/* Чипы версий и бейджи NEW: games-meta.js из пака (офлайн, file://) либо свежий манифест. */
 function applyMeta(games){
 if(!games)return;
 GAMES_COUNT=Object.keys(games).length;
@@ -397,9 +440,7 @@ SRV_HUB=(man&&man.hub&&man.hub.version)||'';
 SRV_STATE=SRV_HUB?'получено':'недоступно';
 applyMeta((man&&man.games)||{});
 markUpdate();updInfo();
-if(verbose){
-try{Platform.toast(UPD_AVAILABLE?('Доступна v'+SRV_HUB+' — нажми «Перезагрузить без кэша»'):'Установлена актуальная версия')}catch(e){}
-}
+if(verbose){try{Platform.toast(UPD_AVAILABLE?('Доступна v'+SRV_HUB+' — нажми «Перезагрузить без кэша»'):'Установлена актуальная версия')}catch(e){}}
 trackEvent('hub_update_check',{cur:HUB_VER,srv:SRV_HUB,newer:UPD_AVAILABLE?1:0});
 return man;
 }).catch(function(){
@@ -544,9 +585,7 @@ if(g&&GAME_MAP[g])setTimeout(function(){trackEvent('hub_deeplink',{game:g});open
 })();
 
 applySmartSort();
-try{
-if(window.GAMES_META){META_HUB=window.GAMES_META.hub||'';applyMeta(window.GAMES_META.games)}
-}catch(e){}
+try{if(window.GAMES_META){META_HUB=window.GAMES_META.hub||'';applyMeta(window.GAMES_META.games)}}catch(e){}
 updInfo();
 refreshFromServer(false).then(function(){
 if(UPD_AVAILABLE)try{Platform.toast('Доступна v'+SRV_HUB+' — ⚙️ → Обновление')}catch(e){}
@@ -554,9 +593,9 @@ if(UPD_AVAILABLE)try{Platform.toast('Доступна v'+SRV_HUB+' — ⚙️ �
 </script>
 
 <script>
-/* Снег. Вихрь одинаков на ПК и смартфоне: следование за пальцем читается из
-   touch-событий (pointermove на телефоне обрывается pointercancel при скролле),
-   радиус — одна формула для обеих платформ. Сугроб по нижней кромке экрана. */
+/* Снег + пасхалка «Дед Мороз с лопатой» (спрайты jpg/dm1…dm6.png, 256×256).
+   Дед Мороз вдвое меньше и вдвое медленнее; снег вылетает ИЗ ЛОПАТЫ на
+   последнем кадре. Свайп у нижней кромки засчитывается уже во время движения. */
 (function snowFX(){
 var cv=document.getElementById('snowLayer');if(!cv)return;
 var ctx=cv.getContext('2d');if(!ctx)return;
@@ -578,6 +617,19 @@ var flakes=[],trail=[],raf=null,last=0,t=0,blank=false,lastP=null,touchLive=fals
 var SPRS=[];
 var NB=96,MAXD=15,drift=new Float32Array(NB),smoothT=0;
 var COL=['234,240,255','234,240,255','234,240,255','234,240,255','124,255,196','51,214,255'];
+var santa=null,puffs=[],lastScrape=0;
+var DM=[],dmReady=false,DM_DUR=[.16,.14,.24,.18,.16,.28];
+var DM_BLADE=[[.30,-.74],[-.20,-.44],[-.34,-.06],[-.30,-.42],[-.26,-.36],[-.32,-.38]];
+(function loadDM(){
+var i=1;
+(function next(){
+if(i>6)return;
+var im=new Image();
+im.onload=function(){if(!im.naturalWidth)return;DM.push(im);if(DM.length===6){dmReady=true;return}i++;next()};
+im.onerror=function(){};
+im.src='jpg/dm'+i+'.png';
+})();
+})();
 
 function rnd(a,b){return a+Math.random()*(b-a)}
 function clamp(v,a,b){return v<a?a:(v>b?b:v)}
@@ -628,6 +680,218 @@ lastP={x:x,y:y,t:performance.now()};
 }
 function ovOpen(){return !!((dlov&&dlov.classList.contains('show'))||(setov&&setov.classList.contains('show')))}
 
+var AC2=null;
+function ac(){if(!AC2){try{AC2=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC2&&AC2.resume)AC2.resume();return AC2}
+function bells(){
+var a=ac();if(!a)return;
+[1046,1318,1568,2093].forEach(function(f,i){
+var o=a.createOscillator(),g=a.createGain(),t0=a.currentTime+i*.1;
+o.type='triangle';o.frequency.value=f;
+g.gain.setValueAtTime(.05,t0);g.gain.exponentialRampToValueAtTime(.0004,t0+.4);
+o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+.45);
+});
+}
+function scrape(){
+var a=ac();if(!a)return;
+var now=performance.now();if(now-lastScrape<130)return;lastScrape=now;
+var len=Math.max(1,a.sampleRate*.14|0),b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);
+for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(len*.45));
+var n=a.createBufferSource();n.buffer=b;
+var f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1100;f.Q.value=.8;
+var g=a.createGain();g.gain.value=.05;
+n.connect(f);f.connect(g);g.connect(a.destination);n.start();
+}
+function whoosh(){
+var a=ac();if(!a)return;
+var len=Math.max(1,a.sampleRate*.3|0),b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);
+for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/len);
+var n=a.createBufferSource();n.buffer=b;
+var f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=900;
+var g=a.createGain();g.gain.value=.06;
+n.connect(f);f.connect(g);g.connect(a.destination);n.start();
+}
+
+var egg={n:0,t:0},stroke={on:false,hit:false,x0:0,max:0},hov={in:false,x0:0,dir:0,armed:true};
+var EGG_WIN=3500,EGG_DIST=100;
+function bandOK(y,isTouch){var d=H-y;return isTouch?(d>=8&&d<=170):(d>=35&&d<=120)}
+function eggHit(){
+var now=performance.now();
+if(now-egg.t>EGG_WIN)egg.n=0;
+egg.t=now;egg.n++;
+if(egg.n>=2){egg.n=0;santaStart()}
+}
+function strokeStart(x,y,isTouch){stroke.on=bandOK(y,isTouch);stroke.hit=false;stroke.x0=x;stroke.max=0}
+function strokeMove(x,y){
+if(!stroke.on||stroke.hit)return;
+var dx=Math.abs(x-stroke.x0);
+if(dx>stroke.max)stroke.max=dx;
+if(stroke.max>=EGG_DIST){stroke.hit=true;eggHit()}
+}
+function strokeEnd(x,y){
+if(stroke.on&&!stroke.hit&&Math.abs(x-stroke.x0)>=EGG_DIST){stroke.hit=true;eggHit()}
+stroke.on=false;
+}
+function hoverTrack(x,y){
+if(!bandOK(y,false)){hov.in=false;hov.armed=true;return}
+if(!hov.in){hov.in=true;hov.x0=x;hov.dir=0;hov.armed=true;return}
+var dx=x-hov.x0;
+if(hov.armed){
+if(Math.abs(dx)>=EGG_DIST){hov.armed=false;hov.dir=dx>0?1:-1;hov.x0=x;eggHit()}
+return;
+}
+var nd=dx>0?1:-1;
+if(Math.abs(dx)>=35&&nd!==hov.dir){hov.armed=true;hov.x0=x;hov.dir=nd}
+}
+function santaStart(){
+if(santa||!ss.on||ovOpen())return;
+var u=clamp(H*.08,36,58),size=clamp(H*.15,60,105);
+santa={x:W+size*.7,u:u,size:size,sp:Math.max(60,W/14),fi:0,ft:0,ph:0,pile:0};
+bells();
+try{Platform.haptic('success')}catch(e){}
+try{Platform.toast('🎅 Дед Мороз вышел убирать снег!')}catch(e){}
+trackEvent('hub_easter_santa',{sprites:dmReady?1:0});
+}
+function bladeX(){return santa.x-(dmReady?santa.size*.34:santa.u*.66)}
+function bladePos(){
+var g=H-2;
+if(dmReady){var s=santa.size,a=DM_BLADE[santa.fi];return{x:santa.x+s*a[0],y:g+s*a[1]}}
+return{x:santa.x-santa.u*.74,y:g-santa.u*.06};
+}
+function puff(x,y,n){
+var k=santa?santa.size/105:1;
+for(var i=0;i<n;i++){
+var a=rnd(-2.6,-.4),s=rnd(30,110)*k;
+puffs.push({x:x,y:y,vx:Math.cos(a)*s-30*k,vy:Math.sin(a)*s,l:rnd(.3,.7),m:.7,r:rnd(1,2.6)*k,g:0});
+}
+if(puffs.length>320)puffs.splice(0,puffs.length-320);
+}
+function throwBurst(){
+var p=bladePos(),k=santa.size/105;
+for(var i=0;i<34;i++){
+var a=rnd(-2.9,-.15),s=rnd(50,190)*k;
+puffs.push({x:p.x+rnd(-6,6)*k,y:p.y+rnd(-6,6)*k,
+vx:Math.cos(a)*s-70*k,vy:Math.sin(a)*s*.5+rnd(10,70)*k,
+l:rnd(.55,1.05),m:1.05,r:rnd(1.4,4)*k,g:2.8});
+}
+for(var j=0;j<8;j++){
+puffs.push({x:p.x,y:p.y,vx:rnd(-40,20)*k,vy:rnd(-50,-10)*k,l:rnd(.2,.4),m:.4,r:rnd(.8,1.8)*k,g:.4});
+}
+if(puffs.length>340)puffs.splice(0,puffs.length-340);
+whoosh();
+for(var q=0;q<flakes.length;q++){
+var f=flakes[q],dx=f.x-p.x,dy=f.y-p.y;
+if(dx*dx+dy*dy<9000){f.vx-=140;f.vy-=60}
+}
+}
+function santaStep(dt){
+if(!santa)return;
+santa.ph+=dt*3.4;
+santa.x-=santa.sp*dt;
+santa.ft+=dt;
+if(santa.ft>=DM_DUR[santa.fi]){
+santa.ft=0;santa.fi=(santa.fi+1)%6;
+if(santa.fi===2){var b2=bladePos();puff(b2.x,b2.y,6);scrape()}
+if(santa.fi===5){throwBurst();scrape()}
+}
+var blade=bladeX(),cleared=0;
+for(var i=0;i<NB;i++){
+var bxx=(i+.5)/NB*W;
+if(bxx>=blade&&drift[i]>.2){cleared+=drift[i];drift[i]=0}
+}
+if(cleared>0)santa.pile=Math.min(1,santa.pile+cleared*.02);
+for(var k=0;k<flakes.length;k++){
+var f=flakes[k],dx=f.x-blade,dy=f.y-(H-10);
+if(dx*dx+dy*dy<4200){f.vx-=70*dt*8;f.vy-=100*dt*8}
+}
+if(santa.x<-santa.size){
+santa=null;
+try{Platform.toast('Снег убран ❄️')}catch(e){}
+}
+}
+function drawSantaProc(){
+var x=santa.x,u=santa.u,ph=santa.ph,g=H-2;
+var bob=Math.abs(Math.sin(ph))*u*.035,base=g-bob;
+var hip=base-u*.42,sh=base-u*.72,head=base-u*.86,coat=base-u*.06;
+ctx.save();
+ctx.globalCompositeOperation='source-over';
+ctx.globalAlpha=.28;ctx.fillStyle='#000';
+ctx.beginPath();ctx.ellipse(x,g+2,u*.3,u*.06,0,0,6.2832);ctx.fill();
+ctx.globalAlpha=1;
+var sw=Math.sin(ph)*.34;
+ctx.strokeStyle='#2b3550';ctx.lineWidth=Math.max(2,u*.075);ctx.lineCap='round';
+for(var s=-1;s<=1;s+=2){
+var a=sw*s,kx=x+Math.sin(a)*u*.14,ky=hip+u*.2;
+ctx.beginPath();ctx.moveTo(x+s*u*.06,hip);ctx.lineTo(kx,ky);ctx.lineTo(kx+Math.sin(a*.6)*u*.1,base-u*.02);ctx.stroke();
+ctx.fillStyle='#1b2233';
+ctx.beginPath();ctx.ellipse(kx+Math.sin(a*.6)*u*.1-u*.03,base-u*.01,u*.08,u*.035,0,0,6.2832);ctx.fill();
+}
+var cg=ctx.createLinearGradient(x-u*.2,sh,x+u*.2,coat);
+cg.addColorStop(0,'#e0324b');cg.addColorStop(.55,'#c8102e');cg.addColorStop(1,'#8d0b21');
+ctx.fillStyle=cg;
+ctx.beginPath();ctx.moveTo(x-u*.15,sh);ctx.lineTo(x+u*.15,sh);ctx.lineTo(x+u*.23,coat);ctx.lineTo(x-u*.23,coat);ctx.closePath();ctx.fill();
+ctx.fillStyle='#fdf7ea';
+ctx.fillRect(x-u*.23,coat-u*.05,u*.46,u*.06);
+ctx.fillRect(x-u*.03,sh,u*.06,coat-sh-u*.05);
+ctx.fillStyle='#3a2a18';ctx.fillRect(x-u*.2,hip-u*.03,u*.4,u*.06);
+ctx.fillStyle='#ffd166';ctx.fillRect(x-u*.045,hip-u*.035,u*.09,u*.07);
+ctx.strokeStyle='#c8102e';ctx.lineWidth=Math.max(2,u*.07);
+ctx.beginPath();ctx.moveTo(x+u*.12,sh+u*.05);ctx.lineTo(x+u*.2,hip-u*.02);ctx.stroke();
+ctx.beginPath();ctx.moveTo(x-u*.12,sh+u*.05);ctx.lineTo(x-u*.3,base-u*.34);ctx.stroke();
+ctx.fillStyle='#fdf7ea';
+ctx.beginPath();ctx.arc(x-u*.3,base-u*.34,u*.045,0,6.2832);ctx.fill();
+ctx.beginPath();ctx.arc(x+u*.2,hip-u*.02,u*.045,0,6.2832);ctx.fill();
+ctx.strokeStyle='#8a5a2b';ctx.lineWidth=Math.max(2,u*.05);
+ctx.beginPath();ctx.moveTo(x-u*.28,base-u*.38);ctx.lineTo(x-u*.64,base-u*.07);ctx.stroke();
+var bg=ctx.createLinearGradient(x-u*.8,base-u*.14,x-u*.56,base+u*.02);
+bg.addColorStop(0,'#eef4ff');bg.addColorStop(1,'#9fb0c8');
+ctx.fillStyle=bg;
+ctx.beginPath();ctx.moveTo(x-u*.6,base-u*.13);ctx.lineTo(x-u*.82,base-u*.03);ctx.lineTo(x-u*.78,base+u*.02);ctx.lineTo(x-u*.55,base-u*.05);ctx.closePath();ctx.fill();
+ctx.strokeStyle='#6d7c93';ctx.lineWidth=1;ctx.stroke();
+ctx.fillStyle='#f3d5b5';
+ctx.beginPath();ctx.arc(x,head,u*.1,0,6.2832);ctx.fill();
+ctx.fillStyle='#fdf7ea';
+ctx.beginPath();ctx.ellipse(x-u*.02,head+u*.11,u*.11,u*.14,0,0,6.2832);ctx.fill();
+ctx.beginPath();ctx.ellipse(x-u*.05,head+u*.03,u*.07,u*.03,0,0,6.2832);ctx.fill();
+ctx.fillStyle='#22283a';
+ctx.beginPath();ctx.arc(x-u*.045,head-u*.015,u*.014,0,6.2832);ctx.fill();
+ctx.beginPath();ctx.arc(x+u*.035,head-u*.015,u*.014,0,6.2832);ctx.fill();
+ctx.fillStyle='#c8102e';
+ctx.beginPath();ctx.moveTo(x-u*.11,head-u*.05);ctx.lineTo(x+u*.11,head-u*.05);ctx.lineTo(x-u*.19,head-u*.22);ctx.closePath();ctx.fill();
+ctx.fillStyle='#fdf7ea';
+ctx.fillRect(x-u*.12,head-u*.08,u*.24,u*.045);
+ctx.beginPath();ctx.arc(x-u*.2,head-u*.23,u*.035,0,6.2832);ctx.fill();
+ctx.restore();
+}
+function drawSanta(){
+if(!santa)return;
+if(dmReady){
+var size=santa.size,g=H-2,bob=Math.sin(santa.ph)*1.2;
+ctx.save();
+ctx.globalCompositeOperation='source-over';
+ctx.globalAlpha=.25;ctx.fillStyle='#000';
+ctx.beginPath();ctx.ellipse(santa.x,g+2,size*.26,size*.05,0,0,6.2832);ctx.fill();
+ctx.globalAlpha=1;
+ctx.imageSmoothingEnabled=true;
+ctx.drawImage(DM[santa.fi],santa.x-size/2,g-size+size*.05+bob,size,size);
+ctx.restore();
+return;
+}
+drawSantaProc();
+}
+function drawPuffs(dt){
+if(!puffs.length)return;
+ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='#ffffff';
+for(var i=puffs.length-1;i>=0;i--){
+var p=puffs[i];p.l-=dt;
+if(p.l<=0){puffs.splice(i,1);continue}
+p.vy+=170*dt;p.vx*=.975;p.x+=p.vx*dt;p.y+=p.vy*dt;
+var life=clamp(p.l/p.m,0,1),rr=p.r*(1+(1-life)*p.g);
+ctx.globalAlpha=life*.85;
+ctx.beginPath();ctx.arc(p.x,p.y,rr,0,6.2832);ctx.fill();
+}
+ctx.restore();
+}
+
 function drawDrift(box){
 var any=false,i;
 for(i=0;i<NB;i++)if(drift[i]>.25){any=true;break}
@@ -659,7 +923,7 @@ var calm=1-Math.exp(-dt*1.35),decay=Math.exp(-dt*1.35),vdec=Math.exp(-dt*2.4);
 var wind=Math.sin(t*.13)*9+Math.sin(t*.07+1.7)*5;
 for(var j=trail.length-1;j>=0;j--){var p=trail[j];p.e*=decay;p.vx*=vdec;p.vy*=vdec;if(p.e<.02)trail.splice(j,1)}
 smoothT+=dt;
-if(smoothT>.25){
+if(smoothT>.25&&!santa){
 smoothT=0;var cp=new Float32Array(NB);
 for(var s=0;s<NB;s++){
 var a=drift[s>0?s-1:0],b=drift[s<NB-1?s+1:NB-1];
@@ -667,6 +931,7 @@ cp[s]=Math.min(MAXD,drift[s]+((a+b)*.5-drift[s])*.08);
 }
 drift=cp;
 }
+santaStep(dt);
 ctx.clearRect(0,0,W,H);
 var useSpr=SPRS.length>0;
 ctx.globalCompositeOperation=useSpr?'source-over':'lighter';
@@ -690,7 +955,7 @@ if(box&&f.vy>0){
 var by=box.b-2;
 if(py+f.r<by&&f.y+f.r>=by){
 var idx=clamp(Math.floor(f.x/W*NB),0,NB-1);
-drift[idx]=Math.min(MAXD,drift[idx]+1.4+f.r*.4);
+if(!santa||f.x<bladeX())drift[idx]=Math.min(MAXD,drift[idx]+1.4+f.r*.4);
 f.y=-rnd(6,70);f.x=rnd(-20,W+20);f.vx=0;f.vy=f.sp;
 }
 }
@@ -709,13 +974,15 @@ if(f.r>2.3){ctx.globalAlpha=f.a*.13;ctx.beginPath();ctx.arc(f.x,f.y,f.r*2.5,0,6.
 }
 ctx.globalAlpha=1;
 if(box)drawDrift(box);
+drawPuffs(dt);
+drawSanta();
 ctx.globalCompositeOperation='source-over';
 }
 function start(){if(raf||!ss.on)return;last=performance.now();raf=requestAnimationFrame(loop)}
 function stop(){if(raf){cancelAnimationFrame(raf);raf=null}}
 function applyOn(){
 cv.style.display=ss.on?'block':'none';
-if(!ss.on){stop();trail.length=0;lastP=null;ctx.clearRect(0,0,W,H)}else start();
+if(!ss.on){stop();trail.length=0;lastP=null;santa=null;puffs.length=0;egg.n=0;stroke.on=false;ctx.clearRect(0,0,W,H)}else start();
 }
 (function probeSprites(){
 var im=new Image();
@@ -733,20 +1000,39 @@ im.onerror=function(){};im.src='jpg/snow1.png';
 
 resize();applyOn();
 
-window.addEventListener('pointermove',function(e){if(touchLive||e.pointerType==='touch')return;feed(e.clientX,e.clientY)},{passive:true});
-window.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')return;burst(e.clientX,e.clientY)},{passive:true});
-window.addEventListener('pointerup',function(e){if(e.pointerType==='touch')return;lastP=null},{passive:true});
+window.addEventListener('pointermove',function(e){
+if(touchLive||e.pointerType==='touch')return;
+feed(e.clientX,e.clientY);
+if(stroke.on)strokeMove(e.clientX,e.clientY);else hoverTrack(e.clientX,e.clientY);
+},{passive:true});
+window.addEventListener('pointerdown',function(e){
+if(e.pointerType==='touch')return;
+burst(e.clientX,e.clientY);strokeStart(e.clientX,e.clientY,false);
+},{passive:true});
+window.addEventListener('pointerup',function(e){
+if(e.pointerType==='touch')return;
+lastP=null;strokeEnd(e.clientX,e.clientY);
+},{passive:true});
 window.addEventListener('touchstart',function(e){
-touchLive=true;var t0=e.changedTouches&&e.changedTouches[0];
-if(t0){lastP=null;burst(t0.clientX,t0.clientY)}
+touchLive=true;
+var t0=e.changedTouches&&e.changedTouches[0];
+if(t0){lastP=null;burst(t0.clientX,t0.clientY);strokeStart(t0.clientX,t0.clientY,true)}
 },{passive:true});
 window.addEventListener('touchmove',function(e){
 var t0=e.touches&&e.touches[0];
-if(t0)feed(t0.clientX,t0.clientY);
+if(!t0)return;
+feed(t0.clientX,t0.clientY);strokeMove(t0.clientX,t0.clientY);
 },{passive:true});
 function touchEnd(e){
-if(e.touches&&e.touches.length){var t0=e.touches[0];lastP={x:t0.clientX,y:t0.clientY,t:performance.now()};return}
+var c=e.changedTouches&&e.changedTouches[0];
+if(e.touches&&e.touches.length){
+var t0=e.touches[0];lastP={x:t0.clientX,y:t0.clientY,t:performance.now()};
+if(c)strokeEnd(c.clientX,c.clientY);
+strokeStart(t0.clientX,t0.clientY,true);
+return;
+}
 touchLive=false;lastP=null;
+if(c)strokeEnd(c.clientX,c.clientY);
 }
 window.addEventListener('touchend',touchEnd,{passive:true});
 window.addEventListener('touchcancel',touchEnd,{passive:true});
@@ -756,7 +1042,7 @@ window.addEventListener('resize',relayout);
 window.addEventListener('orientationchange',function(){relayout();setTimeout(relayout,420)});
 document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});
 window.addEventListener('pagehide',stop);
-window.addEventListener('blur',function(){lastP=null;touchLive=false});
+window.addEventListener('blur',function(){lastP=null;touchLive=false;hov.in=false;hov.armed=true;stroke.on=false});
 
 var setBtn=document.getElementById('hubSetBtn'),setClose=document.getElementById('hubSetClose');
 var chk=document.getElementById('snowOnChk'),num=document.getElementById('snowNum'),numV=document.getElementById('snowNumV');
