@@ -5,7 +5,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/dungeon/',page_location:'https://ip19760118-code.github.io/games/dungeon/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
 <script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
-:root{--void:#0a0e15;--earth:#8a5f34;--ed:#5d3f22;--el:#b98a4e;--ex:#d8a862;--stone:#5b6775;--sd:#2f3742;--sl:#8b98a8;--amber:#ffb02e;--flame:#ff7a1a;--gold:#ffd24a;--blood:#e23b2e;--venom:#5ce65c;--azure:#4aa8ff;--violet:#c084fc;--pink:#ff5ea8;--parch:#eddfba;--pd:#c4ac7e;--l1:#241a10;--l2:#3a2818;--l3:#4d3620;--hudH:66px;--icon:54px;--barH:0px}
+:root{--void:#0a0e15;--earth:#8a5f34;--ed:#5d3f22;--el:#b98a4e;--ex:#d8a862;--stone:#5b6775;--sd:#2f3742;--sl:#8b98a8;--amber:#ffb02e;--flame:#ff7a1a;--gold:#ffd24a;--blood:#e23b2e;--venom:#5ce65c;--azure:#4aa8ff;--violet:#c084fc;--pink:#ff5ea8;--parch:#eddfba;--pd:#c4ac7e;--l1:#241a10;--l2:#3a2818;--l3:#4d3620;--hudH:66px;--icon:54px;--barH:0px;--tFs:12.5px;--tPad:7px 15px;--tTop:11px;--tRad:10px}
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;overscroll-behavior:none;overscroll-behavior-y:none}
 body{background:radial-gradient(1200px 700px at 20% -10%,#2a1d10 0,transparent 60%),radial-gradient(900px 600px at 100% 110%,#16202e 0,transparent 55%),linear-gradient(160deg,#0a0e15,#131b27 55%,#0a0e15);color:var(--parch);font-family:"Segoe UI",system-ui,Roboto,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
@@ -76,8 +76,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:1px solid #150
 #cv.pan{cursor:grabbing}
 #panbar{position:absolute;right:11px;top:11px;z-index:13;padding:5px 10px;border-radius:9px;font-size:11px;background:rgba(10,14,21,.8);border:1px solid var(--azure);color:var(--azure);opacity:0;transition:.25s;pointer-events:none}
 #panbar.on{opacity:1}
-#toast{position:absolute;left:50%;top:11px;transform:translateX(-50%);z-index:14;padding:7px 15px;border-radius:10px;font-size:12.5px;pointer-events:none;background:linear-gradient(180deg,rgba(58,40,24,.96),rgba(26,18,10,.96));border:1px solid var(--earth);color:var(--parch);box-shadow:0 8px 26px rgba(0,0,0,.6);opacity:0;transition:.3s;max-width:92%;text-align:center}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(4px)}
+/* v1.16: подсказка — тонкая строка у самой кромки, размер зависит от размера клетки */
+#toast{position:absolute;left:50%;top:var(--tTop);transform:translateX(-50%);z-index:14;padding:var(--tPad);border-radius:var(--tRad);font-size:var(--tFs);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;background:linear-gradient(180deg,rgba(58,40,24,.94),rgba(26,18,10,.94));border:1px solid var(--earth);color:var(--parch);box-shadow:0 4px 14px rgba(0,0,0,.55);opacity:0;transition:opacity .22s,transform .22s;max-width:calc(100% - 14px);text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(2px)}
 .ov{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(700px 500px at 50% 40%,rgba(58,40,24,.5),rgba(6,9,14,.9));backdrop-filter:blur(5px);animation:fade .3s}
 @keyframes fade{from{opacity:0}}.ov.hidden{display:none}
 .card{width:min(780px,100%);max-height:100%;overflow-y:auto;padding:22px;border-radius:16px;text-align:center;background:linear-gradient(170deg,#3d2b1a,#241a10 60%,#1a1208);border:1px solid var(--earth);box-shadow:0 26px 70px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,225,180,.22);animation:rise .4s cubic-bezier(.2,.9,.25,1)}
@@ -158,7 +159,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:1px solid #150
 <div id="touchbar"><button id="tbHit" class="on">⚔ Ударить</button><button id="tbFlag">⚑ Поставить знак</button></div>
 </div>
 <div id="settings" class="hidden">
-<div class="stHead"><h3>НАСТРОЙКИ</h3><i id="stVer">v1.15</i><button class="btn sq" id="stClose">✕</button></div>
+<div class="stHead"><h3>НАСТРОЙКИ</h3><i id="stVer">v1.16</i><button class="btn sq" id="stClose">✕</button></div>
 <div class="stRow"><label for="diff">Сложность</label><select id="diff"><option value="d1">Легко</option><option value="d2" selected>Обычно</option><option value="d3">Сложно</option><option value="d4">Жёстко</option><option value="d5">Беспредел</option></select><b id="diffPct">11%</b></div>
 <div class="stRow"><label for="speed">Скорость</label><input id="speed" type="range" min="2" max="14" step=".2" value="8"><b id="speedVal">8.0</b></div>
 <div class="stRow"><label>Звук</label><button class="btn on" id="btnSound" style="flex:1">🔊 Включён</button></div>
@@ -171,7 +172,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:1px solid #150
 <div class="stNote"><b>Коротко о деле.</b> Кликни по клетке — герой пойдёт сам. Коричневый камень вскрывается твоим кликом; <em>цифра</em> на нём — сколько опасностей в 8 клетках вокруг. Нет цифры — вокруг чисто.<br><b>Старт безопасен:</b> две клетки вокруг точки появления героя свободны от опасностей на любой сложности. Осмотрись, раскопайся, потом иди вглубь.<br><b>Сомневаешься — ставь знак ⚑</b> (правая кнопка мыши, кнопка внизу экрана или долгое нажатие). Знак не даст случайно наступить.<br><b>Инструменты:</b> ⛏ кирка ломает валуны и камни 3×3 и обезвреживает опасности; 🧨 динамит взрывает 3×3 и вскрывает замурованные тайники; 🗺 карта помечает опасности в радиусе 7×7; 🏹 стрела и мачето убивают стража; 🔑 ключ отпирает дверь кладовой.<br><b>Цель:</b> найти выход — деревянную дверь с подписью КЛИК — и кликнуть по нему.<br><b>Сложность</b> — доля камней с опасностями: Легко 6 %, Обычно 11 %, Сложно 17 %, Жёстко 22 %, Беспредел 26 %. Смена пересобирает уровень.<br>Прогресс сохраняется сам. Подробная инструкция — кнопка «❓ Как играть».</div>
 </div>
 <script>"use strict";
-var VER='1.15';
+var VER='1.16';
 var S=64,$=function(i){return document.getElementById(i)},SAVE_KEY="dungeon_sweeper_save_v9",SIG_KEY="dungeon_layouts_v1";
 (function(){
 function guard(e){if(e.cancelable===false)e.stopPropagation()}
@@ -476,9 +477,9 @@ G={level:1,next:1,seed:1,runSeed:1,diff:"d2",speed:8,muted:0,hearts:3,maxHearts:
 pl={x:1.5,y:5.5,path:[],dest:null,mv:0,ang:Math.PI/2,bob:0,sq:0,st:0,trail:0,dir:"down",anim:null,animT:0,animDur:.6,rc:0,rcSide:1,soul:null,hist:[]},
 parts=[],flt=[],flyers=[],stars=[],fw=[],fwp=[],lootCells=[],lootDirty=true,tgCache=[],tgSig="";
 var room=null,saved=null,marker=null,lastT=null,ptr=null,holdT=0,held=0,pend=null,pendKill=null,swing=0,shopTopStock=[],shopBigStock=[],saveDirty=false,saveTimer=0,badgeSig={};
-/* v1.15: правило «первый тап всегда ноль» убрано — оно переносило опасности
-   уже ПОСЛЕ расстановки знаков, и знак оставался на пустой клетке.
-   Безопасность обеспечивается генерацией: SAFE_R клеток вокруг старта без опасностей. */
+/* Безопасность задаётся генерацией: SAFE_R клеток вокруг старта без опасностей.
+   Правило «первый тап всегда ноль» удалено — оно переносило опасности уже после
+   расстановки знаков, и знак оставался на пустой клетке. */
 var SAFE_R=2,
 DIFF={d1:{d:.06,l:"Легко"},d2:{d:.11,l:"Обычно"},d3:{d:.17,l:"Сложно"},d4:{d:.22,l:"Жёстко"},d5:{d:.26,l:"Беспредел"}},
 pW=function(l){return Math.min(80,18+(l-1)*2)},pH=function(l){return l<10?9:l<20?11:l<30?13:15},
@@ -619,7 +620,6 @@ if(o.hasBonus){var bIn=takeInn(1);if(bIn.length)bIn.forEach(function(j){o.it[j]=
 if(schedHas("map",level,G.runSeed))take(1).forEach(function(j){o.it[j]=IT.MAP});
 if(schedHas("heart",level,G.runSeed))take(1).forEach(function(j){o.it[j]=IT.LIFE});
 if(schedHas("shield",level,G.runSeed))take(1).forEach(function(j){o.it[j]=IT.SHIELD});
-/* опасности не ставятся ближе SAFE_R клеток к старту — на любой сложности */
 var hzC=[];for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){i=id(x,y);if(o.c[i]==1&&!o.it[i]&&Math.max(Math.abs(x-sp.x),Math.abs(y-sp.y))>SAFE_R)hzC.push(i)}
 sh(hzC);var hc=Math.max(4,Math.round(hzC.length*densOf(level)));for(var k2=0;k2<Math.min(hc,hzC.length);k2++){o.hz[hzC[k2]]=1;o.kn[hzC[k2]]=(r()*5)|0}
 var out2=[],inn=[];for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){i=id(x,y);if(o.c[i]!=1||o.hz[i]||o.it[i])continue;(inRoom(x,y)?inn:out2).push(i)}
@@ -714,7 +714,17 @@ parts.push({x:x0+Math.random()*(x1-x0),y:y0+Math.random()*(y1-y0),vx:(Math.rando
 function ftxt(x,y,t,c){flt.push({x:x,y:y,t:t,c:c||P.cream,l:1.3,m:1.3})}
 function flyItem(id,x,y){if(flyers.length>26)return;flyers.push({id:id,x:x,y:y,vx:(Math.random()*2-1)*1.25,vy:-3.05,rot:0,vr:(Math.random()*2-1)*2.6,t:0})}
 function mkGrain(){if(MOB){grain=null;return}var c=nc(96),x=c.getContext("2d"),d=x.createImageData(96,96);for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=26}x.putImageData(d,0,0);grain=ctx.createPattern(c,"repeat")}
-function fitTile(){if(!room)return;tile=cl(Math.floor(view.h/room.h),8,96);edgeG=null}
+/* v1.16: подсказка масштабируется вместе с клеткой — на больших уровнях она
+   тонкая, у самой кромки поля и всегда в одну строку. */
+function toastMetrics(){
+var t=tile,fs,pad,top,rad;
+if(t>=40){fs=12.5;pad="7px 15px";top=11;rad=10}
+else if(t>=28){fs=11;pad="4px 11px";top=5;rad=8}
+else if(t>=18){fs=10;pad="3px 9px";top=3;rad=7}
+else{fs=9;pad="2px 7px";top=2;rad=6}
+var s=document.documentElement.style;
+s.setProperty("--tFs",fs+"px");s.setProperty("--tPad",pad);s.setProperty("--tTop",top+"px");s.setProperty("--tRad",rad+"px")}
+function fitTile(){if(!room)return;tile=cl(Math.floor(view.h/room.h),8,96);edgeG=null;toastMetrics()}
 function measureBar(){var b=$("touchbar");document.documentElement.style.setProperty("--barH",(b&&b.offsetHeight?b.offsetHeight:0)+"px")}
 function resize(){var r=stage.getBoundingClientRect();view.w=Math.max(280,r.width|0);view.h=Math.max(160,r.height|0);
 MOB=(function(){try{if(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches)return true}catch(e){}return window.innerWidth<=900})();
@@ -1197,7 +1207,12 @@ function frame(n){var dt=Math.min(.05,(n-last)/1000);last=n;
 try{upd(dt);render()}catch(e){if(!errShown){errShown=true;window.__ERR=(e&&e.message)||'frame error';try{toast('⚠️ '+window.__ERR)}catch(x){}}}
 requestAnimationFrame(frame)}
 function sync(){setTxt("lvlNum",String(G.level));setTxt("diffPct",diffPct());drawAllBadges()}
-var tT=0;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tT);tT=setTimeout(function(){t.classList.remove("show")},2600)}
+var tT=0;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");
+var base=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tFs"))||12.5,fs=base,g=0;
+t.style.fontSize=fs+"px";
+while(t.scrollWidth>t.clientWidth+1&&fs>8&&g++<14){fs-=.5;t.style.fontSize=fs+"px"}
+clearTimeout(tT);tT=setTimeout(function(){t.classList.remove("show")},2600)}
 function showOv(o){ovKind=o.kind||'';$("ovTitle").textContent=o.title;$("ovTitle").className=o.cls||"";$("ovText").textContent=o.text;
 var ul=$("ovList");ul.innerHTML="";(o.list||[]).forEach(function(s){var li=document.createElement("li");if(typeof s==='object'&&s.sec){li.className='sec';li.textContent=s.sec}else li.innerHTML=s;ul.appendChild(li)});
 ul.style.display=o.list?"":"none";$("shopWrap").style.display=o.shop?"":"none";
