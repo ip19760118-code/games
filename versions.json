@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T14:05:08.991Z",
+ "generatedAt": "2026-12-15T12:52:32.390Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.71",
@@ -96,7 +96,7 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "28b1d4fb2ef889939dc50787b2a4ff0323cb845a2dd6148c585a3c9e56959d14",
+    "sha256": "7972fc701d297e41bd34834632d6d9719f1b0fd8c9b1f82b691587eae2e1f920",
     "size": 1654
    }
   ]
@@ -1137,7 +1137,7 @@
    ]
   },
   "pyramid": {
-   "version": "1.6",
+   "version": "1.7",
    "online": false,
    "addedAt": "2026-12-09",
    "files": [
@@ -1168,8 +1168,8 @@
     },
     {
      "path": "pyramid/index.html",
-     "sha256": "8a66290b94cc4ef8c3466afca9fae11e1dfd8e88c16f6ee2ef1b7ed370425c17",
-     "size": 100331
+     "sha256": "28b0ec2aa9d24d15b8148a1f42cef4201e23330447465d3f8b5eccf2692d9ef1",
+     "size": 101469
     }
    ]
   }
