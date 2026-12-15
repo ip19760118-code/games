@@ -2,7 +2,7 @@
 <script>window.addEventListener('error',function(e){window.__ERR=(e.message||'error')+' @'+(e.lineno||'?')});window.addEventListener('unhandledrejection',function(e){window.__ERR=(window.__ERR||'')+' promise: '+(e.reason&&e.reason.message||e.reason)});</script>
 <script src="../js/platform.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/pyramid/',page_location:'https://ip19760118-code.github.io/games/pyramid/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/pyramid/',page_location:'https://ip19760118-code.github.io/games/pyramid/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
 <script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
 <style>
 :root{--bg1:#080d1c;--bg2:#141d3d;--bg3:#04060f;--panel:rgba(12,18,38,.93);--text:#f4ecd8;--dim:#b6a988;--gold:#ffc94a;--gold2:#ffe6a3;--turq:#35e0d0;--terra:#ff5d55;--winB:rgba(255,201,74,.5);--felt1:#1b2a55;--felt2:#080f22;--cw:64px;--ch:calc(var(--cw)*1.42);--backimg:none}
@@ -14,13 +14,19 @@
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg1);background:radial-gradient(1100px 620px at 50% -12%,var(--bg2),transparent 62%),radial-gradient(760px 520px at 108% 112%,rgba(53,224,208,.12),transparent 58%),linear-gradient(165deg,var(--bg1),var(--bg3));font-family:'Segoe UI',Roboto,system-ui,sans-serif;color:var(--text);display:flex;justify-content:center;padding:6px;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(6px + env(safe-area-inset-bottom))}
 .wrap{width:100%;max-width:1000px;display:flex;flex-direction:column;background:var(--panel);border:1px solid rgba(255,201,74,.22);border-radius:18px;padding:8px;box-shadow:0 20px 54px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,230,163,.12);min-height:0}
-.header{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;min-width:0}
 .title{font-size:17px;font-weight:800;letter-spacing:1.4px;white-space:nowrap;color:var(--gold2);text-shadow:0 0 16px rgba(255,201,74,.4)}
-.hgrp{display:flex;gap:5px}
+.hgrp{display:flex;gap:5px;min-width:0}
 .hbtn{background:rgba(255,201,74,.08);border:1px solid rgba(255,201,74,.3);color:var(--text);border-radius:20px;padding:5px 10px;font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:filter .15s,transform .1s}
 .hbtn:hover{filter:brightness(1.25)}.hbtn:active{transform:scale(.95)}
 .hbtn.muted{border-color:rgba(255,93,85,.55);color:#ffb9b4}
 body.mobile #zenBtn{display:none}
+/* v1.7: вертикальный экран — шапка в две строки: название, затем кнопки */
+body.portrait .header{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ttl ttl" "menu grp";gap:6px;align-items:center}
+body.portrait .title{grid-area:ttl;text-align:center;font-size:16px;letter-spacing:1.1px}
+body.portrait #menuBtn{grid-area:menu}
+body.portrait .hgrp{grid-area:grp;display:flex;gap:5px;min-width:0}
+body.portrait .hgrp .hbtn{flex:1 1 0;min-width:0;padding:6px 4px;text-align:center;font-size:12px}
 .hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
 .hud .box{background:rgba(0,0,0,.34);border:1px solid rgba(255,201,74,.18);border-radius:13px;padding:3px 10px;font-size:11px;display:flex;gap:5px;align-items:center;color:var(--dim)}
 .hud .box b{color:var(--gold);font-size:13px;font-variant-numeric:tabular-nums}
@@ -120,7 +126,7 @@ body.zen.gameover .zenMenu{display:flex}
 .srow{margin:11px 0;text-align:left}
 .srow>label{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;opacity:.82;margin-bottom:5px;color:var(--dim)}
 .srow label.chk{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--text);opacity:.92;cursor:pointer;margin:0}
-.srow input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold);flex:0 0 auto}
+.srow input[type=checkbox]{width:19px;height:19px;accent-color:var(--gold);flex:0 0 auto}
 .srow select{width:100%;padding:7px;border-radius:9px;background:rgba(0,0,0,.36);border:1px solid rgba(255,201,74,.24);color:var(--text);font-size:13px;font-family:inherit}
 .srow select option{background:#141d3d;color:#f4ecd8}
 .srow input[type=range]{width:100%;height:7px;-webkit-appearance:none;appearance:none;border-radius:6px;background:linear-gradient(90deg,#6b4d12,var(--gold));border:none;cursor:pointer}
@@ -195,7 +201,7 @@ body.zen.gameover .zenMenu{display:flex}
 <div class="boardWrap" id="boardWrap"><i class="edge l" id="edgeL"></i><i class="edge r" id="edgeR"></i><div class="pyr" id="pyr"></div><div class="tray" id="tray"><div class="stockPile trayStock" id="trayStock"></div><div class="wasteSlot" id="wasteSlot"></div><div class="dropZone" id="dropZone"><b id="rmCount">0</b><u>убрано</u><i id="passInfo">круг 1/3</i></div></div></div>
 <div class="actions"><button class="btn" id="undoBtn">↩️ Отмена</button><button class="btn" id="hintBtn">💡 Подсказка</button><button class="btn primary" id="drawBtn">🂠 Взять</button><button class="btn" id="newBtn">🔄 Новая</button><button class="btn icon" id="shareBtn" aria-label="Скинуть ссылку на игру" title="Скинуть ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button></div>
 <div class="status" id="statusEl">Выбери режим раздачи</div>
-<div class="ver" id="verTag">v1.5</div>
+<div class="ver" id="verTag">v1.7</div>
 </div>
 <button class="zfloat zenDeck" id="zenDeck" aria-label="Взять карту из запаса" title="Взять карту из запаса"><span class="mini"></span><span class="cnt" id="zenCnt">24</span></button>
 <button class="zfloat zenUndo" id="zenUndo" aria-label="Отменить ход" title="Отменить ход"><span class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9h10.5a5 5 0 0 1 0 10H9"/><polyline points="8.5 5 4.5 9 8.5 13"/></svg></span><span class="cnt" id="zenUndoCnt">0</span></button>
@@ -203,7 +209,7 @@ body.zen.gameover .zenMenu{display:flex}
 <canvas id="fx" class="fxlayer"></canvas>
 <div class="overlay" id="menuOverlay"><div class="cardbox">
 <div class="mhdr"><button class="hbtn" id="menuHubBtn">← В меню игр</button></div>
-<h2>🔺 Пирамида <span style="font-size:11px;opacity:.6;font-family:monospace" id="verTag2">v1.5</span></h2>
+<h2>🔺 Пирамида <span style="font-size:11px;opacity:.6;font-family:monospace" id="verTag2">v1.7</span></h2>
 <div class="sub">Разбери пирамиду из 28 карт: убирай пары в сумме <b>13</b>, королей — по одному</div>
 <div class="mode-choice">
 <button class="mode-btn primary" data-passes="3"><div class="icon"><span class="su">♠&#xFE0E;</span><span class="su red">♥&#xFE0E;</span></div><div><b>3 круга · классика</b><small>Запас проходит три раза — спокойный темп</small></div></button>
@@ -221,7 +227,7 @@ body.zen.gameover .zenMenu{display:flex}
 <div class="srow"><label>Рубашка карт · <span id="backSrc">встроенная</span></label><select id="backSel"><option value="1">Скарабей</option><option value="2">Анкх</option><option value="3">Лотос</option><option value="4">Око Ра</option><option value="5">Пески</option></select></div>
 <div class="srow"><label>Раскладка</label><select id="leftSel"><option value="0">Запас слева</option><option value="1">Запас справа (левша)</option></select></div>
 <div class="btns"><button class="btn primary" id="setClose">Готово</button></div>
-<div class="note" style="margin-top:10px">Очки: <b>+50</b> за пару, <b>+100</b> за короля, <b>+150</b> за очищенный ряд, <b>−1</b> за взятие из запаса; победа даёт <b>+10</b> за каждую неиспользованную карту запаса.<br><b>Рубашки</b> берутся из папки <b>jpg</b> (back1…back5); если папки нет — работают встроенные.<br><b>Вертикально</b> карты крупные, поле тянется ⇔. <b>Горизонтально</b> — режим поля: пирамида во всю высоту, открытая карта запаса <b>над колодой</b> справа внизу — её тоже можно тапать и тянуть.<br><b>Перенос на пару</b> — обе карты сразу улетают в зону сбора, без возврата на место.<br>🎆 <b>Победа</b> — салют; 💀 <b>проигрыш</b> — три объёмных скелетика танцуют над окном финала под грустную мелодию, средний — шаман с маской и посохом.</div>
+<div class="note" style="margin-top:10px">Очки: <b>+50</b> за пару, <b>+100</b> за короля, <b>+150</b> за очищенный ряд, <b>−1</b> за взятие из запаса; победа даёт <b>+10</b> за каждую неиспользованную карту запаса.<br><b>Рубашки</b> берутся из папки <b>jpg</b> (back1…back5); если папки нет — работают встроенные.<br><b>Вертикально на телефоне</b> шапка в две строки — название, затем кнопки; карты на 25 % мельче, поле тянется ⇔ по пустому месту. <b>Горизонтально</b> — режим поля: пирамида во всю высоту, открытая карта запаса <b>над колодой</b> справа внизу, её тоже можно тапать и тянуть.<br><b>Перенос на пару</b> — обе карты сразу улетают в зону сбора, без возврата на место.<br>🎆 <b>Победа</b> — салют; 💀 <b>проигрыш</b> — три объёмных скелетика танцуют над окном финала под грустную мелодию, средний — шаман с маской и посохом.</div>
 </div></div>
 <div class="overlay" id="statsOverlay"><div class="cardbox"><h2>📊 Статистика</h2>
 <div class="stat-row"><span>Партий сыграно</span><b id="stG">0</b></div>
@@ -233,13 +239,13 @@ body.zen.gameover .zenMenu{display:flex}
 <div class="btns"><button class="btn" id="stReset">Сбросить</button><button class="btn primary" id="stClose">Закрыть</button></div>
 </div></div>
 <div class="overlay" id="rulesOverlay"><div class="cardbox"><h2>📖 Правила</h2>
-<div class="note">• Колода — <b>52 карты</b>. <b>Пирамида</b>: 28 карт в 7 рядов (1 сверху … 7 в нижнем). <b>Запас</b>: 24 карты лицом вниз.<br>• <b>Цель</b> — полностью очистить пирамиду, убирая карты попарно.<br>• Убирают карты, <b>сумма которых равна 13</b>. Масть значения не имеет.<br>• Достоинства: <b>Туз = 1</b>, 2–10 = номинал, <b>Валет = 11</b>, <b>Дама = 12</b>, <b>Король = 13</b>.<br>• Комбинации: <b>Туз+Дама</b>, <b>2+Валет</b>, <b>3+10</b>, <b>4+9</b>, <b>5+8</b>, <b>6+7</b>. <b>Король убирается сам</b>.<br>• Убирать можно только <b>не перекрытые</b> карты. Убрал пару — карты под ней открылись.<br>• Нет пар — <b>бери карту из запаса</b> по одной; играется только <b>верхняя</b> карта сброса.<br>• Запас кончился — «Взять» пустит круг заново, если режим позволяет.<br>• Управление: тап — выбрать (подсвечиваются пары), тап по второй — убрать; <b>тап по королю</b> — убрать сразу; <b>двойной тап</b> — лучший ход; <b>перетаскивание</b> — на пару, короля на счётчик «Убрано». Перенёс на пару — обе карты <b>сразу летят в зону сбора</b>.<br>• <b>Вертикально</b>: карты крупные, поле шире экрана — тяни пустое место ⇔.<br>• <b>Горизонтально</b>: пирамида во всю высоту, открытая карта запаса стоит <b>над колодой</b> и работает так же — тап, двойной тап, перенос; счётчик «Убрано» появляется только при переносе короля.<br>• 🎆 <b>Победа:</b> салют с хлопками поверх окна + фанфары.<br>• 💀 <b>Проигрыш:</b> запас исчерпан и ходов нет — над окном финала танцуют <b>три объёмных скелетика</b> под грустную мелодию; средний — шаман с маской и посохом.<br>• Финальные эффекты отключаются в ⚙️.</div>
+<div class="note">• Колода — <b>52 карты</b>. <b>Пирамида</b>: 28 карт в 7 рядов (1 сверху … 7 в нижнем). <b>Запас</b>: 24 карты лицом вниз.<br>• <b>Цель</b> — полностью очистить пирамиду, убирая карты попарно.<br>• Убирают карты, <b>сумма которых равна 13</b>. Масть значения не имеет.<br>• Достоинства: <b>Туз = 1</b>, 2–10 = номинал, <b>Валет = 11</b>, <b>Дама = 12</b>, <b>Король = 13</b>.<br>• Комбинации: <b>Туз+Дама</b>, <b>2+Валет</b>, <b>3+10</b>, <b>4+9</b>, <b>5+8</b>, <b>6+7</b>. <b>Король убирается сам</b>.<br>• Убирать можно только <b>не перекрытые</b> карты. Убрал пару — карты под ней открылись.<br>• Нет пар — <b>бери карту из запаса</b> по одной; играется только <b>верхняя</b> карта сброса.<br>• Запас кончился — «Взять» пустит круг заново, если режим позволяет.<br>• Управление: тап — выбрать (подсвечиваются пары), тап по второй — убрать; <b>тап по королю</b> — убрать сразу; <b>двойной тап</b> — лучший ход; <b>перетаскивание</b> — на пару, короля на счётчик «Убрано». Перенёс на пару — обе карты <b>сразу летят в зону сбора</b>.<br>• <b>Вертикально на телефоне</b>: шапка в две строки, карты на 25 % мельче, поле шире экрана — тяни пустое место ⇔.<br>• <b>Горизонтально</b>: пирамида во всю высоту, открытая карта запаса стоит <b>над колодой</b> и работает так же — тап, двойной тап, перенос; счётчик «Убрано» появляется только при переносе короля.<br>• 🎆 <b>Победа:</b> салют с хлопками поверх окна + фанфары.<br>• 💀 <b>Проигрыш:</b> запас исчерпан и ходов нет — над окном финала танцуют <b>три объёмных скелетика</b> под грустную мелодию; средний — шаман с маской и посохом.<br>• Финальные эффекты отключаются в ⚙️.</div>
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div>
 </div></div>
 <div class="overlay" id="confirmOverlay"><div class="cardbox"><h2 id="cfTitle">❓ Подтверждение</h2><div class="sub" id="cfMsg"></div><div class="btns"><button class="btn" id="cfNo">Отмена</button><button class="btn primary" id="cfYes">Да</button></div></div></div>
 <div class="overlay" id="endOverlay"><div class="endStack"><div class="skeleBar" id="skeleBar"></div><div class="cardbox"><h2 id="endTitle">🏆</h2><div class="sub" id="endSub"></div><div class="btns" id="endBtns"></div></div></div></div>
 <script>"use strict";
-const VER='1.6',RANKS=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],SUITS={s:{ch:'♠',red:false},h:{ch:'♥',red:true},d:{ch:'♦',red:true},c:{ch:'♣',red:false}},$=id=>document.getElementById(id);
+const VER='1.7',RANKS=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],SUITS={s:{ch:'♠',red:false},h:{ch:'♥',red:true},d:{ch:'♦',red:true},c:{ch:'♣',red:false}},$=id=>document.getElementById(id);
 (function(){function g(e){if(e.cancelable===false)e.stopPropagation()}try{window.addEventListener('touchmove',g,{capture:true,passive:true});document.addEventListener('touchmove',g,{capture:true,passive:true})}catch(e){}})();
 function trk(n,p){p=p||{};try{p.platform=Platform.name;if(typeof gtag==='function')gtag('event',n,p)}catch(e){}}
 try{if(!sessionStorage.getItem('pyramid_session')){sessionStorage.setItem('pyramid_session','1');trk('game_open',{game_name:'pyramid',ver:VER})}}catch(e){}
@@ -272,6 +278,8 @@ let sel=null,hint=null,hintT=null,undoN=0,hintN=0,lastTap=null,toastT=null,cfRes
 let CW=64,CH=91,GAPX=6,STEP=38,PYRW=0,PYRH=0,PYTOP=6,PANBASE=0,PANMIN=0,PANMAX=0,panX=0;
 let zen=false,busy=false,dealing=false,hidden=new Set(),drag=null,pan=null,ghost=null,gGx=0,gGy=0,activePid=null,capEl=null,flyCount=0;
 function isMobileDevice(){try{if(Platform&&Platform.name==='pc')return false;if(Platform&&Platform.name==='android')return true}catch(e){}try{if(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches)return true}catch(e){}return /Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent||'')}
+function portraitNow(){return innerHeight>=innerWidth}
+function portraitPhone(){return !zen&&isMobileDevice()&&portraitNow()}
 function autoZen(){return isMobileDevice()&&innerWidth>innerHeight}
 function menuOpen(){const m=$('menuOverlay');return !!(m&&m.classList.contains('show'))}
 function placeTrayParts(){
@@ -279,7 +287,11 @@ const ws=$('wasteSlot'),dz=$('dropZone'),tray=$('tray');
 if(zen){if(ws.parentNode!==document.body)document.body.appendChild(ws);if(dz.parentNode!==document.body)document.body.appendChild(dz)}
 else if(ws.parentNode!==tray){tray.appendChild(ws);tray.appendChild(dz)}}
 function setZen(on,silent){if(zen===on)return;zen=on;document.body.classList.toggle('zen',zen);placeTrayParts();setTimeout(()=>{layout();centerPan();render()},70);if(!silent)toast(zen?'Режим поля · открытая карта над колодой справа внизу':'Панели возвращены')}
-function applyOrientation(){document.body.classList.toggle('mobile',isMobileDevice());setZen(autoZen(),true)}
+function applyOrientation(){
+const mob=isMobileDevice();
+document.body.classList.toggle('mobile',mob);
+document.body.classList.toggle('portrait',(mob&&portraitNow())||innerWidth<=520);
+setZen(autoZen(),true)}
 function backHandler(){try{
 if(drag||pan){abortDrag();return}
 if($('confirmOverlay').classList.contains('show')){cfResolve(false);return}
@@ -363,7 +375,8 @@ function cardInner(cd){const ch=SUITS[cd.suit].ch+'\uFE0E',rk=RANKS[cd.rank];ret
 function cardCls(cd){return 'card'+(SUITS[cd.suit].red?' red':'')+(cd.rank===13?' king':'')}
 function layout(){
 const wrap=$('boardWrap'),W=Math.max(240,wrap.clientWidth||360),H=Math.max(180,wrap.clientHeight||460);
-const stepK=zen?.42:.40,rowsK=1+6*stepK,maxCW=zen?96:86,minCW=34;
+const small=portraitPhone();
+const stepK=zen?.42:.40,rowsK=1+6*stepK,maxCW=zen?96:86,minCW=small?24:34;
 let gap=6,cw=64;
 for(let it=0;it<4;it++){
 const ch=Math.round(cw*1.42),trayH=zen?0:(ch+18),availH=H-(zen?8:14)-trayH;
@@ -371,7 +384,8 @@ const byH=Math.floor(Math.max(60,availH)/rowsK/1.42);
 const byW=zen?Math.floor((W-160-6*gap)/7):9999;
 cw=Math.max(minCW,Math.min(maxCW,Math.min(byH,byW)));
 gap=Math.max(4,Math.min(10,Math.round(cw*.1)))}
-CW=cw;CH=Math.round(CW*1.42);GAPX=gap;
+if(small)cw=Math.max(minCW,Math.round(cw*.75));
+CW=cw;CH=Math.round(CW*1.42);GAPX=Math.max(3,Math.min(10,Math.round(CW*.1)));
 const availH=H-(zen?8:14)-(zen?0:(CH+18));
 STEP=zen?Math.max(Math.round(CH*.34),Math.min(Math.round(CH*.6),Math.floor((availH-CH)/6))):Math.round(CH*stepK);
 PYRW=7*CW+6*GAPX;PYRH=6*STEP+CH;
@@ -713,7 +727,7 @@ $('cfYes').onclick=()=>cfResolve(true);$('cfNo').onclick=()=>cfResolve(false);
 let rt=null;const relayout=()=>{clearTimeout(rt);rt=setTimeout(()=>{applyOrientation();placeTrayParts();layout();render();fxResize()},80)};
 addEventListener('resize',relayout);
 addEventListener('orientationchange',()=>{abortDrag();setTimeout(()=>{relayout();centerPan()},120);setTimeout(()=>{relayout();centerPan()},460)});
-try{const mq=matchMedia('(orientation: landscape)');if(mq.addEventListener)mq.addEventListener('change',relayout);else if(mq.addListener)mq.addListener(relayout)}catch(e){}
+try{const mq=matchMedia('(orientation: portrait)');if(mq.addEventListener)mq.addEventListener('change',relayout);else if(mq.addListener)mq.addListener(relayout)}catch(e){}
 addEventListener('blur',()=>abortDrag());
 addEventListener('pagehide',()=>{abortDrag();fxStopAll()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)abortDrag()});
@@ -868,7 +882,7 @@ $('verTag').textContent='v'+VER;$('verTag2').textContent='v'+VER;
 for(let r=0;r<7;r++){const row=[];for(let c=0;c<=r;c++)row.push({rank:1,suit:'s',removed:true});pyr.push(row)}
 document.body.classList.toggle('mobile',isMobileDevice());
 zen=false;document.body.classList.remove('zen','gameover');placeTrayParts();
-layout();centerPan();render();applyOrientation();openMenu();window.__BOOT_OK=true
+applyOrientation();layout();centerPan();render();openMenu();window.__BOOT_OK=true
 }catch(e){window.__ERR='boot: '+e.message}})();
 setTimeout(function(){try{const st=$('statusEl'),err=window.__ERR||'';if(err&&st){st.innerHTML='⚠️ '+err;st.classList.add('warn')}if(!window.__BOOT_OK&&st&&!err){st.innerHTML='⚠️ Скрипт загрузился не полностью';st.classList.add('warn')}}catch(e){}},900);
 </script></body></html>
