@@ -190,13 +190,13 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <button class="game-btn" data-game="spider" id="spiderBtn"><span class="game-emoji">🕷</span><span class="game-text"><b>Паук</b><small>Пасьянс: 104 карты, 1–4 масти, отмена и подсказки</small></span></button>
 <button class="game-btn" data-game="dungeon" id="dungeonBtn"><span class="game-emoji">🕯</span><span class="game-text"><b>Подземелье Сапёра</b><small>Рогалик-сапёр: копай, обходи опасности, собирай монеты</small></span></button>
 <button class="game-btn" data-game="pyramid" id="pyramidBtn"><span class="game-emoji">🔺</span><span class="game-text"><b>Пирамида</b><small>Пасьянс: убери 28 карт парами в сумме 13, короли — сами</small></span></button>
+<button class="game-btn" data-game="hellgate" id="hellgateBtn"><span class="game-emoji">🔥</span><span class="game-text"><b>HELLGATE '93</b><small>Шутер 1993: 15 уровней, 2 этажа, 6 стволов, Владыка Ада</small></span></button>
 <button class="game-btn disabled" disabled><span class="game-emoji">🚧</span><span class="game-text"><b>Скоро</b><small>Здесь появится новая игра</small></span></button>
 </div>
 <p class="hub-foot">Новые игры появляются здесь регулярно</p>
-<p class="hub-ver" id="hubVer">hub v3.71 · <span class="plat" id="platTag">web</span></p>
+<p class="hub-ver" id="hubVer">hub v3.72 · <span class="plat" id="platTag">web</span></p>
 </div>
 </div>
-
 <div class="dl-overlay" id="dlOverlay" data-screen="1">
 <div class="dl-card">
 <button class="dl-close" id="dlClose" aria-label="Закрыть">×</button>
@@ -220,12 +220,10 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 </div>
 </div>
 </div>
-
 <div class="dl-overlay" id="hubSetOverlay">
 <div class="dl-card">
 <button class="dl-close" id="hubSetClose" aria-label="Закрыть">×</button>
 <h2>⚙️ Настройки хаба</h2>
-
 <details class="acc" id="accUpd">
 <summary>🔄 Обновление</summary>
 <div class="accBody">
@@ -238,7 +236,6 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <div class="dl-note">В браузере и мессенджерах новая версия подхватывается перезагрузкой без кэша — она снимает залипший Service Worker и CacheStorage. В приложениях Windows и Android контент качает встроенный загрузчик: «Проверить обновления игр» в настройках приложения.</div>
 </div>
 </details>
-
 <details class="acc" id="accSnow">
 <summary>❄️ Снег и дней до НГ</summary>
 <div class="accBody">
@@ -255,7 +252,6 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <div class="dl-note">Секрет: два быстрых прохода вправо-влево у нижней кромки экрана, каждый на 100 px и больше. На телефоне засчитывается вся нижняя полоса экрана (примерно 170 px), палец можно вести неровно; на ПК — полоса 35–120 px от низа, мышью можно вести без нажатия. Кто-то придёт убирать снег.</div>
 </div>
 </details>
-
 <details class="acc" id="accList">
 <summary>📋 Список игр</summary>
 <div class="accBody">
@@ -263,7 +259,6 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <div class="dl-note">Порядок строится по частоте запусков и свежести новинок. Сброс вернёт исходную редакционную последовательность.</div>
 </div>
 </details>
-
 <details class="acc" id="appAcc" style="display:none">
 <summary>📱 Приложение</summary>
 <div class="accBody">
@@ -274,13 +269,11 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <div class="dl-note">Настройки приложения открываются автоматически при развороте шторки.</div>
 </div>
 </details>
-
-<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.71 · web</div>
+<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.72 · web</div>
 </div>
 </div>
-
 <script>
-const HUB_VER='3.71';
+const HUB_VER='3.72';
 const WIN_EXE_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr-Setup.exe';
 const APK_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr.apk';
 const WIN_EXE_MIRROR='https://igrovoj-centr-mirror.ru/IgrovojCentr-Setup.exe';
@@ -290,7 +283,6 @@ const MIRROR_REMOTE='https://igrovoj-centr-mirror.ru';
 const IS_FILE=(location.protocol!=='http:'&&location.protocol!=='https:');
 const PLAT=(window.Platform&&Platform.name)||'web';
 var GAMES_COUNT=0,META_HUB='',SRV_HUB='',SRV_STATE='не проверялось',UPD_AVAILABLE=false;
-
 Platform.init({bg:'#070b16',back:function(){
 var so=document.getElementById('hubSetOverlay');
 if(so&&so.classList.contains('show')){so.classList.remove('show');return}
@@ -300,10 +292,8 @@ if(ov.dataset.screen==='2'){document.getElementById('dlBack').click();return}
 ov.classList.remove('show');return}
 Platform.close();
 }});
-
 try{document.getElementById('platTag').textContent=PLAT}catch(e){}
 try{gtag('set','user_properties',{platform:PLAT,hub_ver:HUB_VER})}catch(e){}
-
 /* Дни до Нового года: сегодняшний день НЕ считается. Разница календарных
    полуночей в UTC — целое число без поправок на часовой пояс и летнее время.
    Согласование: «Остался 1/21/31 день», «Осталось 2 дня / 5 дней / 11 дней».
@@ -336,7 +326,6 @@ nyRender();trackEvent('hub_ny_toggle',{on:nyOn?1:0});
 })}
 nyRender();
 })();
-
 (function vkCompliance(){
 try{
 if(PLAT!=='vk')return;
@@ -349,13 +338,11 @@ var og=document.querySelector('meta[property="og:description"]');
 if(og)og.setAttribute('content','Мини-игры ВКонтакте: выбирай, играй и делись рекордами с друзьями.');
 }catch(e){}
 })();
-
 function trackEvent(name,params){
 try{params=params||{};params.platform=PLAT;params.transport_type='beacon';if(GA_DEBUG)params.debug_mode=true;
 if(typeof gtag==='function')gtag('event',name,params)}catch(e){}
 }
 (function(){try{if(!sessionStorage.getItem('hub_session_tracked')){sessionStorage.setItem('hub_session_tracked','1');trackEvent('hub_open',{source:PLAT,ver:HUB_VER,ny_days:nyDays()})}}catch(e){}})();
-
 const SORT_KEY='hub_sort_stats',HALF_LIFE_DAYS=30,NEW_BOOST=40,NEW_HALF_LIFE_DAYS=1.5,NEW_WINDOW_DAYS=7;
 var MANIFEST_ADDED={},CURATOR_ORDER=null;
 function loadSortStats(){try{return JSON.parse(localStorage.getItem(SORT_KEY))||{}}catch(e){return{}}}
@@ -375,7 +362,6 @@ items.sort(function(a,b){if(b.score!==a.score)return b.score-a.score;return a.or
 items.forEach(function(it){list.appendChild(it.el)});
 }
 (function(){try{if(new URL(location.href).searchParams.get('sort')==='reset')localStorage.removeItem(SORT_KEY)}catch(e){}})();
-
 function applyMeta(games){
 if(!games)return;
 GAMES_COUNT=Object.keys(games).length;
@@ -396,7 +382,6 @@ MANIFEST_ADDED={};
 Object.keys(games).forEach(function(id){var t=new Date(games[id].addedAt||0).getTime();if(isFinite(t)&&t>0)MANIFEST_ADDED[id]=t});
 applySmartSort();
 }
-
 function cmpVer(a,b){
 var x=String(a||'0').split('.'),y=String(b||'0').split('.');
 for(var i=0;i<Math.max(x.length,y.length);i++){
@@ -459,7 +444,6 @@ u.searchParams.set('cb',Date.now());
 u.searchParams.delete('game');
 location.replace(u.toString());
 }
-
 function openGame(url,gameName){
 try{bumpGameStat(String(url).replace(/^\.\//,'').replace(/\/$/,''))}catch(e){}
 try{Platform.haptic('light')}catch(e){}
@@ -483,19 +467,17 @@ if(GA_DEBUG)p.debug_mode=true;
 try{if(typeof gtag==='function'){gtag('event','hub_game_click',p);setTimeout(go,320);return}}catch(e){}
 go();
 }
-
 (function prefetchTop(){
 if(IS_FILE)return;
 try{
 if(navigator.connection&&navigator.connection.saveData)return;
 setTimeout(function(){
-['chess','seabattle','durak','poker','tetris','tictactoe','findpair','spider','dungeon','pyramid'].forEach(function(g){
+['chess','seabattle','durak','poker','tetris','tictactoe','findpair','spider','dungeon','pyramid','hellgate'].forEach(function(g){
 var l=document.createElement('link');l.rel='prefetch';l.href='./'+g+'/';document.head.appendChild(l);
 });
 },1500);
 }catch(e){}
 })();
-
 const GAME_MAP={
 'trend_catch':'./trend-catch/','trend':'./trend-catch/','trend-catch':'./trend-catch/',
 'lights_out':'./lights-out/','lights':'./lights-out/','lights-out':'./lights-out/',
@@ -508,26 +490,24 @@ const GAME_MAP={
 'spider':'./spider/','паук':'./spider/','spider_solitaire':'./spider/',
 'dungeon':'./dungeon/','подземелье':'./dungeon/','dungeon_sweeper':'./dungeon/',
 'pyramid':'./pyramid/','пирамида':'./pyramid/','pyramid_solitaire':'./pyramid/',
+'hellgate':'./hellgate/','hellgate93':'./hellgate/','хеллгейт':'./hellgate/','адские врата':'./hellgate/',
 'seabattle':'./seabattle/','mahjong':'./mahjong/',
 'tetris':'./tetris/','tetris_classic':'./tetris/',
 'pyatnashki':'./pyatnashki/','15':'./pyatnashki/','fifteen':'./pyatnashki/',
 'tictactoe':'./tictactoe/','xo':'./tictactoe/','крестики':'./tictactoe/','крестикинолики':'./tictactoe/',
 'findpair':'./findpair/','pairs':'./findpair/','pair':'./findpair/','найди пару':'./findpair/','память':'./findpair/','мемори':'./findpair/'
 };
-
 [['trendCatchBtn','trend-catch'],['lightsOutBtn','lights-out'],['arkanoidBtn','arkanoid'],['dominoBtn','domino'],
 ['shooterBtn','shooter'],['fruitSamuraiBtn','fruit-samurai'],['chessBtn','chess'],['durakBtn','durak'],
 ['pokerBtn','poker'],['nardyBtn','nardy'],['shashkiBtn','shashki'],['minesBtn','minesweeper'],
 ['crystalsBtn','crystals'],['solitaireBtn','solitaire'],['seabattleBtn','seabattle'],['mahjongBtn','mahjong'],
 ['tetrisBtn','tetris'],['pyatnashkiBtn','pyatnashki'],['tictactoeBtn','tictactoe'],['findpairBtn','findpair'],
-['spiderBtn','spider'],['dungeonBtn','dungeon'],['pyramidBtn','pyramid']].forEach(function(p){
+['spiderBtn','spider'],['dungeonBtn','dungeon'],['pyramidBtn','pyramid'],['hellgateBtn','hellgate']].forEach(function(p){
 var el=document.getElementById(p[0]);
 if(el)el.addEventListener('click',function(){openGame('./'+p[1]+'/',p[1])});
 });
-
 document.getElementById('hubVer').innerHTML='hub v'+HUB_VER+' · <span class="plat">'+PLAT+'</span>';
 document.getElementById('setVerNote').textContent='hub v'+HUB_VER+' · '+PLAT;
-
 (function(){
 const ov=document.getElementById('dlOverlay'),s1=document.getElementById('dlScreen1'),s2=document.getElementById('dlScreen2'),s2Title=document.getElementById('dlScreen2Title');
 let dlAction=null;
@@ -576,14 +556,12 @@ document.getElementById('dlWinMirror').addEventListener('click',function(){actOn
 document.getElementById('dlAndDirect').addEventListener('click',function(){actOn(APK_URL,'android','direct')});
 document.getElementById('dlAndMirror').addEventListener('click',function(){actOn(APK_MIRROR,'android','mirror')});
 })();
-
 (function handleDeepLink(){
 try{
 const g=(new URL(location.href).searchParams.get('game')||'').toLowerCase();
 if(g&&GAME_MAP[g])setTimeout(function(){trackEvent('hub_deeplink',{game:g});openGame(GAME_MAP[g],g)},150);
 }catch(e){}
 })();
-
 applySmartSort();
 try{if(window.GAMES_META){META_HUB=window.GAMES_META.hub||'';applyMeta(window.GAMES_META.games)}}catch(e){}
 updInfo();
@@ -591,7 +569,6 @@ refreshFromServer(false).then(function(){
 if(UPD_AVAILABLE)try{Platform.toast('Доступна v'+SRV_HUB+' — ⚙️ → Обновление')}catch(e){}
 });
 </script>
-
 <script>
 /* Снег + пасхалка «Дед Мороз с лопатой» (спрайты jpg/dm1…dm6.png, 256×256).
    Дед Мороз вдвое меньше и вдвое медленнее; снег вылетает ИЗ ЛОПАТЫ на
@@ -604,13 +581,11 @@ var reduced=false,coarse=false,saveData=false;
 try{reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
 try{coarse=!!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches)||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')}catch(e){}
 try{saveData=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
-
 var SKEY='hub_snow_set',ss={on:true,count:0,drift:true};
 try{ss=Object.assign(ss,JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){}
 function saveSS(){try{localStorage.setItem(SKEY,JSON.stringify(ss))}catch(e){}}
 function autoCount(){return reduced?34:(saveData?70:(coarse?150:220))}
 function wantCount(){var n=+ss.count||0;return n>=20?Math.min(320,n):autoCount()}
-
 var SWIRL=145,DRAGX=.22,DRAGY=.12,SUCK=28,INFL=4.5,MAXSP=520,BURST=95;
 var W=0,H=0,dpr=1,R=150,R2=R*R;
 var flakes=[],trail=[],raf=null,last=0,t=0,blank=false,lastP=null,touchLive=false;
@@ -630,7 +605,6 @@ im.onerror=function(){};
 im.src='jpg/dm'+i+'.png';
 })();
 })();
-
 function rnd(a,b){return a+Math.random()*(b-a)}
 function clamp(v,a,b){return v<a?a:(v>b?b:v)}
 function make(above){
@@ -679,7 +653,6 @@ f.vx+=dx/d*BURST*w;f.vy+=dy/d*BURST*w;
 lastP={x:x,y:y,t:performance.now()};
 }
 function ovOpen(){return !!((dlov&&dlov.classList.contains('show'))||(setov&&setov.classList.contains('show')))}
-
 var AC2=null;
 function ac(){if(!AC2){try{AC2=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC2&&AC2.resume)AC2.resume();return AC2}
 function bells(){
@@ -710,7 +683,6 @@ var f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=900;
 var g=a.createGain();g.gain.value=.06;
 n.connect(f);f.connect(g);g.connect(a.destination);n.start();
 }
-
 var egg={n:0,t:0},stroke={on:false,hit:false,x0:0,max:0},hov={in:false,x0:0,dir:0,armed:true};
 var EGG_WIN=3500,EGG_DIST=100;
 function bandOK(y,isTouch){var d=H-y;return isTouch?(d>=8&&d<=170):(d>=35&&d<=120)}
@@ -891,7 +863,6 @@ ctx.beginPath();ctx.arc(p.x,p.y,rr,0,6.2832);ctx.fill();
 }
 ctx.restore();
 }
-
 function drawDrift(box){
 var any=false,i;
 for(i=0;i<NB;i++)if(drift[i]>.25){any=true;break}
@@ -912,7 +883,6 @@ g.addColorStop(1,'rgba(184,211,246,.66)');
 ctx.fillStyle=g;ctx.fill();
 ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1;ctx.stroke();
 }
-
 function loop(now){
 raf=requestAnimationFrame(loop);
 var dt=Math.min(.05,(now-last)/1000);last=now;
@@ -997,9 +967,7 @@ q.onerror=function(){};q.src='jpg/snow'+k+'.png';
 };
 im.onerror=function(){};im.src='jpg/snow1.png';
 })();
-
 resize();applyOn();
-
 window.addEventListener('pointermove',function(e){
 if(touchLive||e.pointerType==='touch')return;
 feed(e.clientX,e.clientY);
@@ -1043,7 +1011,6 @@ window.addEventListener('orientationchange',function(){relayout();setTimeout(rel
 document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});
 window.addEventListener('pagehide',stop);
 window.addEventListener('blur',function(){lastP=null;touchLive=false;hov.in=false;hov.armed=true;stroke.on=false});
-
 var setBtn=document.getElementById('hubSetBtn'),setClose=document.getElementById('hubSetClose');
 var chk=document.getElementById('snowOnChk'),num=document.getElementById('snowNum'),numV=document.getElementById('snowNumV');
 var dchk=document.getElementById('snowDriftChk'),clr=document.getElementById('snowResetDrift'),sortBtn=document.getElementById('sortResetBtn');
