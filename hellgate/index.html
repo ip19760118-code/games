@@ -254,7 +254,7 @@ body.land #rotate{display:none!important}
 <div id="toast"></div>
 <script>
 'use strict';
-var VER='1.7';
+var VER='1.8';
 function platName(){try{return (window.Platform&&Platform.name)||'web'}catch(e){return'web'}}
 function trackEvent(n,p){p=p||{};try{p.platform=platName();if(typeof gtag==='function')gtag('event',n,p)}catch(e){}}
 function goToHub(){try{if(G){G.autosave();A.stopMusic()}}catch(e){}try{exitFS()}catch(e){}try{Platform.haptic('light')}catch(e){}
@@ -609,8 +609,6 @@ part:function(t,k){var key='pt_'+t+'_'+k;if(this.cache[key])return this.cache[ke
 if(k!=='head'&&k!=='body'&&this.cache['pt_'+t+'_limb'])return this.cache['pt_'+t+'_limb'];
 var s=this,tx=this.tex(this.fromID(partSynth(CREATURE[t],k,function(w,h){return s.cv(w,h)})),isTouch?1:2);
 tx.magFilter=THREE.LinearFilter;this.cache[key]=tx;return tx},
-/* Материал части: PNG с альфой обязательно transparent+alphaTest, иначе
-   прозрачные пиксели рисуются чёрным (те самые чёрные квадраты). */
 limbMat:function(t,k){var tx=this.part(t,k),key=t+'|'+k+'|'+tx.uuid;
 if(this.mat[key])return this.mat[key];
 var m=new THREE.MeshLambertMaterial({map:tx,transparent:true,alphaTest:.35,depthWrite:true,side:THREE.FrontSide});
@@ -702,8 +700,6 @@ t.userData={noKey:false};this.put(e,t);return true},
 installDirect:function(e,im){var t=new THREE.Texture(im);t.needsUpdate=true;t.magFilter=THREE.NearestFilter;
 t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.userData={noKey:false};this.put(e,t);return true},
 installBB:function(e,im){if(!e.bb||!this.bb[e.bb])return false;this.bb[e.bb][e.bbKey]=im;this.have.add(e.slot);this.mips.delete(im);return true},
-/* Части монстров идут ТОЛЬКО в текстуры мешей — никаких 2D-билбордов seg,
-   которые на file:// не рисовались и туловище исчезало. */
 installWith:function(e,im){
 if(e.kind==='2d'||e.kind==='dom'){this.cache[e.slot]=im;this.have.add(e.slot);this.mips.delete(im);
 if(e.slot.slice(0,5)==='blood'){var ts=['r','g','o'];for(var i=0;i<3;i++)delete this.cache['bt'+e.slot.slice(5)+ts[i]]}return true}
@@ -773,8 +769,9 @@ function headSway(anim,t,ph,rate){var r=rate||1,tt=t*r,p=ph||0,w=anim==='walk'?M
 return{rot:anim==='walk'?w*.075+Math.sin(tt*4+p)*.022:Math.sin(tt*1.6+p)*.03,
 dy:anim==='walk'?Math.abs(w)*.035:Math.sin(tt*2+p)*.013,dx:anim==='walk'?w*.018:Math.sin(tt*1.1+p)*.006,
 sc:1+(anim==='walk'?Math.abs(w)*.03:Math.sin(tt*2.2+p)*.016)}}
-/* Части всегда видимые меши с PNG-текстурой (transparent+alphaTest).
-   Никаких скрытых мешей и 2D-проекций — одинаково на ПК, Android и в браузере. */
+/* Части — только видимые меши с PNG-текстурой (transparent+alphaTest).
+   Декоративные кубы-манжеты, пирамиды-когти и шипы удалены: кисти и когти
+   уже нарисованы в самих PNG, лишняя геометрия давала кубы на плечах и руках. */
 function buildCreature(type,q,bb){var C=CREATURE[type],M=metrics(type),root=new THREE.Group(),headSprites=[],
 vm=new THREE.MeshLambertMaterial({vertexColors:true}),own=[vm],i;
 var MM={},ks=['body','arm_r','arm_l','leg_r','leg_l'];
@@ -789,18 +786,14 @@ for(i=0;i<2;i++)(function(g,kd,s){
 if(q===0)mkV('mb'+type+'leg'+s,function(){var b=new MB();b.box(0,-M.legLen/2,0,legW,M.legLen,legD,C.cloth);return b},g);
 else mkB(legW,M.legLen,legD,MM[kd],g,0,-M.legLen/2,0)})(legs[i][0],legs[i][1],legs[i][2]);
 var spine=new THREE.Group();hips.add(spine);var tY=M.huge?M.torsoH/2+.02:.28;
-if(q===0)mkV('mb'+type+'torso',function(){var b=new MB();b.box(0,tY,0,M.torsoW,M.torsoH,M.torsoD,C.cloth);
-if(M.huge)for(var k=0;k<6;k++)b.pyr((k-2.5)*M.torsoW/6,tY+M.torsoH/2,-.1,.14,.26,C.accent);return b},spine);
+if(q===0)mkV('mb'+type+'torso',function(){var b=new MB();b.box(0,tY,0,M.torsoW,M.torsoH,M.torsoD,C.cloth);return b},spine);
 else mkB(M.torsoW,M.torsoH,M.torsoD,MM.body,spine,0,tY,0);
 var armL=new THREE.Group(),armR=new THREE.Group();
 armL.position.set(-M.armX,M.armY,0);armR.position.set(M.armX,M.armY,0);spine.add(armL,armR);
 var armW=M.huge?.3:.13*C.bulk,armD=M.huge?.32:.15,arms=[[armL,'arm_l',-1],[armR,'arm_r',1]];
 for(i=0;i<2;i++)(function(g,kd,s){
 if(q===0)mkV('mb'+type+'arm'+s,function(){var b=new MB();b.box(0,-M.armLen/2,0,armW,M.armLen,armD,C.skin);return b},g);
-else mkB(armW,M.armLen,armD,MM[kd],g,0,-M.armLen/2,0);
-if(q>=2)mkV('mb'+type+'claw'+s,function(){var b=new MB(),hy=-M.armLen-.04;
-if(C.claws){b.pyr(0,hy,.05,.12,.18,C.accent);b.pyr(.06,hy+.02,.09,.07,.14,C.accent)}else b.box(0,hy,.03,.13,.13,.15,C.skin);
-b.box(0,-.02,0,armW*1.5,.13,armW*1.5,C.accent);return b},g)})(arms[i][0],arms[i][1],arms[i][2]);
+else mkB(armW,M.armLen,armD,MM[kd],g,0,-M.armLen/2,0)})(arms[i][0],arms[i][1],arms[i][2]);
 if(C.rifle)mkV('mb'+type+'rifle',function(){var b=new MB();b.box(0,-.55,.24,.06,.06,.52,[.15,.16,.18]);return b},armR);
 if(C.heads>1)mkV('mb'+type+'necks',function(){var b=new MB();[-1,1].forEach(function(s){b.box(s*HEAD_SEP*.78,.5,-.01,.13,.24,.13,C.skin)});return b},spine);
 var head=new THREE.Group();head.position.y=M.huge?M.torsoH+.2:.6;spine.add(head);
@@ -811,7 +804,6 @@ b.box(hxx,.12,0,.26*hs,.28*hs,.24*hs,C.skin);b.box(hxx-.08,.14,.16,.06,.06,.02,C
 else{var hm=spriteMat(Tex.part(type,'head'),{alphaTest:.4});own.push(hm);
 var hsp=new THREE.Sprite(hm);hsp.scale.set(bs,bs,1);hsp.position.set(hx,by,0);
 hsp.userData={by:by,bx:hx,ph:ph,rate:rate,bs:bs};head.add(hsp);headSprites.push(hsp)}}
-if(q>=2&&C.spikes&&!M.huge)mkV('mb'+type+'spikes',function(){var b=new MB();for(var i2=0;i2<4;i2++)b.pyr(0,.1+i2*.12,-.16,.07,.16,C.accent);return b},spine);
 root.scale.setScalar(EDEF[type].scale/1.75);
 return{root:root,hips:hips,spine:spine,head:head,armL:armL,armR:armR,legL:legL,legR:legR,headSprites:headSprites,parts:[],mat:vm,own:own,C:C,q:q,hipsY:M.hips,M:M}}
 function poseCreature(r,anim,t){var w=anim==='walk'?Math.sin(t*8):0,hy=r.hipsY;
@@ -1600,8 +1592,6 @@ A.setCap(QP[this.quality].voices);
 this.bindInput();this.bindUI();this.bindMobile();this.bindAssets();this.resize();
 this.loadLevelScene(0);this.applyPNG();this.updateMenuUI();this.applyBtnScale();this.checkOrientation();applyTouch();
 var s=this;this.last=performance.now();requestAnimationFrame(function(t){s.loop(t)})}
-/* Сброс WebGL-контекста (белое полотно на Android): бой встаёт на паузу,
-   ресурсы пересобираются; если драйвер не восстановил сам — новый canvas. */
 Game.prototype.bindGL=function(cv){var s=this;this.glBound=cv;
 cv.addEventListener('webglcontextlost',function(e){e.preventDefault();s.onCtxLost()},false);
 cv.addEventListener('webglcontextrestored',function(){s.onCtxRestored()},false);
