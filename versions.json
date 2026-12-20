@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T11:26:56.595Z",
+ "generatedAt": "2026-12-20T11:50:30.246Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.72",
@@ -1190,8 +1190,8 @@
    "files": [
     {
      "path": "hellgate/index.html",
-     "sha256": "2163ed82853a9938ae763a96364eefd9a216b86b28df6bee25482dc29d89a909",
-     "size": 237457
+     "sha256": "aa9c57bf43c649c3985de12301eda42965a946e1a4c358443027e2d251bd4439",
+     "size": 241268
     },
     {
      "path": "hellgate/png/ammo_bullets.png",
