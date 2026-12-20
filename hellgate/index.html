@@ -221,7 +221,7 @@ body.land #rotate{display:none!important}
 <div id="toast"></div>
 <script>
 'use strict';
-const VER='1.3';
+const VER='1.4';
 function platName(){try{return (window.Platform&&Platform.name)||'web'}catch(e){return'web'}}
 function trackEvent(n,p){p=p||{};try{p.platform=platName();if(typeof gtag==='function')gtag('event',n,p)}catch(e){}}
 function goToHub(){try{if(G){G.autosave();A.stopMusic()}}catch(e){}try{exitFS()}catch(e){}
@@ -292,8 +292,16 @@ const Q=()=>QP[G?G.quality:store.get('quality',2)];
 const buzz=ms=>{if(!haptics)return;try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}
 try{Platform.haptic(Array.isArray(ms)?'warning':(ms>=24?'success':'light'))}catch(e){}};
 const applyTouch=()=>{document.body.classList.toggle('touch',touchMode);const b=$('touchTop');if(b){b.classList.toggle('sel',touchMode);b.textContent=touchMode?'🎮 ВКЛ':'🎮'}};
-const loadImg=src=>new Promise(res=>{const im=new Image();let done=false,to=0;const fin=v=>{if(done)return;done=true;clearTimeout(to);res(v)};
+const loadImgRaw=src=>new Promise(res=>{const im=new Image();let done=false,to=0;const fin=v=>{if(done)return;done=true;clearTimeout(to);res(v)};
 im.onload=()=>fin(im.naturalWidth?im:null);im.onerror=()=>fin(null);to=setTimeout(()=>fin(null),3000);im.src=src});
+var __imgQ=[],__imgA=0,__IMG_MAX=6;
+function __imgRun(){while(__imgA<__IMG_MAX&&__imgQ.length){var j=__imgQ.shift();__imgA++;
+(function(j){var p;try{p=loadImgRaw(j.src)}catch(e){p=Promise.resolve(null)}
+p.then(function(v){__imgA--;j.res(v);__imgRun()},function(){__imgA--;j.res(null);__imgRun()})})(j)}}
+const loadImg=function(src){return new Promise(function(res){__imgQ.push({src:src,res:res});__imgRun()})};
+function rafTick(){return new Promise(function(r){var d=false,f=function(){if(!d){d=true;r()}};
+try{requestAnimationFrame(f)}catch(e){}setTimeout(f,40)})}
+
 const readFile=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>res(null);r.readAsDataURL(f)});
 const NOOP=function(){};
 function applyKey(mat,map,fade){const need=!!(map&&map.userData&&map.userData.noKey);
@@ -668,7 +676,7 @@ cx.putImageData(id,0,0)},
 canvasOK(im){try{const cv=this.cv(2,2),c=this.ctx(cv,true);c.drawImage(im,0,0,2,2);c.getImageData(0,0,1,1);return true}catch(e){return false}},
 glOK(im){try{const cv=document.createElement('canvas'),gl=cv.getContext('webgl');if(!gl)return false;
 const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
-const err=gl.getError();gl.deleteTexture(t);const lx=gl.getExtension('WEBGL_lose_context');if(lx)lx.loseContext();return err===0}catch(e){return false}},
+const err=gl.getError();gl.deleteTexture(t);return err===0}catch(e){return false}},
 detect(im){this.mode=this.canvasOK(im)?'canvas':this.glOK(im)?'gl':'billboard'},
 put(e,t){this.cache[e.slot]=t;this.have.add(e.slot)},
 installCanvas(e,im){const w=e.w||im.width,h=e.h||im.height,cv=this.cv(w,h),cx=this.ctx(cv,true);cx.drawImage(im,0,0,w,h);
@@ -707,9 +715,9 @@ async prep(cfg,types,q,gunW,prog){const P=QP[q];this.S=P.surf;
 const keys=[cfg.wallA,cfg.wallB,cfg.floor,'door'];if(cfg.ceil)keys.push(cfg.ceil);
 const partList=[];if(P.seg>0)for(const t of types){if(t==='M')continue;for(const kd of PART_KINDS)partList.push([t,kd])}
 const total=keys.length+partList.length+4;let done=0;
-const step=async label=>{done++;prog&&prog(done/total,label);await tick()};
+const step=async label=>{done++;prog&&prog(done/total,label);await rafTick()};
 for(const k of keys){this.wallMaps(k);await step('текстуры: '+k)}
-for(const[t,kd]of partList){this.part(t,kd);if(done%7===0)await step('спрайты: '+ENAME[t]);else done++}
+for(const[t,kd]of partList){this.part(t,kd);if(done%3===0)await step('спрайты: '+ENAME[t]);else done++}
 if(types.indexOf('M')>=0&&!this.bb.body.M)this.meat();
 await step('мясо');
 for(const s of['idle','fire','reload'])this.gun(gunW,s);
@@ -2346,26 +2354,47 @@ function grain(){const cv=document.createElement('canvas');cv.width=cv.height=64
 const c=cv.getContext('2d'),id=c.createImageData(64,64),d=id.data;
 for(let i=0;i<d.length;i+=4){const v=200+Math.random()*55|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.random()*90|0}
 c.putImageData(id,0,0);$('grain').style.backgroundImage='url('+cv.toDataURL()+')'}
+var __booted=false,__booting=false,__bootTries=0,__bootGen=0,__wd=0;
+function __loadMsg(t){var e=$('loadSub');if(e)e.textContent=t}
+function __loadErr(msg){var L=$('load');if(!L)return;
+L.innerHTML='ОШИБКА ЗАГРУЗКИ<small>'+String(msg).slice(0,150)+'</small><button class="btn primary" id="bootRetry" type="button" style="margin-top:14px">↻ ПОВТОРИТЬ (LOW)</button>';
+var b=$('bootRetry');if(b)b.onclick=function(){if(__booting)return;__bootTries=0;boot()}}
+function __wdArm(){clearTimeout(__wd);__wd=setTimeout(function(){if(__booted)return;
+__fail('подготовка заняла слишком много времени')},12000)}
+function __fail(msg){if(__booted)return;__booting=false;__bootTries++;
+try{store.set('quality',0)}catch(e){}
+if(__bootTries<=2){__loadMsg('сбой: '+msg+' · повтор на LOW…');setTimeout(function(){if(!__booted&&!__booting)boot()},600);return}
+__loadErr(msg)}
 async function boot(){
-if(!window.THREE){$('load').innerHTML='НЕТ ДВИЖКА<small>положите three.min.js в games/js/ — запусти tools\\hellgate-offline.js</small>';return}
+if(__booted||__booting)return;__booting=true;var my=++__bootGen;
+var L=$('load');if(L){L.classList.remove('hidden');L.innerHTML='ЗАГРУЗКА…<div id="loadBar"><div id="loadFill"></div></div><small id="loadSub">подготовка</small>'}
+__wdArm();
+try{
+if(!window.THREE)throw new Error('THREE.js не загружен');
 grain();
-const q=store.get('quality',2);Tex.S=QP[q].surf;
-const prog=(f,l)=>{$('loadFill').style.width=Math.round(f*100)+'%';$('loadSub').textContent=l};
-try{await Tex.loadPNG(false)}catch(e){}
+var q=store.get('quality',isTouch?1:2);Tex.S=QP[q].surf;
+var prog=function(f,l){if(my!==__bootGen)return;var e=$('loadFill');if(e)e.style.width=Math.round(f*100)+'%';__loadMsg(l)};
+try{await Promise.race([Tex.loadPNG(false),new Promise(function(r){setTimeout(r,6000})])}catch(e){}
+if(my!==__bootGen)return;
 await Tex.prep(LEVELS[0],Object.keys(LEVELS[0].mix),q,0,prog);
-G=new Game();$('load').classList.add('hidden');
-G.toast('PNG: '+Tex.pngFound+'/'+Tex.pngTotal+' • режим '+(Tex.mode||'auto'))}
-/* Офлайн: локальный движок из пака; сеть — только последний резерв. */
+if(my!==__bootGen)return;
+G=new Game();__booted=true;__booting=false;clearTimeout(__wd);
+if(L)L.classList.add('hidden');
+G.toast('PNG: '+Tex.pngFound+'/'+Tex.pngTotal+' • режим '+(Tex.mode||'auto'));
+}catch(e){if(my!==__bootGen)return;__booting=false;
+var m=(e&&e.message)||String(e);window.__ERR='boot: '+m;__fail(m)}}
+document.addEventListener('visibilitychange',function(){if(document.hidden||__booted||__booting)return;
+if($('load')&&!$('load').classList.contains('hidden')){__bootTries=0;boot()}});
 (function(){
 if(window.THREE){boot();return}
 var urls=['../js/three.min.js','js/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://unpkg.com/three@0.128.0/build/three.min.js'],i=0;
 (function next(){
-if(i>=urls.length){$('load').innerHTML='НЕТ ДВИЖКА<small>three.min.js отсутствует в games/js/ — запусти tools\\hellgate-offline.js</small>';return}
+if(i>=urls.length){__loadErr('three.min.js отсутствует в games/js/');return}
 var u=urls[i++];
 if(/^https?:/.test(u)&&(location.protocol==='file:'||navigator.onLine===false))return next();
-var s=document.createElement('script');s.src=u;
-s.onload=function(){window.THREE?boot():next()};
-s.onerror=next;document.head.appendChild(s)})();
+var sc=document.createElement('script');sc.src=u;
+sc.onload=function(){window.THREE?boot():next()};
+sc.onerror=next;document.head.appendChild(sc)})();
 })();
 </script>
 </body>
