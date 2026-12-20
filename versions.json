@@ -1,18 +1,23 @@
 {
- "generatedAt": "2026-12-15T12:52:32.390Z",
+ "generatedAt": "2026-12-20T09:31:28.280Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
-  "version": "3.71",
+  "version": "3.72",
   "files": [
    {
     "path": "index.html",
-    "sha256": "6b5404f90f573ceaf7c482c1a72db38e490e997c17f7f43468f3acca525230b3",
-    "size": 71630
+    "sha256": "11064af2635c31ceb7a766dd2b7d23ba9614582f69ecdd5a25292fcf92b35301",
+    "size": 72022
    },
    {
     "path": "js/platform.js",
     "sha256": "823d6c6a405a3b8913cbb82782de4e4853d4b23605ad0f12b344674244b88834",
     "size": 23516
+   },
+   {
+    "path": "js/three.min.js",
+    "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+    "size": 603445
    },
    {
     "path": "js/snd.js",
@@ -95,9 +100,14 @@
     "size": 17753
    },
    {
+    "path": "fonts/anton.woff2",
+    "sha256": "82cc85bd416dc825c05b4264a8a58e189e528fed8a05fbd471b5493e010d623b",
+    "size": 8680
+   },
+   {
     "path": "games-meta.js",
-    "sha256": "7972fc701d297e41bd34834632d6d9719f1b0fd8c9b1f82b691587eae2e1f920",
-    "size": 1654
+    "sha256": "93a39063e8909048fd826aafc1859af95a720200ec398fa518496b0811259f34",
+    "size": 1721
    }
   ]
  },
@@ -1170,6 +1180,323 @@
      "path": "pyramid/index.html",
      "sha256": "28b0ec2aa9d24d15b8148a1f42cef4201e23330447465d3f8b5eccf2692d9ef1",
      "size": 101469
+    }
+   ]
+  },
+  "hellgate": {
+   "version": "1.1",
+   "online": false,
+   "addedAt": "2026-12-20",
+   "files": [
+    {
+     "path": "hellgate/index.html",
+     "sha256": "7949aba4505f1e6a2eb024cb2f02a4a3cac2ed0f21d59097b94b174f4dc3ee1b",
+     "size": 231811
+    },
+    {
+     "path": "hellgate/png/ammo_bullets.png",
+     "sha256": "fff47352802c1800f889fac221c93a3704628cd28e5ef9719526ef949be51482",
+     "size": 5808
+    },
+    {
+     "path": "hellgate/png/ammo_cells.png",
+     "sha256": "b68a9c41460c411b281b18ea9c9d68f3055b30fd4c75908cefb81f5cb4259daf",
+     "size": 8586
+    },
+    {
+     "path": "hellgate/png/ammo_orb.png",
+     "sha256": "8ce6d6e41fc966dce8fbed5a9d5eac73071c1b052c53b007dadd74a7adc9c404",
+     "size": 8808
+    },
+    {
+     "path": "hellgate/png/ammo_rockets.png",
+     "sha256": "dc228e59022650902a4705bf81be0ecd3506e340350ed2d1eb1344836b1c0455",
+     "size": 6276
+    },
+    {
+     "path": "hellgate/png/ammo_shells.png",
+     "sha256": "405c5a70964d63706897eecaa2d0a94aa7004cefd6bc851a0ef57da864d2f17e",
+     "size": 7646
+    },
+    {
+     "path": "hellgate/png/blood_01.png",
+     "sha256": "07a93f9e5e68936cb086d4d4d9be26c85bf0098f300ada856fbe16aba461b5d1",
+     "size": 13540
+    },
+    {
+     "path": "hellgate/png/blood_02.png",
+     "sha256": "8e4a8845796f9d96749274a11c9d6d626018ead5f7465a71c27034b6641580f3",
+     "size": 30379
+    },
+    {
+     "path": "hellgate/png/blood_03.png",
+     "sha256": "a23433bc9dc9e55edbfe2eb92b69d4a2bef532e96c368694e9ab25f3ef1a5547",
+     "size": 25665
+    },
+    {
+     "path": "hellgate/png/blood_04.png",
+     "sha256": "89196b6b4c17e0398dab6251a99fde5561e4b93989918b86219be7f17970e9c4",
+     "size": 19072
+    },
+    {
+     "path": "hellgate/png/blood_05.png",
+     "sha256": "d36123ced0c707a54f247076f8d9fe2ea85a5d3a0c90f719ce30bfaf2e0e3559",
+     "size": 16980
+    },
+    {
+     "path": "hellgate/png/crosshair.png",
+     "sha256": "25924f429eb02d55f14e890218e0fb0271924a329b353d63818ae20190629db5",
+     "size": 1894
+    },
+    {
+     "path": "hellgate/png/decor_barrel.png",
+     "sha256": "48887516556fabb9ed2e3f953024f5d0c397ebaff061b546b9bc8893ffb0a668",
+     "size": 9070
+    },
+    {
+     "path": "hellgate/png/decor_barrel_glow.png",
+     "sha256": "b54d13804e08a879c31f931bc6d6547920957fdd1b2fa6fcba1f9691fb28c969",
+     "size": 6219
+    },
+    {
+     "path": "hellgate/png/decor_torch.png",
+     "sha256": "f5857af782929ca053af9dc17a3d7d266251d02028c1a5bfd4d09e61d98915fe",
+     "size": 2978
+    },
+    {
+     "path": "hellgate/png/gun_bfg_idle.png",
+     "sha256": "711a0f667df0503913db2d44e5b3beed8213dfc7c291739b18fa4436152ac8c6",
+     "size": 163692
+    },
+    {
+     "path": "hellgate/png/gun_chaingun_idle.png",
+     "sha256": "964c588a0db72c0eac1274b5c74b30ce941969e38debd27c959346e6d1badc08",
+     "size": 89000
+    },
+    {
+     "path": "hellgate/png/gun_pistol_idle.png",
+     "sha256": "3aa0f013128e586a010e0fefc6f5d96fbdc62254bd02d9053699b88914a6c6ea",
+     "size": 109030
+    },
+    {
+     "path": "hellgate/png/gun_plasma_idle.png",
+     "sha256": "3e381bc016783931fe7f78636ccce561cd9ab7bbb39c8505795d425ad3331b32",
+     "size": 176675
+    },
+    {
+     "path": "hellgate/png/gun_rocket_idle.png",
+     "sha256": "b1a30285a6b095314efcc5207baadb92fb41eeabdb638ea2edeec5f974737c32",
+     "size": 104771
+    },
+    {
+     "path": "hellgate/png/gun_shotgun_idle.png",
+     "sha256": "8dc9ff1af6d8fbec346e9651c3145c02c0732596cb5a1b06b6c253495749acda",
+     "size": 138755
+    },
+    {
+     "path": "hellgate/png/hud_face.png",
+     "sha256": "eb671ecebd5b815725bc8a0b04eb87de0a53b64b4ce6312b5a28eef32065cce1",
+     "size": 32162
+    },
+    {
+     "path": "hellgate/png/item_armor.png",
+     "sha256": "53919f8107597c4bc4288dd2eff930da49939fe8f903a40c8b333a0f42270ded",
+     "size": 8583
+    },
+    {
+     "path": "hellgate/png/item_medkit.png",
+     "sha256": "f066deabb3c5104aaaed4191ec0ae8425e80e98495005a1fdc1327390bbc8e7c",
+     "size": 5350
+    },
+    {
+     "path": "hellgate/png/muzzle_flash.png",
+     "sha256": "1d382fbc8373319ee9044e2114ed76969d3afa8d23deeb729cf3f6978c8bcad5",
+     "size": 28378
+    },
+    {
+     "path": "hellgate/png/part_baron_arm_l.png",
+     "sha256": "0134da6fc613113e647ed02f53e63bcdaea2c9ba17f6ca06d631a59a3198106f",
+     "size": 28437
+    },
+    {
+     "path": "hellgate/png/part_baron_arm_r.png",
+     "sha256": "d26d2d879abfbb4665457f2d12e19851f8f11a8bc562c6e414f3b54223550cff",
+     "size": 27133
+    },
+    {
+     "path": "hellgate/png/part_baron_body.png",
+     "sha256": "737e9015e7652c39efd315bac57399eda2f7fefc9cfb2bdc4c86c7d3869d5ed9",
+     "size": 11705
+    },
+    {
+     "path": "hellgate/png/part_baron_head.png",
+     "sha256": "e07efad6f40eb619055d3999bb7187bdd9e7c18e5822a47c27e6a8f86266d7a9",
+     "size": 9531
+    },
+    {
+     "path": "hellgate/png/part_baron_leg_l.png",
+     "sha256": "941d00a8516842b651dc0308a6bc1ac1383c9f75af499da803b1fde572694f52",
+     "size": 28803
+    },
+    {
+     "path": "hellgate/png/part_baron_leg_r.png",
+     "sha256": "4c65ad80320c0b7c1b73c61bbfd0c7f92d1e463a2dc0109e84d090e9be609220",
+     "size": 28994
+    },
+    {
+     "path": "hellgate/png/part_boss_arm_l.png",
+     "sha256": "75257de76577b8486542256b1846b348c7503926113d41ea61c4b47b934960e1",
+     "size": 39443
+    },
+    {
+     "path": "hellgate/png/part_boss_arm_r.png",
+     "sha256": "6966f164f4565eb20c99f8b7ac5e9d5fcca2b8f7f41ed72c34ce44abc7a75084",
+     "size": 39677
+    },
+    {
+     "path": "hellgate/png/part_boss_body.png",
+     "sha256": "d6f12305347b797aae03199a1af48dd205844caa37222b50cad9e88a78348670",
+     "size": 39547
+    },
+    {
+     "path": "hellgate/png/part_boss_head.png",
+     "sha256": "846f08f519b84d41237517768caebb6c0b3937f2eb549aca514404decf80c65b",
+     "size": 29287
+    },
+    {
+     "path": "hellgate/png/part_boss_leg_l.png",
+     "sha256": "05079c1323329f654858cb1f55ace779d7346f9a11b1fae973286e90c955b12f",
+     "size": 30126
+    },
+    {
+     "path": "hellgate/png/part_boss_leg_r.png",
+     "sha256": "fde40f6dc455108f339fd5e4682c706a06e0157f1aa89ec6bec8910d48b563e7",
+     "size": 30564
+    },
+    {
+     "path": "hellgate/png/part_imp_arm_l.png",
+     "sha256": "499370de9123bc5d51c3a5c5537126831f828508d9dd727384b644d372c27e54",
+     "size": 20669
+    },
+    {
+     "path": "hellgate/png/part_imp_arm_r.png",
+     "sha256": "d8fb911a2b272c42429bbde4eb8695c6d323f0d7c5f44d40ccfd49bbc90bcb97",
+     "size": 20723
+    },
+    {
+     "path": "hellgate/png/part_imp_body.png",
+     "sha256": "fb51b28a43f71cc2165105b3a9ebc44c8115379a43a1dc8bdb9a38eccdfe5c20",
+     "size": 10395
+    },
+    {
+     "path": "hellgate/png/part_imp_head.png",
+     "sha256": "dacee2c7a4f943fa4790077a8469820802be391c4f36691a8ce6bae66e641d11",
+     "size": 8086
+    },
+    {
+     "path": "hellgate/png/part_imp_leg_l.png",
+     "sha256": "a7a629065fe0a6a3ad760ab6e2bdcf7e89ff921205d60f6244cae66e4c2c2ba6",
+     "size": 24203
+    },
+    {
+     "path": "hellgate/png/part_imp_leg_r.png",
+     "sha256": "a328090e46ee394c92ea00abdb4ebe3e19c88b8d25bb16bf1742e8013bdededf",
+     "size": 24322
+    },
+    {
+     "path": "hellgate/png/part_meatball_body.png",
+     "sha256": "5c3a4575690fe9376c6f0d5cc9951eed67a51229433ebba9b22fb36a7a4e41fb",
+     "size": 23763
+    },
+    {
+     "path": "hellgate/png/part_twin_arm_l.png",
+     "sha256": "2585d810375285c4d743a125bf970da271ff9ff617a85a42ea636e7e37c0c42d",
+     "size": 23360
+    },
+    {
+     "path": "hellgate/png/part_twin_arm_r.png",
+     "sha256": "58dd3a2cdbea1b56ece67580dc14c36dff8f999632a9dc48c09942ceb8b45be2",
+     "size": 23539
+    },
+    {
+     "path": "hellgate/png/part_twin_body.png",
+     "sha256": "4dbab52204201790bbacfc54acb5a89353093e85a7d75fd7fb8b0e38425ced53",
+     "size": 11402
+    },
+    {
+     "path": "hellgate/png/part_twin_head.png",
+     "sha256": "93d9a8c985d47b1f6991c9caa61f7d39ad9e7053d843e9629650cbca23f4c527",
+     "size": 8028
+    },
+    {
+     "path": "hellgate/png/part_twin_leg_l.png",
+     "sha256": "19021a2eaaa0d23587cf4eb7ef03fee01cc0efa8a4cc6e88a294c880917e0746",
+     "size": 24870
+    },
+    {
+     "path": "hellgate/png/part_twin_leg_r.png",
+     "sha256": "4b0d0a3dba7330b13aab07ccfd4f9aa393ff17f57f76f6168f35cdd9b90ce8bd",
+     "size": 24807
+    },
+    {
+     "path": "hellgate/png/part_zombie_arm_l.png",
+     "sha256": "77dc253897022b3b1d1e2eb882c3edfafdb545876ad2009f90422f431b0f2d07",
+     "size": 25526
+    },
+    {
+     "path": "hellgate/png/part_zombie_arm_r.png",
+     "sha256": "85e48ea5ab15f81dc645e37da6c12dd7b3e5375e8598b5b3efd4928c17cd76bf",
+     "size": 25685
+    },
+    {
+     "path": "hellgate/png/part_zombie_body.png",
+     "sha256": "1936eac76d7f3817c01220d79ad04e81ebee86a69b9be3ec91298de62c74a99b",
+     "size": 10658
+    },
+    {
+     "path": "hellgate/png/part_zombie_head.png",
+     "sha256": "56a282a98fbdc356a487da613539f28f8d810cd46fac5de78552552196407cab",
+     "size": 7282
+    },
+    {
+     "path": "hellgate/png/part_zombie_leg_l.png",
+     "sha256": "58e2a6e334b0c55a10f46ec8ebda59ce61401a8623cce84394ce499620e2f082",
+     "size": 30659
+    },
+    {
+     "path": "hellgate/png/part_zombie_leg_r.png",
+     "sha256": "316665dae92c6ed45842770af1bf7cbae6d2f239e653053edee83fd04d28ded4",
+     "size": 30811
+    },
+    {
+     "path": "hellgate/png/part_zombie_limb.png",
+     "sha256": "40317dd065ed72cada98252a08cd75c37691341720c1b707fdc85bd6ac216a20",
+     "size": 11747
+    },
+    {
+     "path": "hellgate/png/pickup_bfg.png",
+     "sha256": "3fb9a521e3c2f06697d6138d55e01e066d541cbdcb3fc5937ebdd5a8819f0285",
+     "size": 16198
+    },
+    {
+     "path": "hellgate/png/pickup_chaingun.png",
+     "sha256": "c1bd1c98ae34baa7898f2dbef848b2cb0817cad7d796fedd7437e0e1ced55763",
+     "size": 8424
+    },
+    {
+     "path": "hellgate/png/pickup_plasma.png",
+     "sha256": "dee3369b2043ba0be35fb18869464cf6dc892862fab786e266385c3481ebae25",
+     "size": 13471
+    },
+    {
+     "path": "hellgate/png/pickup_rocket.png",
+     "sha256": "3d33d05e55fdec6ac68fd08374e693cc9244d7cf1d688e55dd9bed28ff515e34",
+     "size": 12171
+    },
+    {
+     "path": "hellgate/png/pickup_shotgun.png",
+     "sha256": "1e51b40c535a93a5e627a64c138c44ac10395bac1f4280ee706ef87495af97b5",
+     "size": 4914
     }
    ]
   }
