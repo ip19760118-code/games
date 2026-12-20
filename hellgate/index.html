@@ -222,7 +222,7 @@ body.land #rotate{display:none!important}
 <div class="setrow"><span>ПОДПИСИ</span><div class="qsel"><span class="qbtn" id="lblTgl">ВКЛ</span><span class="qbtn" id="hpTgl">HP-КОЛЬЦА ВКЛ</span></div></div>
 <div class="setrow"><span>КРОВЬ / ВИБРО</span><div class="qsel"><span class="qbtn" id="bloodTgl">ВКЛ</span><span class="qbtn" id="haptTgl">ВКЛ</span></div></div>
 <div class="setrow"><span>СПРАЙТЫ</span><div class="qsel"><span class="qbtn" id="sprReload">↻ ОБНОВИТЬ</span><span class="qbtn" id="sprDeep">🔍 ПОИСК</span></div></div>
-<div class="note">Спрайты берутся из папки png/. Без файлов рисуются процедурно.</div>
+<div class="note">Спрайты берутся из папки png/ с альфа-каналом. Без файлов рисуются процедурно.</div>
 </div>
 <button class="btn" id="btnAch">🏆 ДОСТИЖЕНИЯ</button><div id="achPanel" class="hidden"></div>
 <button class="btn" id="btnCtrl">⌨ УПРАВЛЕНИЕ</button>
@@ -251,7 +251,7 @@ body.land #rotate{display:none!important}
 <div id="toast"></div>
 <script>
 'use strict';
-var VER='1.5';
+var VER='1.6';
 function platName(){try{return (window.Platform&&Platform.name)||'web'}catch(e){return'web'}}
 function trackEvent(n,p){p=p||{};try{p.platform=platName();if(typeof gtag==='function')gtag('event',n,p)}catch(e){}}
 function goToHub(){try{if(G){G.autosave();A.stopMusic()}}catch(e){}try{exitFS()}catch(e){}try{Platform.haptic('light')}catch(e){}
@@ -691,11 +691,16 @@ var t=this.tex(cv,1);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.generateMipmaps
 installDirect:function(e,im){var t=new THREE.Texture(im);t.needsUpdate=true;t.magFilter=THREE.NearestFilter;
 t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.userData={noKey:!!e.bg};this.put(e,t);return true},
 installBB:function(e,im){if(!e.bb)return false;this.bb[e.bb][e.bbKey]=im;this.have.add(e.slot);this.mips.delete(im);return true},
-installWith:function(e,im){if(e.kind==='2d'||e.kind==='dom'){this.cache[e.slot]=im;this.have.add(e.slot);this.mips.delete(im);
+/* ИСПРАВЛЕНО: исходный PNG с альфой кладётся в bb ВСЕГДА, а не только в режиме
+   billboard. Иначе на file:// (tainted canvas → режим gl) bb пуст, imgFor()=null,
+   боксы не скрываются и рисуются процедурные кубы с чёрными боковыми гранями. */
+installWith:function(e,im){
+if(e.kind==='2d'||e.kind==='dom'){this.cache[e.slot]=im;this.have.add(e.slot);this.mips.delete(im);
 if(e.slot.slice(0,5)==='blood'){var ts=['r','g','o'];for(var i=0;i<3;i++)delete this.cache['bt'+e.slot.slice(5)+ts[i]]}return true}
+if(e.bb)this.installBB(e,im);
 if(this.mode==='canvas')return this.installCanvas(e,im);
 if(this.mode==='gl')return this.installDirect(e,im);
-return this.installBB(e,im)},
+return true},
 cands:function(e,deep){var stem=e.file.replace(/\.(png|jpg)$/,''),out=['png/'+e.file],s=this;
 if(deep){var strip=stem.replace(/^(item|ammo|pickup|decor|part|gun|face|blood)_?/,''),al=ALIAS[stem]||[];
 if(strip!==stem)out.push('png/'+strip+'.png');for(var i=0;i<al.length;i++)out.push('png/'+al[i]+'.png');out.push('PNG/'+e.file)}
@@ -784,7 +789,7 @@ for(i=0;i<2;i++)(function(g,kd,s){
 if(q===0)mkV('mb'+type+'arm'+s,function(){var b=new MB();b.box(0,-M.armLen/2,0,armW,M.armLen,armD,C.skin);return b},g);
 else reg(mkB(armW,M.armLen,armD,MM[kd],g,0,-M.armLen/2,0),armW,M.armLen,kd)})(arms[i][0],arms[i][1],arms[i][2]);
 if(C.rifle&&q>=1&&!imgFor('arm_r'))mkV('mb'+type+'rifle',function(){var b=new MB();b.box(0,-.55,.24,.06,.06,.52,[.15,.16,.18]);return b},armR);
-if(C.heads>1&&q>=1)mkV('mb'+type+'necks',function(){var b=new MB();[-1,1].forEach(function(s){b.box(s*HEAD_SEP*.78,.5,-.01,.13,.24,.13,C.skin)});return b},spine);
+if(C.heads>1&&q>=1&&!imgFor('head'))mkV('mb'+type+'necks',function(){var b=new MB();[-1,1].forEach(function(s){b.box(s*HEAD_SEP*.78,.5,-.01,.13,.24,.13,C.skin)});return b},spine);
 var head=new THREE.Group();head.position.y=M.huge?M.torsoH+.2:.6;spine.add(head);
 for(var hi=0;hi<C.heads;hi++){var second=C.heads>1&&hi>0,hx=C.heads>1?(second?HEAD_SEP:-HEAD_SEP):0,
 bs=M.headS*(second?.9:1),rate=second?1.13:1,ph=second?2.3:0,by=.1-(second?.035:0);
@@ -2468,6 +2473,13 @@ try{store.set('quality',0)}catch(e){}
 if(__bootTries<=2){__loadMsg('сбой: '+msg+' · повтор на LOW…');
 setTimeout(function(){if(!__booted&&!__booting)boot()},700);return}
 __loadErr(msg)}
+/* После обновления спуск продолжается сам: уровень, очки, жизни и арсенал
+   берутся из сохранения. Меню остаётся доступным через паузу. */
+function __autoResume(){
+var sv=store.get('save',null);
+if(!sv||typeof sv.level!=='number'||!(sv.lives>0))return;
+G.continueGame().then(function(){
+if(G&&G.level)G.toast('Продолжаем с уровня '+(G.level.idx+1)+' • '+G.level.cfg.code)})}
 function boot(){if(__booted||__booting)return Promise.resolve();
 __booting=true;var my=++__bootGen,L=$('load');
 if(L){L.classList.remove('hidden');L.innerHTML='ЗАГРУЗКА…<div id="loadBar"><div id="loadFill"></div></div><small id="loadSub">подготовка</small>'}
@@ -2483,7 +2495,8 @@ return Tex.prep(LEVELS[0],Object.keys(LEVELS[0].mix),q,0,prog)})
 .then(function(){if(my!==__bootGen)return;
 G=new Game();__booted=true;__booting=false;clearTimeout(__wd);
 var l=$('load');if(l)l.classList.add('hidden');
-G.toast('PNG: '+Tex.pngFound+'/'+Tex.pngTotal+' • режим '+(Tex.mode||'auto'))})
+G.toast('PNG: '+Tex.pngFound+'/'+Tex.pngTotal+' • режим '+(Tex.mode||'auto'));
+__autoResume()})
 .catch(function(e){if(my!==__bootGen)return;__booting=false;
 var m=(e&&e.message)||String(e);window.__ERR='boot: '+m;__fail(m)})}
 document.addEventListener('visibilitychange',function(){if(document.hidden||__booted||__booting)return;
