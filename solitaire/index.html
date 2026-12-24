@@ -177,7 +177,7 @@ body.zen .table{border-radius:10px}
 </div>
 <div class="actions"><button class="btn" id="newBtn">🔄 Новая</button><button class="btn" id="hintBtn">💡 Подсказка (5)</button><button class="btn" id="undoBtn">↩️ Отмена</button><button class="btn" id="autoBtn" style="display:none">⚡ Автодоводка</button><button class="btn" id="giveBtn">🏳️ Сдаться</button></div>
 <div class="actions"><button class="btn" id="shareLinkBtn">📤 Скинуть ссылку на игру</button></div>
-<div class="ver" id="verTag">v2.28</div>
+<div class="ver" id="verTag">v2.29</div>
 </div>
 <div class="dealchip" id="dealChip">🃏 Раздача… <span>тап по полю — пропустить</span></div>
 <canvas id="fx" class="fxlayer"></canvas>
@@ -201,15 +201,15 @@ body.zen .table{border-radius:10px}
 <div class="stat-row"><span>Лучшее время</span><b id="stTime">—</b></div>
 <div class="stat-row"><span>Лучший счёт</span><b id="stScore">—</b></div>
 <div class="btns"><button class="btn danger" id="stReset">🗑 Сбросить статистику</button><button class="btn primary" id="setClose">Готово</button></div>
-<div class="note"><b>Как считается статистика:</b> победа — все 4 дома собраны; поражение — 💀 тупик (нет полезных ходов), «🏳️ Сдаться» или брошенная партия («🔄 Новая» / выход в хаб после первого хода). Каждая партия учитывается ровно один раз; «↩️ Отмена» из тупика возвращает партию в игру и снимает поражение.<br><br>Подсказки: 5 / 3 / 1 на партию. «Помощь при разборе»: каждый ход / через ход / через два хода / без помощи. Рубашки: свои картинки клади в img/back1.png … img/back5.png (PNG/WEBP, ~300×420); под загруженной картинкой — чистый слегка жёлтый лист, без файлов работает цветной узор.<br><b>🃏 Раздача:</b> карты вылетают из колоды по одной, стопка колоды убывает на глазах, последняя карта колонны переворачивается. Тап по полю или любая кнопка — мгновенно дораздать. Скорость и отключение — выше.<br><b>📱 Полный экран:</b> в браузере на телефоне при повороте горизонтально прячется панель браузера, при возврате вертикально — возвращается. В приложениях ПК и Android управляет сама оболочка.<br><b>Размеры по платформам:</b> Android/телефон — без изменений; <b>приложение ПК — карты на 15% меньше</b> и ряд гарантированно влезает в поле; смартфон горизонтально — режим поля (карты +15%, узкие промежутки, только доска).<br>🔊 в шапке глушит весь звук сразу.</div>
+<div class="note"><b>Как считается статистика:</b> победа — все 4 дома собраны; поражение — 💀 тупик (нет полезных ходов), «🏳️ Сдаться» или брошенная партия («🔄 Новая» / выход в хаб после первого хода). Каждая партия учитывается ровно один раз; «↩️ Отмена» из тупика возвращает партию в игру и снимает поражение.<br><br>Подсказки: 5 / 3 / 1 на партию. «Помощь при разборе»: каждый ход / через ход / через два хода / без помощи. Рубашки: свои картинки клади в img/back1.png … img/back5.png (PNG/WEBP, ~300×420); под загруженной картинкой — чистый слегка жёлтый лист, без файлов работает цветной узор.<br><b>🃏 Раздача:</b> карты вылетают из колоды по одной, стопка колоды убывает, последняя карта колонны переворачивается. Звук раздачи — только шорох карт, без пиканья. Тап по полю или любая кнопка — мгновенно дораздать. Скорость и отключение — выше.<br><b>📱 Полный экран:</b> в браузере на телефоне при повороте горизонтально прячется панель браузера, при возврате вертикально — возвращается. В приложениях ПК и Android управляет сама оболочка.<br><b>Размеры по платформам:</b> Android/телефон вертикально — без изменений; <b>приложение ПК — карты на 15 % меньше</b> и ряд гарантированно влезает в поле; <b>смартфон горизонтально</b> — режим поля: карты ещё на 10 % крупнее, промежутки прежние, только доска.<br>🔊 в шапке глушит весь звук сразу.</div>
 </div></div>
 <div class="overlay" id="confirmOverlay"><div class="cardbox"><h2 id="cfTitle">❓ Подтверждение</h2><div class="note" id="cfMsg" style="text-align:center;font-size:13px;opacity:.85"></div><div class="btns"><button class="btn" id="cfNo">Отмена</button><button class="btn primary" id="cfYes">Да</button></div></div></div>
 <div class="overlay" id="endOverlay"><div class="endStack"><div class="skeleBar" id="skeleBar"></div><div class="cardbox"><h2 id="endTitle"></h2><div class="note" id="endSub" style="text-align:center"></div><div class="btns" id="endBtns"></div></div></div></div>
 <div class="overlay" id="rulesOverlay"><div class="cardbox"><h2>📖 Правила</h2>
-<div class="note">• Цель — собрать 4 дома по мастям от туза до короля.<br>• В колоннах кладём по убыванию, чередуя цвета; на пустую колонну — только король.<br>• Из колоды берём по 1 или 3 карты; пустая колода перезаряжается сбросом (на «Сложном» — 1 раз).<br>• Управление: тяни карту/стопку целиком; неверный бросок вернёт её; ИЛИ тап = выбрать, тап = ход.<br>• 🃏 <b>Раздача:</b> в новой партии карты вылетают из колоды по одной на свои места, стопка колоды убывает, последняя карта колонны переворачивается лицом. Тап по полю или любая кнопка пропускает анимацию. Отключение и три скорости — в ⚙️.<br>• 📱 <b>Полный экран:</b> в браузере на телефоне горизонтальный поворот прячет панель браузера, вертикальный — возвращает. Отключается в ⚙️.<br>• 💡 Подсказки: Новичок 5, Среднее 3, Сложное 1.<br>• 😵 Когда полезных ходов не останется (и цикл колоды исчерпан) — партия сразу считается проигранной и попадает в статистику; «↩️ Отмена хода» возвращает её в игру и снимает поражение.<br>• 🏳️ «Сдаться» и брошенная партия («🔄 Новая» или выход в хаб после первого хода) — тоже поражение в статистике.<br>• 🎆 <b>Победа:</b> салют с хлопками поверх окна + фанфары; идёт до новой партии или выхода в меню.<br>• 💀 <b>Проигрыш:</b> на окне финала танцуют три объёмных скелетика под грустную мелодию; средний — шаман с маской и посохом. Победная и проигрышная музыка никогда не звучат вместе.<br>• 🧩 Расклады решаемые; помощь настраивается в ⚙️ (вплоть до полного отключения).<br>• 🎨 Скины поля и рубашки карт выбираются в ⚙️; финальные эффекты отключаются там же.<br>• ⚡ Автодоводка появится, когда колода и сброс пусты и все карты открыты.<br>• 🖥 <b>Приложение ПК</b>: карты уменьшены на 15%, все 7 колонок и ряд домов помещаются внутри сукна без выхода за края.<br>• 📱 <b>Смартфон горизонтально</b> — режим поля: кнопки скрываются сами, карты чуть крупнее, промежутки узкие; вертикально размеры прежние. На ПК режим поля включается кнопкой ⛶.<br>• В мессенджере кнопка «Назад» закрывает окна и возвращает в хаб.</div>
+<div class="note">• Цель — собрать 4 дома по мастям от туза до короля.<br>• В колоннах кладём по убыванию, чередуя цвета; на пустую колонну — только король.<br>• Из колоды берём по 1 или 3 карты; пустая колода перезаряжается сбросом (на «Сложном» — 1 раз).<br>• Управление: тяни карту/стопку целиком; неверный бросок вернёт её; ИЛИ тап = выбрать, тап = ход.<br>• 🃏 <b>Раздача:</b> в новой партии карты вылетают из колоды по одной на свои места, стопка колоды убывает, последняя карта колонны переворачивается лицом. Слышен только шорох карт — без пиканья. Тап по полю или любая кнопка пропускает анимацию. Отключение и три скорости — в ⚙️.<br>• 📱 <b>Полный экран:</b> в браузере на телефоне горизонтальный поворот прячет панель браузера, вертикальный — возвращает. Отключается в ⚙️.<br>• 💡 Подсказки: Новичок 5, Среднее 3, Сложное 1.<br>• 😵 Когда полезных ходов не останется (и цикл колоды исчерпан) — партия сразу считается проигранной и попадает в статистику; «↩️ Отмена хода» возвращает её в игру и снимает поражение.<br>• 🏳️ «Сдаться» и брошенная партия («🔄 Новая» или выход в хаб после первого хода) — тоже поражение в статистике.<br>• 🎆 <b>Победа:</b> салют с хлопками поверх окна + фанфары; идёт до новой партии или выхода в меню.<br>• 💀 <b>Проигрыш:</b> на окне финала танцуют три объёмных скелетика под грустную мелодию; средний — шаман с маской и посохом. Победная и проигрышная музыка никогда не звучат вместе.<br>• 🧩 Расклады решаемые; помощь настраивается в ⚙️ (вплоть до полного отключения).<br>• 🎨 Скины поля и рубашки карт выбираются в ⚙️; финальные эффекты отключаются там же.<br>• ⚡ Автодоводка появится, когда колода и сброс пусты и все карты открыты.<br>• 🖥 <b>Приложение ПК</b>: карты уменьшены на 15 %, все 7 колонок и ряд домов помещаются внутри сукна без выхода за края.<br>• 📱 <b>Смартфон горизонтально</b> — режим поля: кнопки скрываются сами, карты ещё на 10 % крупнее, промежутки остаются прежними; вертикально размеры прежние. На ПК режим поля включается кнопкой ⛶.<br>• В мессенджере кнопка «Назад» закрывает окна и возвращает в хаб.</div>
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
 <script>
-var VER='2.28';
+var VER='2.29';
 var SUITS=['♠','♥','♦','♣'];
 var DIFFS={easy:{draw:1,redeal:9999,hints:5,name:'Новичок'},medium:{draw:3,redeal:9999,hints:3,name:'Среднее'},hard:{draw:3,redeal:1,hints:1,name:'Сложное'}};
 var zen=false;
@@ -307,7 +307,9 @@ function ensureAudio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudi
 function tone(f0,f1,d,tp,v){if(!AC||set.mute)return;var o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=tp;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(MASTER);o.start(n);o.stop(n+d);}
 function noise(d,v,f){if(!AC||set.mute)return;var n=AC.createBufferSource(),b=AC.createBuffer(1,Math.max(1,AC.sampleRate*d|0),AC.sampleRate),a=b.getChannelData(0);for(var i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/(AC.sampleRate*d*.4));n.buffer=b;var bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;var g=AC.createGain();g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);n.connect(bp);bp.connect(g);g.connect(MASTER);n.start();}
 function sDraw(){noise(.06,.18,2200);}
+/* v2.29: раздача звучит только шорохом — тонов (пиканья) в ней нет */
 function sDeal(){noise(.045,.11,2600);}
+function sDealFlip(){noise(.05,.085,1700);}
 function sPlace(){tone(420,300,.07,'triangle',.14);}
 function sFlip(){tone(700,900,.06,'square',.1);}
 function sInvalid(){tone(150,90,.12,'sawtooth',.12);Platform.haptic('error');}
@@ -331,7 +333,7 @@ var toastTimer=null;
 function toast(t){var el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el);}el.textContent=t;el.classList.add('show');if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},2500);}
 (function(){for(var b=1;b<=5;b++){(function(n){var im=new Image();im.onload=function(){document.body.classList.add('bk'+n+'ok');};im.onerror=function(){};im.src='img/back'+n+'.png';})(b);}})();
 /* ---------- салют победы на canvas ---------- */
-var FXC=['#7cffc4','#33d6ff','#ffd166','#ff6b9d','#bf00ff','#ff9500','#ffffff','#8affd8'];
+var FXC=['#7cffc4','#33d6ff','#ffd166','#ff6b9d','#bf00ff','#ff9500','#ffffff','#ff3b5c'];
 var fxCv=null,fxCtx=null,fxRaf=null,fxOn=false,fxParts=[],fxRockets=[],fxFlashes=[],fxLast=0,fxNext=0;
 function fxResize(){if(!fxCv||!fxCtx)return;var d=Math.min(2,window.devicePixelRatio||1);fxCv.width=Math.floor(innerWidth*d);fxCv.height=Math.floor(innerHeight*d);fxCtx.setTransform(d,0,0,d,0,0);}
 function fxStart(){
@@ -593,13 +595,16 @@ function layout(){
  var baseCw=Math.max(34,Math.min(110,Math.floor((basis-6*6)/7)));
  var gap,vgap;
  if(tight){
+  /* v2.29: промежутки считаем от прежнего размера, карты затем +10 % */
   var fitT=Math.floor((availW-6*2)/7);
-  cw=Math.max(34,Math.min(Math.round(baseCw*1.15),fitT,126));
-  ch=Math.round(cw*1.4);
-  var spareOld=Math.floor((availW-7*cw)/6);
+  var cw0=Math.max(34,Math.min(Math.round(baseCw*1.15),fitT,126));
+  var spareOld=Math.floor((availW-7*cw0)/6);
   var gapOld=Math.max(6,Math.min(44,spareOld));
   gap=Math.max(2,Math.round(gapOld/4));
   vgap=Math.max(2,Math.round(gapOld*0.2));
+  var fitG=Math.floor((availW-6*gap)/7);
+  cw=Math.max(34,Math.min(Math.round(cw0*1.10),fitG,140));
+  ch=Math.round(cw*1.4);
  }else if(mobile){
   cw=baseCw;ch=Math.round(cw*1.4);
   var spareM=Math.floor((availW-7*cw)/6);
@@ -693,7 +698,7 @@ function dealLand(s){
  var pile=document.querySelector('.pile[data-pile="t'+s.c+'"]');
  if(!pile)return;
  renderPile(pile,'t'+s.c);
- if(s.up){var el=pile.querySelector('.card[data-index="'+s.i+'"]');if(el){el.classList.add('dealin');sFlip();}}
+ if(s.up){var el=pile.querySelector('.card[data-index="'+s.i+'"]');if(el){el.classList.add('dealin');sDealFlip();}}
 }
 function dealMaybeDone(){if(DEAL.on&&DEAL.k>=DEAL.seq.length&&DEAL.pending<=0)dealDone();}
 function dealDone(){
