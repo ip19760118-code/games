@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T15:02:33.083Z",
+ "generatedAt": "2026-12-24T15:17:00.089Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.72",
@@ -106,7 +106,7 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "2a9f084f154158f2b604803920cbc3345e7fcfbdf3458139488f6b77b6de08f2",
+    "sha256": "0efe65c3fd680fbf3cf8784ae34584c33e0750c3d0d1be70eb80b6406fe76a06",
     "size": 1722
    }
   ]
@@ -455,7 +455,7 @@
    ]
   },
   "solitaire": {
-   "version": "2.27",
+   "version": "2.28",
    "online": false,
    "addedAt": "2026-10-01",
    "files": [
@@ -486,8 +486,8 @@
     },
     {
      "path": "solitaire/index.html",
-     "sha256": "5c061a3c9de94ffabe4d02e01dc960998867561342c27bd8520340c7b688935a",
-     "size": 94187
+     "sha256": "f39caf5432736b8801d331b8a5be0e8ec478ac95c5cd0c9f6e61e34e0da02b3e",
+     "size": 97975
     }
    ]
   },
