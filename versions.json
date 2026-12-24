@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T14:02:35.478Z",
+ "generatedAt": "2026-12-24T12:20:20.104Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.72",
@@ -106,7 +106,7 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "0d839903dd0bf13eef210d90cd3b12db68799e149c1bf2504b1c0a1dd67795a9",
+    "sha256": "e725b218143efbb3353000e41699ac43db1d8e8fa4da8bdf1fe71b8a25284348",
     "size": 1721
    }
   ]
@@ -1184,14 +1184,14 @@
    ]
   },
   "hellgate": {
-   "version": "1.8",
+   "version": "1.9",
    "online": false,
    "addedAt": "2026-12-20",
    "files": [
     {
      "path": "hellgate/index.html",
-     "sha256": "9d4318f1cbdfde7e82e993d3c03d2031942d74f3326aa7488dc0741fe81cfd0c",
-     "size": 243064
+     "sha256": "98bd8d755597869f9201ed48dc3bbb161969ca52634e020ca091ba7558be917e",
+     "size": 260930
     },
     {
      "path": "hellgate/png/ammo_bullets.png",
