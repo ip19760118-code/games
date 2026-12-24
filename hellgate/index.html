@@ -84,6 +84,8 @@ h1.title{font-family:var(--disp);font-size:clamp(44px,9vw,92px);letter-spacing:6
 .btn.share{border-color:#4a3a1a;background:linear-gradient(180deg,#2e2410,#1a1408);color:var(--amber)}
 .btn.lab{border-color:#4a2a6a;background:linear-gradient(180deg,#2a1440,#170a24);color:var(--mag)}
 .btn.lab:hover{border-color:var(--mag);color:#ffc8ec}
+.btn.help{border-color:#2a5a3a;background:linear-gradient(180deg,#12301c,#0a1a10);color:var(--toxic)}
+.btn.help:hover{border-color:var(--toxic);color:#c8ffb0}
 .verTag{font-family:Consolas,monospace;font-size:11px;letter-spacing:1.5px;color:var(--steel);text-align:center;margin-top:10px}.verTag b{color:var(--amber)}
 .diffs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 .diff{cursor:pointer;border:2px solid #3a2014;background:rgba(0,0,0,.3);padding:9px 7px;text-align:center}
@@ -109,6 +111,15 @@ input[type=range]{width:170px;accent-color:var(--ember);touch-action:pan-x}
 #lvlStrip{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:10px}
 .lvlChip{font-family:Consolas,monospace;font-size:10px;padding:3px 6px;border:1px solid #3a2014;background:rgba(0,0,0,.3);color:var(--steel)}
 .lvlChip.done{border-color:var(--toxic);color:var(--toxic)}.lvlChip.cur{border-color:var(--amber);color:var(--amber);background:rgba(255,179,0,.12)}.lvlChip.two{border-color:var(--cyan);color:var(--cyan)}
+.helpSec{font-family:var(--disp);font-size:14px;letter-spacing:3px;color:var(--ember);margin:16px 0 7px;padding-bottom:5px;border-bottom:1px dashed #4a2a1a}
+.helpP{font-size:13px;line-height:1.6;color:var(--bone);margin-bottom:7px}
+.helpP b{color:var(--amber)}.helpP i{color:var(--cyan);font-style:normal}
+.helpL{list-style:none;margin:0 0 8px}
+.helpL li{font-size:12.5px;line-height:1.55;color:var(--bone);padding-left:18px;position:relative;margin-bottom:4px}
+.helpL li::before{content:'▸';position:absolute;left:2px;color:var(--ember)}
+.helpL li b{color:var(--amber)}
+.helpK{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:12.5px;margin-bottom:8px}
+.helpK span{color:var(--steel)}.helpK b{font-family:Consolas,monospace;color:var(--amber);text-align:right}
 #intro{position:fixed;inset:0;z-index:45;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#050202;opacity:0;transition:opacity .5s}
 #intro.show{opacity:1}#introCode{font-family:var(--disp);font-size:clamp(40px,8vw,80px);letter-spacing:10px;color:var(--blood)}
 #introName{font-family:var(--disp);font-size:clamp(18px,3vw,30px);letter-spacing:6px;margin-top:8px}
@@ -167,6 +178,9 @@ body.labmove #joyBase{pointer-events:auto}
 .lpModes button{flex:1;cursor:pointer;font-family:var(--disp);font-size:12px;padding:8px 4px;border-radius:9px;border:1px solid #5a2a1a;background:#1a0e0b;color:var(--steel)}
 .lpModes button.on{border-color:var(--toxic);color:#0d0605;background:linear-gradient(180deg,#9dff6a,#3faa1c)}
 .lpNote{font-size:10.5px;line-height:1.45;color:#c8a8d8;margin-bottom:8px}
+.lpDeskNote{display:none}
+#labPanel.desk .lpMob{display:none}
+#labPanel.desk .lpDeskNote{display:block}
 .lpRow{display:flex;align-items:center;gap:7px;margin:6px 0;font-size:11px}
 .lpRow label{flex:0 0 92px;color:var(--steel);letter-spacing:.4px}
 .lpRow input[type=range]{flex:1;width:auto;min-width:0}
@@ -227,17 +241,18 @@ body.land #rotate{display:none!important}
 <div id="labPanel" class="hidden">
 <div class="lpHead"><b>ПАНЕЛЬ УПРАВЛЕНИЯ</b><button id="lpToggle" type="button">◀</button></div>
 <div class="lpBody">
-<div class="lpModes"><button id="lpMove" class="on" type="button">✋ Двигать</button><button id="lpPlay" type="button">🎮 Играть</button></div>
-<div class="lpNote">Тяни кнопки прямо по экрану. Манекен бессмертен — стреляй сколько угодно.</div>
+<div class="lpModes lpMob"><button id="lpMove" class="on" type="button">✋ Двигать</button><button id="lpPlay" type="button">🎮 Играть</button></div>
+<div class="lpNote lpMob">Тяни кнопки прямо по экрану. Манекен бессмертен — стреляй сколько угодно.</div>
+<div class="lpNote lpDeskNote">Версия для ПК: сенсорные кнопки не используются, поэтому их настройка скрыта. Доступны мини-карта, поворот камеры и прицел. Мышь — обзор, ЛКМ — огонь.</div>
 <div class="lpRow"><label>Поворот</label><input type="range" id="lpSens" min="30" max="250" value="100"><b id="lpSensV">1.00</b></div>
-<div class="lpRow"><label>Все кнопки</label><input type="range" id="lpAll" min="60" max="170" value="100"><b id="lpAllV">100%</b></div>
-<div class="lpSep">РАЗМЕРЫ КНОПОК</div>
-<div class="lpRow"><label>Джойстик</label><input type="range" class="lpS" data-k="joy" min="60" max="180" value="100"><b>100%</b></div>
-<div class="lpRow"><label>Огонь</label><input type="range" class="lpS" data-k="fire" min="60" max="180" value="100"><b>100%</b></div>
-<div class="lpRow"><label>Перезарядка</label><input type="range" class="lpS" data-k="reload" min="60" max="180" value="100"><b>100%</b></div>
-<div class="lpRow"><label>Карта</label><input type="range" class="lpS" data-k="map" min="60" max="180" value="100"><b>100%</b></div>
-<div class="lpRow"><label>Пауза</label><input type="range" class="lpS" data-k="pause" min="60" max="180" value="100"><b>100%</b></div>
-<div class="lpRow"><label>Оружие 1–6</label><input type="range" class="lpS" data-k="weaps" min="60" max="180" value="100"><b>100%</b></div>
+<div class="lpRow lpMob"><label>Все кнопки</label><input type="range" id="lpAll" min="60" max="170" value="100"><b id="lpAllV">100%</b></div>
+<div class="lpSep">РАЗМЕРЫ</div>
+<div class="lpRow lpMob"><label>Джойстик</label><input type="range" class="lpS" data-k="joy" min="60" max="180" value="100"><b>100%</b></div>
+<div class="lpRow lpMob"><label>Огонь</label><input type="range" class="lpS" data-k="fire" min="60" max="180" value="100"><b>100%</b></div>
+<div class="lpRow lpMob"><label>Перезарядка</label><input type="range" class="lpS" data-k="reload" min="60" max="180" value="100"><b>100%</b></div>
+<div class="lpRow lpMob"><label>Карта</label><input type="range" class="lpS" data-k="map" min="60" max="180" value="100"><b>100%</b></div>
+<div class="lpRow lpMob"><label>Пауза</label><input type="range" class="lpS" data-k="pause" min="60" max="180" value="100"><b>100%</b></div>
+<div class="lpRow lpMob"><label>Оружие 1–6</label><input type="range" class="lpS" data-k="weaps" min="60" max="180" value="100"><b>100%</b></div>
 <div class="lpRow"><label>Мини-карта</label><input type="range" class="lpS" data-k="mm" min="60" max="180" value="100"><b>100%</b></div>
 <div class="lpSep">ПРИЦЕЛ</div>
 <div class="lpChs"><button data-ch="0" type="button">Крест</button><button data-ch="1" type="button">Точка</button><button data-ch="2" type="button">Скобки</button></div>
@@ -252,6 +267,81 @@ body.land #rotate{display:none!important}
 <div id="intro"><div id="introCode"></div><div id="introName"></div><div id="introSub"></div></div>
 <div id="elev"><div id="elevLines"></div><div id="elevTxt"></div><div id="elevSub">ЛИФТ • СПУСК</div></div>
 <div id="rotate"><div class="ic">📱</div><div class="t">ПОВЕРНИТЕ УСТРОЙСТВО</div><div class="note">Игра рассчитана на горизонтальный экран</div><button class="btn hub" id="rotHub" type="button">⌂ В МЕНЮ ИГР</button></div>
+<div id="help" class="ov hidden"><div class="panel" style="text-align:left;max-width:min(94vw,720px)">
+<div class="bigT" style="color:var(--amber);font-size:clamp(26px,5vw,42px)">КАК ИГРАТЬ</div>
+<div class="sub">HELLGATE '93 · СПУСК В ЯДРО АДА</div>
+<div class="helpSec">О ЧЁМ ИГРА</div>
+<p class="helpP">Ты — десантник, спускающийся через <b>15 уровней</b> военной базы, канализации, лабораторий и адских катакомб к <i>Ядру Ада</i>. На каждом уровне нужно найти <b>лифт</b> (светящаяся голубая площадка) и уйти глубже. На последнем уровне ждёт <b>Владыка Ада</b> — убей его, и ад зачищен.</p>
+<p class="helpP">Игра сохраняется автоматически: после закрытия или обновления в меню появится кнопка <b>«ПРОДОЛЖИТЬ»</b> с того же уровня, с теми же очками, жизнями и арсеналом.</p>
+<div class="helpSec">УПРАВЛЕНИЕ · ПК</div>
+<div class="helpK"><span>Движение</span><b>W A S D</b><span>Рывок</span><b>SHIFT</b><span>Обзор</span><b>МЫШЬ</b><span>Огонь</span><b>ЛКМ</b><span>Перезарядка</span><b>R</b><span>Оружие</span><b>1…6 / КОЛЕСО</b><span>Дверь / тайник</span><b>SPACE</b><span>Карта</span><b>TAB</b><span>Пауза</span><b>ESC</b><span>Звук</span><b>M</b></div>
+<div class="helpSec">УПРАВЛЕНИЕ · ТЕЛЕФОН</div>
+<ul class="helpL">
+<li><b>Левая половина экрана</b> — джойстик движения.</li>
+<li><b>Правая половина</b> — свайп для обзора. Короткий тап по стене открывает тайник.</li>
+<li><b>ОГОНЬ</b> — стрельба, <b>R</b> — перезарядка, <b>1…6</b> — смена ствола, <b>🗺</b> — карта, <b>⏸</b> — пауза.</li>
+<li>Кнопка <b>ОТКРЫТЬ</b> сама всплывает по центру двери, когда подходишь к ней.</li>
+<li>Расположение, размеры кнопок, поворот камеры и прицел настраиваются в <b>«НАСТРОЙКИ ПАНЕЛИ УПРАВЛЕНИЯ»</b>.</li>
+</ul>
+<div class="helpSec">ДВЕРИ, ТАЙНИКИ, ДВА ЭТАЖА</div>
+<ul class="helpL">
+<li><b>Обычная дверь</b> — подойди и нажми всплывшую кнопку «ОТКРЫТЬ» (на ПК — SPACE).</li>
+<li><b>Тайник</b> — замаскированная стена. Кнопка не появляется: подойди вплотную и «нажми» на стену (тап по правой половине или SPACE). Внутри броня, аптечка и боезапас, <b>+500 очков</b>.</li>
+<li><b>Двухэтажные уровни</b> — E1M5, E1M9, E1M12. Лестницы ведут на галерею, лифт стоит наверху. Через перекрытие нельзя ни стрелять, ни видеть врагов.</li>
+<li>Лава и слизь под ногами наносят урон — не стой в них.</li>
+</ul>
+<div class="helpSec">ОРУЖИЕ</div>
+<ul class="helpL">
+<li><b>1 ПИСТОЛЕТ</b> — бесконечный боезапас, есть всегда.</li>
+<li><b>2 ДРОБОВИК</b> — 8 дробин, смертелен вблизи.</li>
+<li><b>3 АВТОМАТ</b> — очередь, зажимай огонь.</li>
+<li><b>4 РАКЕТНИЦА</b> — взрыв по площади, не стреляй в упор.</li>
+<li><b>5 ПЛАЗМАГАН</b> — скорострельные сгустки энергии.</li>
+<li><b>6 BFG-9000</b> — огромный зелёный снаряд, стирает всё вокруг.</li>
+</ul>
+<p class="helpP">Новые стволы лежат на уровнях как pickups. Пока ствол не найден, его кнопка серая.</p>
+<div class="helpSec">ВРАГИ</div>
+<ul class="helpL">
+<li><b>Зомби-солдат</b> — стреляет издалека, слабый.</li>
+<li><b>Зомби-близнец</b> — двухголовый, быстрый, бьёт вблизи.</li>
+<li><b>Имп</b> — кидает огненные шары.</li>
+<li><b>Мясной шар</b> — летает, таранит.</li>
+<li><b>Барон Ада</b> — толстый, плюётся зелёной плазмой.</li>
+<li><b>Владыка Ада</b> — босс E1M15, три фазы, призывает шаров и идёт в рывок.</li>
+</ul>
+<p class="helpP">Над врагом горит <b>кольцо здоровья</b> с числом HP. Красная риска на прицеле — попадание, красные кресты — убийство.</p>
+<div class="helpSec">ПРЕДМЕТЫ И ДРОП</div>
+<ul class="helpL">
+<li><b>Аптечка</b> — здоровье, <b>броня</b> — поглощает часть урона.</li>
+<li><b>Патроны, дробь, ракеты, ячейки, сферы</b> — боезапас к соответствующему стволу.</li>
+<li>С убитых врагов <b>выпадают</b> аптечки или боезапас: обычные ~28 %, элита ~60 %, босс — всегда.</li>
+<li>Каждые <b>10 000 очков</b> — дополнительная жизнь (максимум 5).</li>
+</ul>
+<div class="helpSec">ЖИЗНИ И СЛОЖНОСТЬ</div>
+<p class="helpP">Старт с <b>3 жизнями</b>. Смерть тратит жизнь и возрождает в начале уровня. Когда жизни кончились — игра окончена, но рекорд сохраняется.</p>
+<ul class="helpL">
+<li><b>ЛЕГКО</b> — враги слабее, патронов больше.</li>
+<li><b>НОРМА</b> — баланс 1993 года.</li>
+<li><b>СЛОЖНО</b> — враги быстрее и злее, аптечек меньше.</li>
+<li><b>КОШМАР</b> — урон ×2 и враги возрождаются.</li>
+</ul>
+<div class="helpSec">НАСТРОЙКИ И ПРОИЗВОДИТЕЛЬНОСТЬ</div>
+<ul class="helpL">
+<li><b>ГРАФИКА LOW / MED / HIGH</b> — режет разрешение, свет, дальность и частоту ИИ. Тормозит — ставь LOW.</li>
+<li><b>ДАЛЬНОСТЬ</b> — на каком расстоянии рисуются монстры.</li>
+<li><b>ПОДПИСИ / HP-КОЛЬЦА / КРОВЬ / ВИБРО</b> — включаются и выключаются отдельно.</li>
+<li>На телефоне стартует LOW: так видеоядро не сбрасывает контекст. Если картинка всё же пропала — появится экран восстановления, бой встанет на паузу.</li>
+</ul>
+<div class="helpSec">СОВЕТЫ</div>
+<ul class="helpL">
+<li>Двигайся постоянно: стоячая мишень умирает первой.</li>
+<li>Дробовик — для близкого боя, автомат — для средних дистанций, ракеты — по толпам.</li>
+<li>Ищи тайники: броня и боезапас внутри сильно продлевают жизнь.</li>
+<li>Бочки взрываются — используй их против групп врагов.</li>
+<li>Перед лифтом собери всё: следующий уровень начинается с тем, что унёс.</li>
+</ul>
+<button class="btn primary" id="helpClose" type="button" style="margin-top:18px">✕ ЗАКРЫТЬ</button>
+</div></div>
 <div id="menu" class="ov"><div class="panel" style="text-align:center">
 <img id="logoImg" class="hidden" alt="HELLGATE">
 <h1 class="title" id="menuTitle">HELLGATE '93</h1><div class="sub">ПРОТОКОЛ: ЯДРО АДА • 15 УРОВНЕЙ • 2 ЭТАЖА</div>
@@ -259,6 +349,7 @@ body.land #rotate{display:none!important}
 <div id="lvlStrip"></div><div id="pngNote">Textures: auto</div>
 <div class="sect">— СЛОЖНОСТЬ —</div>
 <div class="diffs"><div class="diff" data-i="0"><div class="dn">ЛЕГКО</div><div class="dd">Враги слабее</div></div><div class="diff" data-i="1"><div class="dn">НОРМА</div><div class="dd">Баланс 1993</div></div><div class="diff" data-i="2"><div class="dn">СЛОЖНО</div><div class="dd">Враги быстрее</div></div><div class="diff" data-i="3"><div class="dn">☠ КОШМАР</div><div class="dd">Респаун, урон ×2</div></div></div>
+<button class="btn help" id="btnHelp">📖 КАК ИГРАТЬ</button>
 <button class="btn lab" id="btnLab">🎛 НАСТРОЙКИ ПАНЕЛИ УПРАВЛЕНИЯ</button>
 <button class="btn" id="btnSet">⚙ НАСТРОЙКИ</button>
 <div id="setPanel" class="hidden">
@@ -284,6 +375,7 @@ body.land #rotate{display:none!important}
 </div></div>
 <div id="pause" class="ov hidden"><div class="panel" style="text-align:center"><div class="bigT" style="color:var(--amber)">ПАУЗА</div><div class="sub" id="pauseInfo"></div>
 <button class="btn primary" id="btnResume">▶ ПРОДОЛЖИТЬ</button><button class="btn" id="btnRestart">↻ УРОВЕНЬ ЗАНОВО</button>
+<button class="btn help" id="btnHelp2">📖 КАК ИГРАТЬ</button>
 <button class="btn lab" id="btnLab2">🎛 НАСТРОЙКИ ПАНЕЛИ УПРАВЛЕНИЯ</button>
 <div class="setrow"><span>ЗВУК</span><button class="qbtn" id="muteBtn2">ВКЛ</button></div>
 <div class="setrow"><span>ГРОМКОСТЬ</span><input type="range" id="volR2" min="0" max="100" value="100"></div>
@@ -303,7 +395,7 @@ body.land #rotate{display:none!important}
 <div id="toast"></div>
 <script>
 'use strict';
-var VER='1.9';
+var VER='1.10';
 function platName(){try{return (window.Platform&&Platform.name)||'web'}catch(e){return'web'}}
 function trackEvent(n,p){p=p||{};try{p.platform=platName();if(typeof gtag==='function')gtag('event',n,p)}catch(e){}}
 function goToHub(){try{if(G){G.autosave();A.stopMusic()}}catch(e){}try{exitFS()}catch(e){}try{Platform.haptic('light')}catch(e){}
@@ -321,6 +413,7 @@ trackEvent('game_share',{game_name:'hellgate',share_type:'result',kind:kind||'ov
 function backHandler(){try{if(G&&!G.busy){
 if(G.ctxLost){G.hardResetGL();return}
 if(G.lab){G.exitLab();return}
+if(!$('help').classList.contains('hidden')){$('help').classList.add('hidden');return}
 if(G.bigMap){G.toggleMap();return}
 var ids=['ctrlPanel','setPanel','achPanel'];for(var i=0;i<ids.length;i++){var e=$(ids[i]);if(e&&!e.classList.contains('hidden')){e.classList.add('hidden');return}}
 if(G.state==='playing'){G.pause();return}
@@ -331,6 +424,7 @@ try{Platform.init({bg:'#0d0605',back:backHandler,game:'hellgate'})}catch(e){}
 (function(){try{var k='hellgate_session';if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');trackEvent('game_open',{game_name:'hellgate',source:platName(),ver:VER})}}catch(e){}})();
 var APP=(function(){try{var n=Platform.name;if(n==='android'||n==='pc'||n==='ios')return true}catch(e){}return !!window.AppBridge})();
 function phoneLike(){try{if(matchMedia('(pointer:coarse)').matches)return true}catch(e){}return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')}
+var DESK=!phoneLike();
 var BROWSER=!APP&&phoneLike(),FS={tried:false};
 function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null}
 function landNow(){return innerWidth>innerHeight}
@@ -474,6 +568,13 @@ var LEVELS=[
 var LAST=LEVELS.length-1,NLEV=LEVELS.length;
 LEVELS.push({name:'ТИР · ПАНЕЛЬ УПРАВЛЕНИЯ',code:'LAB',goal:'Настрой кнопки, прицел и поворот под себя',layout:'lab',W:15,H:15,seed:7,wallA:'metal',wallB:'brick',floor:'conc',ceil:'metalCeil',fog:0x0b0e14,fogN:9,fogF:34,amb:0x6a6a78,ambI:.62,hemi:[0xbfc8d8,0x22262e,.4],torch:0xffb066,sky:null,wallH:3.6,player:0xffe8c8,mapCol:'#8a8fa0',root:41.2,tempo:120,scale:[0,3,5,7],hazard:0,liquidDmg:0,gore:0,mix:{z:1},decor:{},weapons:{},loot:[]});
 var LAB=LEVELS.length-1;
+/* Тир не должен попадать в прогресс: чистим след прежней утечки сохранения. */
+(function(){try{
+var sv=store.get('save',null);
+if(sv&&(typeof sv.level!=='number'||sv.level<0||sv.level>LAST)){store.set('save',null);store.set('maxReached',0)}
+var mr=store.get('maxReached',0);
+if(!(mr>=0)||mr>LAST)store.set('maxReached',LAST);
+}catch(e){}})();
 var ACHS=[{id:'first',ic:'🩸',n:'Первая кровь',d:'Убейте врага'},{id:'clear1',ic:'🚪',n:'Спуск',d:'Уровень 1'},{id:'secret',ic:'🔍',n:'Искатель',d:'Секрет'},{id:'secret5',ic:'🗝️',n:'Взломщик',d:'5 секретов'},{id:'stairs',ic:'🪜',n:'Второй этаж',d:'Поднимитесь по лестнице'},{id:'half',ic:'🧊',n:'Глубина',d:'Дойдите до 10-го уровня'},{id:'meat',ic:'🥩',n:'Мясорубка',d:'Сбейте мясной шар'},{id:'baron',ic:'👹',n:'Баронобой',d:'Барон'},{id:'boss',ic:'🔥',n:'Цареубийца',d:'Владыка'},{id:'nodmg',ic:'🛡️',n:'Неуязвимый',d:'Без урона'},{id:'pack',ic:'🎒',n:'Арсенал',d:'Все 6 стволов'},{id:'win',ic:'🏆',n:'Ад зачищен',d:'Победа'},{id:'nightmare',ic:'☠️',n:'Кошмар',d:'Победа на КОШМАРЕ'}];
 function AudioSys(){this.ctx=null;this.muted=store.get('muted',false);this.vol=store.get('vol',1);this.voices=0;this.cap=16;this.drone=null;this.music=null}
 AudioSys.prototype.unlock=function(){if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume();return}
@@ -843,6 +944,7 @@ function headSway(anim,t,ph,rate){var r=rate||1,tt=t*r,p=ph||0,w=anim==='walk'?M
 return{rot:anim==='walk'?w*.075+Math.sin(tt*4+p)*.022:Math.sin(tt*1.6+p)*.03,
 dy:anim==='walk'?Math.abs(w)*.035:Math.sin(tt*2+p)*.013,dx:anim==='walk'?w*.018:Math.sin(tt*1.1+p)*.006,
 sc:1+(anim==='walk'?Math.abs(w)*.03:Math.sin(tt*2.2+p)*.016)}}
+/* Шеи-кубы у двухголового удалены: головы крепятся напрямую к спине. */
 function buildCreature(type,q){var C=CREATURE[type],M=metrics(type),root=new THREE.Group(),headSprites=[],
 vm=new THREE.MeshLambertMaterial({vertexColors:true}),own=[vm],i;
 var MM={},ks=['body','arm_r','arm_l','leg_r','leg_l'];
@@ -866,7 +968,6 @@ for(i=0;i<2;i++)(function(g,kd,s){
 if(q===0)mkV('mb'+type+'arm'+s,function(){var b=new MB();b.box(0,-M.armLen/2,0,armW,M.armLen,armD,C.skin);return b},g);
 else mkB(armW,M.armLen,armD,MM[kd],g,0,-M.armLen/2,0)})(arms[i][0],arms[i][1],arms[i][2]);
 if(C.rifle)mkV('mb'+type+'rifle',function(){var b=new MB();b.box(0,-.55,.24,.06,.06,.52,[.15,.16,.18]);return b},armR);
-if(C.heads>1)mkV('mb'+type+'necks',function(){var b=new MB();[-1,1].forEach(function(s){b.box(s*HEAD_SEP*.78,.5,-.01,.13,.24,.13,C.skin)});return b},spine);
 var head=new THREE.Group();head.position.y=M.huge?M.torsoH+.2:.6;spine.add(head);
 for(var hi=0;hi<C.heads;hi++){var second=C.heads>1&&hi>0,hx=C.heads>1?(second?HEAD_SEP:-HEAD_SEP):0,
 bs=M.headS*(second?.9:1),rate=second?1.13:1,ph=second?2.3:0,by=.1-(second?.035:0);
@@ -1095,7 +1196,6 @@ return r.h0+(r.h1-r.h0)*clamp(t,0,1)}
 if(this.up[i]&&fy>=UPTOP-.7)return UPTOP;return 0};
 Level.prototype.slabAt=function(x,z,y){if(!this.up)return false;var gx=Math.floor(x/CELL),gz=Math.floor(z/CELL);
 if(gx<0||gz<0||gx>=this.W||gz>=this.H)return false;return !!this.up[this.idx2(gx,gz)]&&y>=UPH&&y<=UPTOP};
-/* Точный DDA по клеткам перекрытия: луч больше не проскакивает плиту 0.35 м. */
 Level.prototype.raySlab=function(ox,oy,oz,dx,dy,dz,mT){if(!this.up||!(mT>0))return Infinity;
 var gx=Math.floor(ox/CELL),gz=Math.floor(oz/CELL),
 sx=dx>0?1:-1,sz=dz>0?1:-1,
@@ -1686,7 +1786,7 @@ this.snapshot=null;this.levelStartScore=0;this.boss=null;this.ach=store.get('ach
 this.bubT=0;this.embT=0;this.fT=0;this.fB=0;this.hazNear=false;this.faceT=0;this.hudCache={};this.objT=0;
 this.ctxLost=false;this.ctxWasPlaying=false;this.ctxT=0;this.glBound=null;
 this.lab=false;this.labMode='move';this.labTouch=null;this.doorTarget=null;
-this.maxReached=store.get('maxReached',0);this.bbs=[];this.decals=[];
+this.maxReached=clamp(store.get('maxReached',0),0,LAST);this.bbs=[];this.decals=[];
 this.acc=0;this.aiAcc=0;this.aiN=0;this.rAcc=0;this.mmT=0;this.lowT=0;this.hinted=false;this.busy=false;
 this._fogRGB={r:11,g:14,b:11};this._shade=.66;this._dark=[0,0,0];this._tintLUT=null;
 this._sc=document.createElement('canvas');this._sc.width=256;this._sc.height=256;this._sx=this._sc.getContext('2d');
@@ -1758,7 +1858,6 @@ var ch=e.def.boss?1:e.def.elite?.6:.28;if(Math.random()>ch)return;
 var P=this.player,pool=[],i;
 if(P.hp<100)pool.push('h','h');
 for(i=1;i<6;i++)if(P.weapons[i].owned){var a=WAMMO[i];if(a&&P.reserve[a]<AMMO_CAP[a])pool.push(a)}
-if(P.hp>=100&&P.weapons[1].owned&&P.reserve.shells<AMMO_CAP.shells)pool.push('s');
 if(!pool.length)pool.push('b','h');
 var t=pool[randi(0,pool.length-1)],y=this.level.supportAt(e.x,e.z,e.y+.1);
 this.dropItem(e.x,e.z,y,t);
@@ -1789,6 +1888,7 @@ Game.prototype.bindInput=function(){var s=this;
 addEventListener('keydown',function(e){A.unlock();
 if(e.code==='Tab'){e.preventDefault();if(s.state==='playing'||s.bigMap)s.toggleMap();return}
 if(e.code==='Escape'){if(s.bigMap){s.toggleMap();return}
+if(!$('help').classList.contains('hidden')){$('help').classList.add('hidden');return}
 if(s.lab){s.exitLab();return}
 if(s.state==='playing')s.pause();else if(s.state==='paused')s.resume();else backHandler();return}
 if(e.code==='KeyM'){s.toggleMute();return}
@@ -1798,8 +1898,8 @@ else if(e.code==='KeyR')s.startReload();
 else if(e.code.indexOf('Digit')===0){var n=+e.code[5]-1;if(n>=0&&n<6)s.switchWeapon(n)}});
 addEventListener('keyup',function(e){s.keys[e.code]=false});
 addEventListener('mousedown',function(e){A.unlock();if(s.state!=='playing'||e.button!==0)return;
-if(s.lab&&s.labMode==='move')return;
-if(!s.locked&&!coarse()&&!s.lab){s.requestLock();return}s.fireHeld=true;s.firePressed=true});
+if(s.labMove())return;
+if(!s.locked&&!coarse()&&!(s.lab&&s.labMode==='play')){s.requestLock();return}s.fireHeld=true;s.firePressed=true});
 addEventListener('mouseup',function(e){if(e.button===0)s.fireHeld=false});
 addEventListener('mousemove',function(e){if(!s.locked||s.state!=='playing')return;var k=.0022*s.sens;
 s.player.yaw-=e.movementX*k;s.player.pitch=clamp(s.player.pitch-e.movementY*k,-1.45,1.45);
@@ -1863,7 +1963,7 @@ try{el.setPointerCapture(e.pointerId)}catch(x){}el.classList.add('drag')});
 el.addEventListener('pointermove',function(e){if(!st||st.id!==e.pointerId)return;e.preventDefault();
 CTRL[key].x=clamp((e.clientX-st.dx)/innerWidth,.04,.96);
 CTRL[key].y=clamp((e.clientY-st.dy)/innerHeight,.05,.95);applyCtrl()});
-function up(e){if(!st)return;st=null;el.classList.remove('drag');store.set('ctrl',CTRL)}
+function up(){if(!st)return;st=null;el.classList.remove('drag');store.set('ctrl',CTRL)}
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
 drag('joyBase','joy');drag('mFire','fire');drag('mReload','reload');drag('mMap','map');drag('mPause','pause');
 drag('mWeaps','weaps');drag('mmWrap','mm');
@@ -1880,8 +1980,9 @@ $('lpSens').addEventListener('input',function(e){s.sens=+e.target.value/100;stor
 $('lpAll').addEventListener('input',function(e){ctrlScale=+e.target.value/100;store.set('ctrlScale',ctrlScale);applyCtrl();s.syncLab();if(s.sr)s.sr()});
 $('lpCh').addEventListener('input',function(e){chSize=+e.target.value/100;store.set('chSize',chSize);s.syncLab()});
 Array.prototype.forEach.call(document.querySelectorAll('.lpS'),function(el){
-el.addEventListener('input',function(e){var k=el.dataset.k;CTRL[k].s=+e.target.value/100;
+el.addEventListener('input',function(){var k=el.dataset.k;CTRL[k].s=+e_target(el)/100;
 store.set('ctrl',CTRL);applyCtrl();s.syncLab()})});
+function e_target(el){return +el.value}
 Array.prototype.forEach.call(document.querySelectorAll('.lpChs button'),function(b){
 b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();A.unlock();A.click();
 chType=+b.dataset.ch;store.set('chType',chType);s.syncLab();s.toast('Прицел: '+CH_NAME[chType])})})};
@@ -1893,16 +1994,17 @@ Array.prototype.forEach.call(document.querySelectorAll('.lpS'),function(el){var 
 el.value=Math.round(CTRL[k].s*100);el.nextElementSibling.textContent=Math.round(CTRL[k].s*100)+'%'});
 Array.prototype.forEach.call(document.querySelectorAll('.lpChs button'),function(b){b.classList.toggle('sel',+b.dataset.ch===chType)});
 $('lpMove').classList.toggle('on',s.labMode==='move');$('lpPlay').classList.toggle('on',s.labMode==='play')};
-Game.prototype.setLabMode=function(m){this.labMode=m;
-document.body.classList.toggle('labmove',m==='move');
+Game.prototype.setLabMode=function(m){if(DESK)m='play';
+this.labMode=m;document.body.classList.toggle('labmove',m==='move');
 this.fireHeld=false;this.firePressed=false;this.joy.active=false;this.joy.x=this.joy.y=0;this.look.id=null;
 $('joyStick').style.transform='translate(0,0)';$('joyBase').classList.remove('on');
 if(m==='move'){$('labPanel').classList.remove('min');$('lpToggle').textContent='◀';
 if(document.pointerLockElement)document.exitPointerLock();this.toast('Тяни кнопки по экрану · размер и прицел слева')}
-else{$('labPanel').classList.add('min');$('lpToggle').textContent='▶';this.toast('Режим игры: беги и стреляй в манекен')}
+else{$('labPanel').classList.add('min');$('lpToggle').textContent='▶';
+if(DESK)this.requestLock();else this.toast('Режим игры: беги и стреляй в манекен')}
 this.syncLab()};
 Game.prototype.enterLab=function(){if(this.busy)return Promise.resolve();this.busy=true;var s=this;
-this.labTouch=touchMode;touchMode=true;applyTouch();
+this.labTouch=touchMode;if(!DESK){touchMode=true;applyTouch()}
 $('load').classList.remove('hidden');$('loadFill').style.width='0%';
 return rafTick().then(function(){var cfg=LEVELS[LAB];
 return Tex.prep(cfg,Object.keys(cfg.mix),s.quality,s.player.cur,function(f,l){
@@ -1912,25 +2014,31 @@ for(var i=0;i<s.enemies.length;i++)s.enemies[i].dummy=true;
 s.player.dead=false;s.player.hp=100;s.player.invulnT=1e9;s.player.lives=3;
 s.state='playing';s.show(null);$('hud').classList.remove('hidden');
 $('bigmap').classList.add('hidden');s.bigMap=false;
-$('labPanel').classList.remove('hidden');s.setLabMode('move');applyCtrl();
+$('labPanel').classList.remove('hidden');$('labPanel').classList.toggle('desk',DESK);
+s.setLabMode(DESK?'play':'move');applyCtrl();
 var ob=$('obj');ob.classList.remove('gone');clearTimeout(s.objT);s.objT=setTimeout(function(){ob.classList.add('gone')},3000);
 A.startMusic(LEVELS[LAB]);
 $('load').classList.add('hidden');s.busy=false;
-trackEvent('control_lab_open',{game_name:'hellgate'})},
-function(e){$('load').classList.add('hidden');s.busy=false;s.lab=false;touchMode=s.labTouch;applyTouch();
+trackEvent('control_lab_open',{game_name:'hellgate',desktop:DESK?1:0})},
+function(e){$('load').classList.add('hidden');s.busy=false;s.lab=false;
+if(s.labTouch!==null){touchMode=s.labTouch;s.labTouch=null;applyTouch()}
 s.toast('Тир не открылся: '+((e&&e.message)||e))})};
 Game.prototype.exitLab=function(){if(!this.lab)return;
-this.lab=false;document.body.classList.remove('labmove');
+document.body.classList.remove('labmove');
 $('labPanel').classList.add('hidden');
+if(document.pointerLockElement)document.exitPointerLock();
+this.toMenu();
+this.lab=false;
 if(this.labTouch!==null){touchMode=this.labTouch;this.labTouch=null;applyTouch()}
-this.player.invulnT=0;A.stopMusic();this.toMenu();applyCtrl();
+this.player.invulnT=0;A.stopMusic();applyCtrl();
 this.toast('Настройки панели сохранены')};
 Game.prototype.tryFS=function(){enterFS()};
 Game.prototype.checkOrientation=function(){var p=innerHeight>innerWidth;
 document.body.classList.toggle('portrait',p);
 if(phoneLike()&&!p&&!touchMode){touchMode=true;store.set('touch',true);applyTouch();this.resize();applyCtrl();if(this.sr)this.sr()}
 if(p&&this.state==='playing'&&touchMode&&!this.lab)this.pause()};
-Game.prototype.requestLock=function(){if(coarse()||this.lab||!this.glBound)return;
+Game.prototype.requestLock=function(){if(coarse()||!this.glBound)return;
+if(this.lab&&this.labMode!=='play')return;
 try{var p=this.glBound.requestPointerLock();if(p&&p.catch)p.catch(function(){})}catch(e){}};
 Game.prototype.resize=function(){this.R.resize();var d=Math.min(devicePixelRatio,QP[this.quality].fxDpr);
 this.fxC.width=Math.round(innerWidth*d);this.fxC.height=Math.round(innerHeight*d);this.fxDpr=d;applyCtrl()};
@@ -1955,6 +2063,9 @@ Game.prototype.bindUI=function(){var s=this;
 function on(id,f){var e=$(id);if(e)e.addEventListener('click',function(){A.unlock();A.click();f()})}
 on('btnNew',function(){s.startNew()});on('btnCont',function(){s.continueGame()});
 on('btnLab',function(){s.enterLab()});on('btnLab2',function(){s.enterLab()});
+on('btnHelp',function(){$('help').classList.remove('hidden')});
+on('btnHelp2',function(){$('help').classList.remove('hidden')});
+on('helpClose',function(){$('help').classList.add('hidden')});
 on('btnCtrl',function(){$('ctrlPanel').classList.toggle('hidden')});
 on('btnSet',function(){$('setPanel').classList.toggle('hidden')});
 on('btnAch',function(){s.renderAch();$('achPanel').classList.toggle('hidden')});
@@ -2017,18 +2128,21 @@ $('loadFill').style.width=Math.round(f*100)+'%';$('loadSub').textContent=l})})
 if(wasPlaying)s.state='playing';s.toast('Графика: '+['LOW','MED','HIGH'][q]);
 trackEvent('settings_change',{game_name:'hellgate',setting:'quality',value:['LOW','MED','HIGH'][q]})},
 function(){$('load').classList.add('hidden');s.busy=false;if(wasPlaying)s.state='playing';s.toast('Не удалось сменить графику')})};
-Game.prototype.renderStrip=function(){var sv=store.get('save',null),cur=sv?sv.level:0,s=this;
+Game.prototype.renderStrip=function(){var sv=store.get('save',null),cur=sv?clamp(sv.level,0,LAST):0,s=this,
+mr=clamp(this.maxReached,0,LAST);
 $('lvlStrip').innerHTML=LEVELS.slice(0,NLEV).map(function(l,i){return '<span class="lvlChip '+(l.layout==='estate'?'two ':'')+
-(i<s.maxReached?'done':i===cur?'cur':'')+'">'+l.code+(l.layout==='estate'?'▲':'')+'</span>'}).join('')};
+(i<mr?'done':i===cur?'cur':'')+'">'+l.code+(l.layout==='estate'?'▲':'')+'</span>'}).join('')};
 Game.prototype.updateMenuUI=function(){var s=this;
 Array.prototype.forEach.call(document.querySelectorAll('.diff'),function(d){d.classList.toggle('sel',+d.dataset.i===s.diffI)});
-var sv=store.get('save',null),bc=$('btnCont'),bn=$('btnNew');
-if(sv&&typeof sv.level==='number'){var lv=Math.min(sv.level,LAST);
+var sv=store.get('save',null);
+if(sv&&(typeof sv.level!=='number'||sv.level<0||sv.level>LAST)){sv=null;store.set('save',null)}
+var bc=$('btnCont'),bn=$('btnNew');
+if(sv){var lv=clamp(sv.level,0,LAST);
 bc.classList.remove('hidden');bc.classList.add('primary');bn.classList.remove('primary');
 bc.textContent='▶ ПРОДОЛЖИТЬ — '+LEVELS[lv].code+' · УРОВЕНЬ '+(lv+1)}
 else{bc.classList.add('hidden');bc.classList.remove('primary');bn.classList.add('primary')}
 this.renderStrip();
-$('bestLine').textContent=this.best?('🏆 РЕКОРД: '+this.best+' • ДОСТИЖЕНИЙ: '+Object.keys(this.ach).length+'/'+ACHS.length+' • ОТКРЫТО: '+(this.maxReached+1)+'/'+NLEV):'Удачи, десантник. 15 уровней, три из них — двухэтажные.';
+$('bestLine').textContent=this.best?('🏆 РЕКОРД: '+this.best+' • ДОСТИЖЕНИЙ: '+Object.keys(this.ach).length+'/'+ACHS.length+' • ОТКРЫТО: '+(clamp(this.maxReached,0,LAST)+1)+'/'+NLEV):'Удачи, десантник. 15 уровней, три из них — двухэтажные.';
 $('verTag').innerHTML="HELLGATE '93 · <b>v"+VER+'</b> · '+platName();
 if(this.sr)this.sr()};
 Game.prototype.renderAch=function(){var s=this;$('achPanel').innerHTML=ACHS.map(function(a){
@@ -2138,7 +2252,7 @@ this.state='playing';this.show(null);$('hud').classList.remove('hidden');this.bi
 this.levelStartScore=this.score;var s=this;
 this.snapshot={weapons:this.player.weapons.map(function(w){return{owned:w.owned,mag:w.mag}}),
 reserve:Object.assign({},this.player.reserve),cur:this.player.cur};
-if(i>this.maxReached){this.maxReached=i;store.set('maxReached',i)}
+if(i<=LAST&&i>this.maxReached){this.maxReached=i;store.set('maxReached',i)}
 if(i>=9&&i<=LAST)this.unlockAch('half');
 var T=this.level.cfg;
 $('introCode').textContent=T.code;$('introName').textContent=T.name;
@@ -2165,18 +2279,20 @@ $('loadFill').style.width=Math.round(f*100)+'%';$('loadSub').textContent=l})})
 .then(function(){s.loadLevel(i);$('load').classList.add('hidden');s.busy=false;s.requestLock()},
 function(e){$('load').classList.add('hidden');s.busy=false;s.toast('Ошибка загрузки уровня: '+((e&&e.message)||e))})};
 Game.prototype.startNew=function(){return this.goLevel(0,true)};
-Game.prototype.continueGame=function(){var sv=store.get('save',null),s=this;if(!sv)return this.startNew();
+Game.prototype.continueGame=function(){var sv=store.get('save',null),s=this;
+if(!sv||typeof sv.level!=='number'||sv.level<0||sv.level>LAST){store.set('save',null);return this.startNew()}
 this.diffI=sv.diff;this.diff=DIFFS[this.diffI];this.score=sv.score;this.player=new Player(this.diff);
 this.player.lives=Math.max(1,sv.lives||1);this.player.reserve=sv.reserve||this.player.reserve;
 if(sv.weapons)sv.weapons.forEach(function(w,i){if(s.player.weapons[i]){s.player.weapons[i].owned=w.owned;s.player.weapons[i].mag=w.mag}});
 this.player.cur=sv.cur||0;
-return this.goLevel(Math.min(sv.level,LAST),false).then(function(){s.updateMenuUI();
+return this.goLevel(clamp(sv.level,0,LAST),false).then(function(){s.updateMenuUI();
 s.toast('Продолжаем: уровень '+(s.level.idx+1)+' · '+s.level.cfg.code)})};
 Game.prototype.restartLevel=function(){var s=this.snapshot,p=this.player;
 if(s){s.weapons.forEach(function(w,i){p.weapons[i].owned=w.owned;p.weapons[i].mag=w.mag;p.weapons[i].reloadT=0});
 p.reserve=Object.assign({},s.reserve);p.cur=s.cur}
 this.score=this.levelStartScore;return this.goLevel(this.level.idx,false)};
-Game.prototype.autosave=function(){if(!this.level||this.state==='menu'||this.lab)return;
+/* Тир и меню не пишут сохранение: уровень LAB не должен попадать в прогресс. */
+Game.prototype.autosave=function(){if(!this.level||this.state==='menu'||this.lab||this.level.idx>LAST)return;
 store.set('save',{level:this.level.idx,diff:this.diffI,score:this.score,lives:this.player.lives,
 reserve:this.player.reserve,weapons:this.player.weapons.map(function(w){return{owned:w.owned,mag:w.mag}}),cur:this.player.cur})};
 Game.prototype.pause=function(){if(this.state!=='playing')return;this.state='paused';this.fireHeld=false;this.keys={};
@@ -2222,7 +2338,7 @@ var m=Math.floor(this.levelTime/60),sc=Math.floor(this.levelTime%60);
 $('endTime').textContent=m+':'+(sc<10?'0':'')+sc;$('endScore').textContent=this.score;
 if(this.level.idx===0)this.unlockAch('clear1');
 if(this.player.dmgTaken<=0)this.unlockAch('nodmg');
-if(this.level.idx+1>this.maxReached){this.maxReached=this.level.idx+1;store.set('maxReached',this.maxReached)}
+if(this.level.idx+1>this.maxReached){this.maxReached=Math.min(this.level.idx+1,LAST);store.set('maxReached',this.maxReached)}
 this.autosave();this.show('end');if(document.pointerLockElement)document.exitPointerLock();
 trackEvent('game_end',{game_name:'hellgate',win:1,kind:'level',level:this.level.idx+1,level_code:this.level.cfg.code,
 score:this.score,kills_pct:Math.round(kp*100),secrets:this.secretsFound,time:Math.round(this.levelTime),
