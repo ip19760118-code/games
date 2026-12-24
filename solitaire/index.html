@@ -48,6 +48,17 @@ body.bk5ok .card.back[data-back="5"]{background-image:url("img/back5.png"),linea
 .card.hint{box-shadow:0 0 0 3px #ffee00,0 0 16px rgba(255,238,0,.8)}
 .slot.hint{box-shadow:0 0 0 3px #ffee00,0 0 16px rgba(255,238,0,.8)}
 .pile.hintpile .card,.pile.hintpile .slot{box-shadow:0 0 0 3px #ffee00,0 0 16px rgba(255,238,0,.8)}
+.card.dealin{animation:dealFlip .2s ease-out}
+@keyframes dealFlip{0%{transform:perspective(420px) rotateY(-92deg)}100%{transform:perspective(420px) rotateY(0deg)}}
+#dealfly{position:fixed;left:0;top:0;width:0;height:0;z-index:480;pointer-events:none}
+#dealfly .card{position:fixed;left:0;top:0;margin:0;cursor:default;will-change:transform;box-shadow:0 8px 18px rgba(0,0,0,.55);animation:dealArc var(--dur,220ms) cubic-bezier(.28,.72,.32,1) forwards}
+@keyframes dealArc{
+0%{transform:translate(0,0) rotate(-9deg) scale(1.05)}
+58%{transform:translate(calc(var(--dx)*.6),calc(var(--dy)*.6 - 26px)) rotate(5deg) scale(1.07)}
+100%{transform:translate(var(--dx),var(--dy)) rotate(0deg) scale(1)}}
+.dealchip{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(10,16,32,.92);border:1px solid var(--winB);color:var(--text);font-size:12px;font-weight:700;padding:7px 14px;border-radius:30px;z-index:490;pointer-events:none;opacity:0;transition:opacity .2s;max-width:92vw;text-align:center}
+.dealchip.on{opacity:1}
+.dealchip span{opacity:.62;font-weight:600}
 .slot{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);border:2px dashed rgba(255,255,255,.35);border-radius:calc(var(--cw)*.09)}
 .slot.recycle{border-style:solid;display:flex;align-items:center;justify-content:center;color:#fff;font-size:calc(var(--cw)*.55);background:rgba(255,255,255,.06)}
 #dragwrap{position:fixed;left:0;top:0;z-index:500;pointer-events:none;transform:scale(1.04);filter:drop-shadow(0 12px 22px rgba(0,0,0,.55))}
@@ -147,8 +158,9 @@ body.zen .table{border-radius:10px}
 @keyframes skShinR{0%{transform:rotate(-8deg)}6%{transform:rotate(6deg)}12%{transform:rotate(-6deg)}18%{transform:rotate(-18deg)}24%{transform:rotate(-2deg)}30%{transform:rotate(-34deg)}36%{transform:rotate(-10deg)}42%{transform:rotate(-34deg)}47%{transform:rotate(-6deg)}52%{transform:rotate(-8deg)}58%{transform:rotate(-4deg)}64%{transform:rotate(-8deg)}70%{transform:rotate(-5deg)}76%{transform:rotate(8deg)}82%{transform:rotate(6deg)}88%{transform:rotate(-30deg)}94%{transform:rotate(-14deg)}100%{transform:rotate(-8deg)}}
 @keyframes skStaff{0%{transform:rotate(-8deg)}30%{transform:rotate(14deg)}52%{transform:rotate(-16deg)}58%{transform:rotate(16deg)}82%{transform:rotate(-24deg)}88%{transform:rotate(22deg)}100%{transform:rotate(-8deg)}}
 @keyframes skFeather{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-@media (max-width:480px){.title{font-size:16px}.hud{font-size:11px}.btn{font-size:12px;padding:7px 10px}.hbtn{padding:5px 9px;font-size:11px}.skeleBar{--skw:70px;--skh:110px;height:114px}}
+@media (max-width:480px){.title{font-size:16px}.hud{font-size:11px}.btn{font-size:12px;padding:7px 10px}.hbtn{padding:5px 9px;font-size:11px}.skeleBar{--skw:70px;--skh:110px;height:114px}.dealchip{font-size:11px;padding:6px 12px}}
 @media (max-height:620px){.skeleBar{--skw:58px;--skh:90px;height:94px}#endOverlay .cardbox{max-height:58vh;padding:16px}.cardbox h2{font-size:19px}}
+@media (prefers-reduced-motion:reduce){#dealfly .card{animation-duration:1ms}.card.dealin{animation:none}}
 </style></head><body>
 <div class="wrap" id="wrap">
 <div class="header"><button class="hbtn" id="hubBtn">← В меню игр</button><div class="title">♠️ КОСЫНКА</div><div style="display:flex;gap:6px"><button class="hbtn" id="muteBtn">🔊</button><button class="hbtn" id="zenBtn">⛶</button><button class="hbtn" id="setBtn">⚙️</button><button class="hbtn" id="rulesBtn">📖</button></div></div>
@@ -164,8 +176,9 @@ body.zen .table{border-radius:10px}
 </div>
 <div class="actions"><button class="btn" id="newBtn">🔄 Новая</button><button class="btn" id="hintBtn">💡 Подсказка (5)</button><button class="btn" id="undoBtn">↩️ Отмена</button><button class="btn" id="autoBtn" style="display:none">⚡ Автодоводка</button><button class="btn" id="giveBtn">🏳️ Сдаться</button></div>
 <div class="actions"><button class="btn" id="shareLinkBtn">📤 Скинуть ссылку на игру</button></div>
-<div class="ver" id="verTag">v2.25</div>
+<div class="ver" id="verTag">v2.27</div>
 </div>
+<div class="dealchip" id="dealChip">🃏 Раздача… <span>тап по полю — пропустить</span></div>
 <canvas id="fx" class="fxlayer"></canvas>
 <div class="overlay" id="setOverlay"><div class="cardbox"><h2>⚙️ Настройки</h2>
 <div class="selrow">Сложность<select id="diffSel"><option value="easy">Новичок · 1 карта, 5 подсказок</option><option value="medium">Среднее · 3 карты, 3 подсказки</option><option value="hard">Сложное · 3 карты, 1 перезаход, 1 подсказка</option></select></div>
@@ -173,6 +186,8 @@ body.zen .table{border-radius:10px}
 <div class="selrow">Скин<select id="skinSel"><option value="classic">Классика (зелёное сукно)</option><option value="neon">Неон (тёмный)</option><option value="pastel">Пастель (голубой)</option><option value="light">Светлый (светлое сукно)</option></select></div>
 <div class="selrow">Рубашка карт<select id="backSel"><option value="1">Синяя клетка</option><option value="2">Красный узор</option><option value="3">Зелёное сукно</option><option value="4">Фиолетовая волна</option><option value="5">Золотая вязь</option></select></div>
 <div class="selrow"><label><input type="checkbox" id="voiceChk"> 🔊 Голосовая озвучка</label></div>
+<div class="selrow"><label><input type="checkbox" id="dealChk"> 🃏 Визуальная раздача: карты вылетают по одной</label></div>
+<div class="selrow">Скорость раздачи<select id="dealSpdSel"><option value="1">Медленно · подробно</option><option value="2">Обычно</option><option value="3">Быстро</option></select></div>
 <div class="selrow"><label><input type="checkbox" id="fxChk"> 🎆 Финальные эффекты: салют при победе, скелетики при проигрыше</label></div>
 <div class="selrow">Громкость · <span id="volV">70%</span><input type="range" id="volSlider" min="0" max="100" value="70"></div>
 <div class="selrow">📊 Статистика</div>
@@ -184,15 +199,15 @@ body.zen .table{border-radius:10px}
 <div class="stat-row"><span>Лучшее время</span><b id="stTime">—</b></div>
 <div class="stat-row"><span>Лучший счёт</span><b id="stScore">—</b></div>
 <div class="btns"><button class="btn danger" id="stReset">🗑 Сбросить статистику</button><button class="btn primary" id="setClose">Готово</button></div>
-<div class="note"><b>Как считается статистика:</b> победа — все 4 дома собраны; поражение — 💀 тупик (нет полезных ходов), «🏳️ Сдаться» или брошенная партия («🔄 Новая» / выход в хаб после первого хода). Каждая партия учитывается ровно один раз; «↩️ Отмена» из тупика возвращает партию в игру и снимает поражение.<br><br>Подсказки: 5 / 3 / 1 на партию. «Помощь при разборе»: каждый ход / через ход / через два хода / без помощи. Рубашки: свои картинки клади в img/back1.png … img/back5.png (PNG/WEBP, ~300×420); под загруженной картинкой — чистый слегка жёлтый лист, без файлов работает цветной узор.<br><b>Размеры по платформам:</b> Android/телефон — без изменений; <b>приложение ПК — карты на 15% меньше</b> и ряд гарантированно влезает в поле; смартфон горизонтально — режим поля (карты +15%, узкие промежутки, только доска).<br>🔊 в шапке глушит весь звук сразу.</div>
+<div class="note"><b>Как считается статистика:</b> победа — все 4 дома собраны; поражение — 💀 тупик (нет полезных ходов), «🏳️ Сдаться» или брошенная партия («🔄 Новая» / выход в хаб после первого хода). Каждая партия учитывается ровно один раз; «↩️ Отмена» из тупика возвращает партию в игру и снимает поражение.<br><br>Подсказки: 5 / 3 / 1 на партию. «Помощь при разборе»: каждый ход / через ход / через два хода / без помощи. Рубашки: свои картинки клади в img/back1.png … img/back5.png (PNG/WEBP, ~300×420); под загруженной картинкой — чистый слегка жёлтый лист, без файлов работает цветной узор.<br><b>🃏 Раздача:</b> карты вылетают из колоды по одной на свои места, последняя в колонне переворачивается. Тап по полю или любая кнопка — мгновенно дораздать. Скорость и отключение — выше.<br><b>Размеры по платформам:</b> Android/телефон — без изменений; <b>приложение ПК — карты на 15% меньше</b> и ряд гарантированно влезает в поле; смартфон горизонтально — режим поля (карты +15%, узкие промежутки, только доска).<br>🔊 в шапке глушит весь звук сразу.</div>
 </div></div>
 <div class="overlay" id="confirmOverlay"><div class="cardbox"><h2 id="cfTitle">❓ Подтверждение</h2><div class="note" id="cfMsg" style="text-align:center;font-size:13px;opacity:.85"></div><div class="btns"><button class="btn" id="cfNo">Отмена</button><button class="btn primary" id="cfYes">Да</button></div></div></div>
 <div class="overlay" id="endOverlay"><div class="endStack"><div class="skeleBar" id="skeleBar"></div><div class="cardbox"><h2 id="endTitle"></h2><div class="note" id="endSub" style="text-align:center"></div><div class="btns" id="endBtns"></div></div></div></div>
 <div class="overlay" id="rulesOverlay"><div class="cardbox"><h2>📖 Правила</h2>
-<div class="note">• Цель — собрать 4 дома по мастям от туза до короля.<br>• В колоннах кладём по убыванию, чередуя цвета; на пустую колонну — только король.<br>• Из колоды берём по 1 или 3 карты; пустая колода перезаряжается сбросом (на «Сложном» — 1 раз).<br>• Управление: тяни карту/стопку целиком; неверный бросок вернёт её; ИЛИ тап = выбрать, тап = ход.<br>• 💡 Подсказки: Новичок 5, Среднее 3, Сложное 1.<br>• 😵 Когда полезных ходов не останется (и цикл колоды исчерпан) — партия сразу считается проигранной и попадает в статистику; «↩️ Отмена хода» возвращает её в игру и снимает поражение.<br>• 🏳️ «Сдаться» и брошенная партия («🔄 Новая» или выход в хаб после первого хода) — тоже поражение в статистике.<br>• 🎆 <b>Победа:</b> салют с хлопками поверх окна + фанфары; идёт до новой партии или выхода в меню.<br>• 💀 <b>Проигрыш:</b> на окне финала танцуют три объёмных скелетика под грустную мелодию; средний — шаман с маской и посохом. Победная и проигрышная музыка никогда не звучат вместе.<br>• 🧩 Расклады решаемые; помощь настраивается в ⚙️ (вплоть до полного отключения).<br>• 🎨 Скины поля и рубашки карт выбираются в ⚙️; финальные эффекты отключаются там же.<br>• ⚡ Автодоводка появится, когда колода и сброс пусты и все карты открыты.<br>• 🖥 <b>Приложение ПК</b>: карты уменьшены на 15%, все 7 колонок и ряд домов помещаются внутри сукна без выхода за края.<br>• 📱 <b>Смартфон горизонтально</b> — режим поля: кнопки скрываются сами, карты чуть крупнее, промежутки узкие; вертикально размеры прежние. На ПК режим поля включается кнопкой ⛶.<br>• В мессенджере кнопка «Назад» закрывает окна и возвращает в хаб.</div>
+<div class="note">• Цель — собрать 4 дома по мастям от туза до короля.<br>• В колоннах кладём по убыванию, чередуя цвета; на пустую колонну — только король.<br>• Из колоды берём по 1 или 3 карты; пустая колода перезаряжается сбросом (на «Сложном» — 1 раз).<br>• Управление: тяни карту/стопку целиком; неверный бросок вернёт её; ИЛИ тап = выбрать, тап = ход.<br>• 🃏 <b>Раздача:</b> в новой партии карты вылетают из колоды по одной на свои места, последняя карта колонны переворачивается лицом. Тап по полю или любая кнопка пропускает анимацию. Отключение и скорость — в ⚙️.<br>• 💡 Подсказки: Новичок 5, Среднее 3, Сложное 1.<br>• 😵 Когда полезных ходов не останется (и цикл колоды исчерпан) — партия сразу считается проигранной и попадает в статистику; «↩️ Отмена хода» возвращает её в игру и снимает поражение.<br>• 🏳️ «Сдаться» и брошенная партия («🔄 Новая» или выход в хаб после первого хода) — тоже поражение в статистике.<br>• 🎆 <b>Победа:</b> салют с хлопками поверх окна + фанфары; идёт до новой партии или выхода в меню.<br>• 💀 <b>Проигрыш:</b> на окне финала танцуют три объёмных скелетика под грустную мелодию; средний — шаман с маской и посохом. Победная и проигрышная музыка никогда не звучат вместе.<br>• 🧩 Расклады решаемые; помощь настраивается в ⚙️ (вплоть до полного отключения).<br>• 🎨 Скины поля и рубашки карт выбираются в ⚙️; финальные эффекты отключаются там же.<br>• ⚡ Автодоводка появится, когда колода и сброс пусты и все карты открыты.<br>• 🖥 <b>Приложение ПК</b>: карты уменьшены на 15%, все 7 колонок и ряд домов помещаются внутри сукна без выхода за края.<br>• 📱 <b>Смартфон горизонтально</b> — режим поля: кнопки скрываются сами, карты чуть крупнее, промежутки узкие; вертикально размеры прежние. На ПК режим поля включается кнопкой ⛶.<br>• В мессенджере кнопка «Назад» закрывает окна и возвращает в хаб.</div>
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
 <script>
-var VER='2.26';
+var VER='2.27';
 var SUITS=['♠','♥','♦','♣'];
 var DIFFS={easy:{draw:1,redeal:9999,hints:5,name:'Новичок'},medium:{draw:3,redeal:9999,hints:3,name:'Среднее'},hard:{draw:3,redeal:1,hints:1,name:'Сложное'}};
 var zen=false;
@@ -206,6 +221,7 @@ function isLandscape(){return window.innerWidth>window.innerHeight;}
 function autoZenWanted(){return isMobileDevice()&&isLandscape();}
 function setZen(on,silent){
  if(zen===on)return;
+ if(DEAL.on)dealSkip();
  zen=on;document.body.classList.toggle('zen',zen);
  if(G)render();
  if(!silent)toast(zen?'Режим поля: только карты · поверни телефон вертикально — вернутся кнопки':'Интерфейс возвращён');
@@ -218,6 +234,7 @@ function askConfirm(msg,title){return new Promise(function(res){confirmResolver=
 function resolveConfirm(v){var r=confirmResolver;confirmResolver=null;$('confirmOverlay').classList.remove('show');if(r)r(!!v);}
 function backHandler(){
  try{
+  if(DEAL.on){dealSkip();return;}
   if($('confirmOverlay').classList.contains('show')){resolveConfirm(false);return;}
   if($('setOverlay').classList.contains('show')){$('setOverlay').classList.remove('show');return;}
   if($('rulesOverlay').classList.contains('show')){$('rulesOverlay').classList.remove('show');return;}
@@ -227,16 +244,18 @@ function backHandler(){
  goToHub();
 }
 Platform.init({bg:'#070b16',back:backHandler,game:'solitaire'});
-function goToHub(){abandonDeal();stopCelebrate();skeleStop();stopLoseMusic();Platform.haptic('light');Platform.goToHub();}
+function goToHub(){dealCancel();abandonDeal();stopCelebrate();skeleStop();stopLoseMusic();Platform.haptic('light');Platform.goToHub();}
 function trackEvent(n,p){p=p||{};p.platform=Platform.name;try{if(typeof gtag==='function')gtag('event',n,p);}catch(e){}}
 (function(){try{var k='sol_session';if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');trackEvent('game_open',{game_name:'solitaire',source:Platform.name,ver:VER});}}catch(e){}})();
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function $(id){return document.getElementById(id);}
-var set=Object.assign({diff:'easy',skin:'classic',vol:.7,voice:true,assist:1,back:1,mute:false,fx:true},JSON.parse(lsGet('sol_set','{}')));
+var set=Object.assign({diff:'easy',skin:'classic',vol:.7,voice:true,assist:1,back:1,mute:false,fx:true,deal:true,dealSpd:2},JSON.parse(lsGet('sol_set','{}')));
 if(set.skin==='wood')set.skin='classic';
 if([0,1,2,3].indexOf(set.assist)<0)set.assist=1;
 if(set.back<1||set.back>5)set.back=1;
+if(typeof set.deal!=='boolean')set.deal=true;
+if([1,2,3].indexOf(+set.dealSpd)<0)set.dealSpd=2;
 function saveSet(){lsSet('sol_set',JSON.stringify(set));}
 var ST=Object.assign({games:0,wins:0,losses:0,streak:0,bestStreak:0,bestTime:null,bestScore:0},JSON.parse(lsGet('sol_stats','{}')));
 if(typeof ST.losses!=='number'||!isFinite(ST.losses))ST.losses=Math.max(0,(ST.games||0)-(ST.wins||0));
@@ -265,6 +284,7 @@ function ensureAudio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudi
 function tone(f0,f1,d,tp,v){if(!AC||set.mute)return;var o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=tp;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(MASTER);o.start(n);o.stop(n+d);}
 function noise(d,v,f){if(!AC||set.mute)return;var n=AC.createBufferSource(),b=AC.createBuffer(1,Math.max(1,AC.sampleRate*d|0),AC.sampleRate),a=b.getChannelData(0);for(var i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/(AC.sampleRate*d*.4));n.buffer=b;var bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;var g=AC.createGain();g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);n.connect(bp);bp.connect(g);g.connect(MASTER);n.start();}
 function sDraw(){noise(.06,.18,2200);}
+function sDeal(){noise(.045,.11,2600);}
 function sPlace(){tone(420,300,.07,'triangle',.14);}
 function sFlip(){tone(700,900,.06,'square',.1);}
 function sInvalid(){tone(150,90,.12,'sawtooth',.12);Platform.haptic('error');}
@@ -345,7 +365,7 @@ function fxLoop(t){
 function celebrate(){fxStart();}
 function stopCelebrate(){fxStop();}
 document.addEventListener('visibilitychange',function(){
- if(document.hidden){if(fxRaf){cancelAnimationFrame(fxRaf);fxRaf=null;}}
+ if(document.hidden){if(DEAL.on)dealSkip();if(fxRaf){cancelAnimationFrame(fxRaf);fxRaf=null;}}
  else if(fxOn&&!fxRaf){fxLast=performance.now();fxRaf=requestAnimationFrame(fxLoop);}
 });
 /* ---------- скелетики-шаманы (проигрыш) ---------- */
@@ -516,12 +536,24 @@ var G=null,cw=90,ch=126,tabH=500,undoStack=[],sel=null,drag=null,hintTimer=null;
 var DRAG_THRESHOLD=12;
 var MAX_DRAW_HINTS=4;
 var dragHide=null;
+/* v2.27: визуальная раздача — карты вылетают по одной, расклад не меняется */
+var DEAL={on:false,seq:[],k:0,pending:0,timer:null,layer:null};
+var DEAL_SPD={1:{gap:132,fly:300},2:{gap:82,fly:220},3:{gap:46,fly:150}};
+function dealCfg(){return DEAL_SPD[+set.dealSpd]||DEAL_SPD[2];}
+function dealChip(on){var e=$('dealChip');if(e)e.classList.toggle('on',!!on);}
 window.__RIG=0;
 function isRed(c){return c.s===1||c.s===2;}
 function rankTxt(r){return r===1?'A':(r===11?'J':(r===12?'Q':(r===13?'K':r)));}
 function pileArr(n){if(n==='stock')return G.stock;if(n==='waste')return G.waste;if(n[0]==='f')return G.found[+n[1]];return G.tab[+n[1]];}
 function downOff(){return Math.round(ch*0.12);}
 function upOff(){return Math.round(ch*0.30);}
+function tabTops(col){
+ var a=G.tab[col],offs=[],total=0,i;
+ for(i=0;i<a.length-1;i++){var o=a[i].up?upOff():downOff();offs.push(o);total+=o;}
+ var factor=(total+ch>tabH&&total>0)?(tabH-ch)/total:1;
+ var tops=[0],t=0;
+ for(i=1;i<a.length;i++){t+=offs[i-1]*factor;tops.push(t);}
+ return tops;}
 function layout(){
  var vw=window.innerWidth,vh=window.innerHeight;
  var mobile=isMobileDevice();
@@ -575,8 +607,83 @@ function baseDeal(){
  var tab=[[],[],[],[],[],[],[]];
  for(var c=0;c<7;c++){for(var k=0;k<=c;k++){var cd=deck.pop();cd.up=(k===c);tab[c].push(cd);}}
  return {stock:deck,tab:tab,waste:[],found:[[],[],[],[]]};}
+/* ---------- раздача ---------- */
+function dealCancel(){
+ if(DEAL.timer){clearTimeout(DEAL.timer);DEAL.timer=null;}
+ if(DEAL.layer){DEAL.layer.remove();DEAL.layer=null;}
+ DEAL.on=false;DEAL.pending=0;DEAL.seq=[];DEAL.k=0;
+ if(G){G.dealing=false;G.dealt=null;}
+ dealChip(false);
+}
+function dealStart(){
+ dealCancel();
+ if(!G)return;
+ G.dealing=true;G.dealt={};
+ DEAL.on=true;DEAL.seq=[];DEAL.k=0;DEAL.pending=0;
+ for(var r=0;r<7;r++)for(var c=r;c<7;c++)DEAL.seq.push({c:c,i:r,up:(r===c)});
+ render();
+ var layer=document.createElement('div');layer.id='dealfly';
+ layer.setAttribute('data-skin',set.skin);
+ layer.style.setProperty('--cw',cw+'px');layer.style.setProperty('--ch',ch+'px');
+ document.body.appendChild(layer);DEAL.layer=layer;
+ ensureAudio();
+ DEAL.timer=setTimeout(dealStep,150);
+}
+function dealStep(){
+ if(!DEAL.on)return;
+ if(DEAL.k>=DEAL.seq.length){DEAL.timer=null;dealMaybeDone();return;}
+ var s=DEAL.seq[DEAL.k++];
+ dealFly(s);
+ DEAL.timer=setTimeout(dealStep,dealCfg().gap);
+}
+function dealFly(s){
+ var cfg=dealCfg();
+ var pile=document.querySelector('.pile[data-pile="t'+s.c+'"]');
+ var stock=document.querySelector('.pile[data-pile="stock"]');
+ if(!pile||!stock||!DEAL.layer){dealLand(s);dealMaybeDone();return;}
+ var pr=pile.getBoundingClientRect(),sr=stock.getBoundingClientRect();
+ var tops=tabTops(s.c),dx=pr.left-sr.left,dy=(pr.top+tops[s.i])-sr.top;
+ var el=cardEl(G.tab[s.c][s.i],0,0,false,null);
+ el.style.left=sr.left+'px';el.style.top=sr.top+'px';
+ el.style.width=cw+'px';el.style.height=ch+'px';
+ el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');
+ el.style.setProperty('--dur',cfg.fly+'ms');
+ DEAL.layer.appendChild(el);
+ sDeal();
+ DEAL.pending++;
+ var done=false;
+ function fin(){if(done)return;done=true;DEAL.pending--;try{el.remove();}catch(e){}dealLand(s);dealMaybeDone();}
+ el.addEventListener('animationend',fin);
+ setTimeout(fin,cfg.fly+130);
+}
+function dealLand(s){
+ if(!G||!G.dealing||!G.dealt)return;
+ G.dealt[s.c+'_'+s.i]=1;
+ var pile=document.querySelector('.pile[data-pile="t'+s.c+'"]');
+ if(!pile)return;
+ renderPile(pile,'t'+s.c);
+ if(s.up){var el=pile.querySelector('.card[data-index="'+s.i+'"]');if(el){el.classList.add('dealin');sFlip();}}
+}
+function dealMaybeDone(){if(DEAL.on&&DEAL.k>=DEAL.seq.length&&DEAL.pending<=0)dealDone();}
+function dealDone(){
+ if(DEAL.timer){clearTimeout(DEAL.timer);DEAL.timer=null;}
+ DEAL.on=false;DEAL.pending=0;
+ if(DEAL.layer){DEAL.layer.remove();DEAL.layer=null;}
+ if(G){G.dealing=false;G.dealt=null;}
+ dealChip(false);
+ render();
+}
+function dealSkip(){
+ if(!DEAL.on)return;
+ if(DEAL.timer){clearTimeout(DEAL.timer);DEAL.timer=null;}
+ if(DEAL.layer){DEAL.layer.remove();DEAL.layer=null;}
+ DEAL.pending=0;DEAL.k=DEAL.seq.length;
+ if(G&&G.dealt){for(var c=0;c<7;c++)for(var i=0;i<G.tab[c].length;i++)G.dealt[c+'_'+i]=1;}
+ dealDone();
+}
 function newGame(){
  abandonDeal();
+ dealCancel();
  stopCelebrate();skeleStop();stopLoseMusic();
  stopTimer();undoStack=[];sel=null;drag=null;dragHide=null;clearHint();
  var old=document.getElementById('dragwrap');if(old)old.remove();
@@ -584,16 +691,16 @@ function newGame(){
  var deal;
  try{deal=SOLVABLE.generate(baseDeal,{draw:D.draw,redeals:D.redeal});}
  catch(e){deal=baseDeal();}
- G={stock:deal.stock,waste:deal.waste,found:deal.found,tab:deal.tab,moves:0,score:0,time:0,timer:null,started:false,over:false,won:false,deadShown:false,moveLog:[],recycledSinceMove:false,drawsSinceRecycle:0,cycleMark:0,drawHintStreak:0,hintsLeft:D.hints,draw:D.draw,redeals:D.redeal,lastRig:0,autoFin:false,stepCount:0,res:null,resSnap:null};
+ G={stock:deal.stock,waste:deal.waste,found:deal.found,tab:deal.tab,moves:0,score:0,time:0,timer:null,started:false,over:false,won:false,deadShown:false,moveLog:[],recycledSinceMove:false,drawsSinceRecycle:0,cycleMark:0,drawHintStreak:0,hintsLeft:D.hints,draw:D.draw,redeals:D.redeal,lastRig:0,autoFin:false,stepCount:0,res:null,resSnap:null,dealing:false,dealt:null};
  $('endOverlay').classList.remove('show');
- render();
+ if(set.deal)dealStart();else render();
  say('Новая партия, сложность '+D.name+', подсказок '+D.hints);
- trackEvent('game_start',{game_name:'solitaire',difficulty:set.diff,assist:set.assist});
+ trackEvent('game_start',{game_name:'solitaire',difficulty:set.diff,assist:set.assist,deal_anim:set.deal?1:0});
 }
 function assistNow(){var a=(set.assist==null)?1:set.assist;if(a===0)return false;return ((G.stepCount||0)%a)===0;}
 function stepPlayer(){G.stepCount=(G.stepCount||0)+1;}
 function hiddenRig(){
- if(!G||G.over||G.won||G.busy||G.autoFin)return false;
+ if(!G||G.over||G.won||G.busy||G.autoFin||G.dealing)return false;
  var opts={draw:G.draw,redeals:G.redeals};
  if(SOLVABLE.solve(G,opts,0.85))return false;
  var slots=[];
@@ -613,7 +720,7 @@ function hiddenRig(){
  return false;
 }
 function scheduleRig(){
- if(!G||G.over||G.won||G.busy||G.autoFin)return;
+ if(!G||G.over||G.won||G.busy||G.autoFin||G.dealing)return;
  var now=Date.now();
  if(now-(G.lastRig||0)<500)return;
  G.lastRig=now;
@@ -691,7 +798,7 @@ function findHintMove(){var m=coreMove();if(m)return m;
  if(G.stock.length||(G.waste.length&&G.redeals>0))return{draw:true};
  return null;}
 function isWon(){return !!(G&&G.found&&G.found.every(function(f){return f.length===13;}));}
-function checkDead(){if(!G||G.over||G.won||G.deadShown||isWon())return;if(usefulMoveLeft())return;G.deadShown=true;showDead();}
+function checkDead(){if(!G||G.over||G.won||G.deadShown||G.dealing||isWon())return;if(usefulMoveLeft())return;G.deadShown=true;showDead();}
 function showDead(){
  if(!G||G.over||G.won||isWon())return;
  recordResult('loss');
@@ -710,8 +817,8 @@ function clearHint(){if(hintTimer){clearTimeout(hintTimer);hintTimer=null;}
  document.querySelectorAll('.card.hint').forEach(function(e){e.classList.remove('hint');});
  document.querySelectorAll('.slot.hint').forEach(function(e){e.classList.remove('hint');});
  document.querySelectorAll('.pile.hintpile').forEach(function(e){e.classList.remove('hintpile');});}
-function updateHintBtn(){var b=$('hintBtn');if(!G||!b)return;b.textContent='💡 Подсказка ('+Math.max(0,G.hintsLeft)+')';b.disabled=(G.hintsLeft<=0);}
-function showHint(){if(!G||G.over)return;ensureAudio();
+function updateHintBtn(){var b=$('hintBtn');if(!G||!b)return;b.textContent='💡 Подсказка ('+Math.max(0,G.hintsLeft)+')';b.disabled=!!G.dealing||G.hintsLeft<=0;}
+function showHint(){if(!G||G.over||G.dealing)return;ensureAudio();
  if(G.hintsLeft<=0){toast('Подсказки закончились (лимит сложности)');return;}
  clearHint();
  var h=findHintMove();
@@ -726,7 +833,7 @@ function showHint(){if(!G||G.over)return;ensureAudio();
  sFlip();say('Подсказка, осталось '+G.hintsLeft);
  hintTimer=setTimeout(clearHint,1600);}
 function pushUndo(){undoStack.push(JSON.parse(JSON.stringify({stock:G.stock,waste:G.waste,found:G.found,tab:G.tab,score:G.score,moves:G.moves,redeals:G.redeals,moveLog:G.moveLog,recycledSinceMove:G.recycledSinceMove,drawsSinceRecycle:G.drawsSinceRecycle,cycleMark:G.cycleMark,drawHintStreak:G.drawHintStreak})));if(undoStack.length>60)undoStack.shift();}
-function doUndo(){if(!G||G.over||!undoStack.length)return;
+function doUndo(){if(!G||G.over||G.dealing||!undoStack.length)return;
  if(G.res==='loss')revokeResult();
  var s=undoStack.pop();G.stock=s.stock;G.waste=s.waste;G.found=s.found;G.tab=s.tab;G.score=s.score;G.moves=s.moves;G.redeals=s.redeals;G.moveLog=s.moveLog||[];G.recycledSinceMove=!!s.recycledSinceMove;G.drawsSinceRecycle=s.drawsSinceRecycle||0;G.cycleMark=s.cycleMark||0;G.drawHintStreak=s.drawHintStreak||0;G.deadShown=false;sel=null;clearHint();skeleStop();stopLoseMusic();render();sDraw();}
 function logMove(cardId,from,to){G.moveLog.push({card:cardId,from:from,to:to});if(G.moveLog.length>12)G.moveLog.shift();}
@@ -748,7 +855,7 @@ function moveRun(srcPile,srcIndex,dest){
  if(!G.won&&assistNow())scheduleRig();
  return true;}
 function draw(){
- if(G.over)return;
+ if(G.over||G.dealing)return;
  if(G.stock.length){var n=Math.min(G.draw,G.stock.length);for(var k=0;k<n;k++){var c=G.stock.pop();c.up=true;G.waste.push(c);}
   if(G.recycledSinceMove)G.drawsSinceRecycle=(G.drawsSinceRecycle||0)+n;
   G.moves++;stepPlayer();G.deadShown=false;startTimer();sDraw();sel=null;clearHint();render();if(assistNow())scheduleRig();}
@@ -759,7 +866,7 @@ function draw(){
  else invalid();}
 function invalid(){sInvalid();}
 function autoFoundFromSel(){if(!sel)return;for(var f=0;f<4;f++){if(moveRun(sel.pile,sel.index,'f'+f))return;}invalid();}
-function canAutoFinish(){if(!G||G.over)return false;if(G.stock.length||G.waste.length)return false;for(var c=0;c<7;c++){for(var i=0;i<G.tab[c].length;i++){if(!G.tab[c][i].up)return false;}}return true;}
+function canAutoFinish(){if(!G||G.over||G.dealing)return false;if(G.stock.length||G.waste.length)return false;for(var c=0;c<7;c++){for(var i=0;i<G.tab[c].length;i++){if(!G.tab[c][i].up)return false;}}return true;}
 function autoFinish(){if(!canAutoFinish())return;G.autoFin=true;say('Автодоводка');var iv=setInterval(function(){var moved=false;
  for(var c=0;c<7;c++){var a=G.tab[c];if(a.length){var top=a[a.length-1];for(var f=0;f<4;f++){if(canFound(top,f)){moveRun('t'+c,a.length-1,'f'+f);moved=true;break;}}}if(moved)break;}
  if(!moved||G.won){clearInterval(iv);G.autoFin=false;}},180);}
@@ -772,7 +879,7 @@ function win(){G.over=true;G.won=true;stopTimer();skeleStop();stopLoseMusic();sW
  saveST();
  trackEvent('game_end',{game_name:'solitaire',win:1,time:G.time,moves:G.moves,score:G.score,difficulty:set.diff,assist:set.assist});
  showEnd(true);}
-function giveUp(){if(!G||G.over)return;G.over=true;G.won=false;stopTimer();stopCelebrate();sLose();skeleStart();say('Партия окончена');
+function giveUp(){if(!G||G.over||G.dealing)return;G.over=true;G.won=false;stopTimer();stopCelebrate();sLose();skeleStart();say('Партия окончена');
  recordResult('loss');
  trackEvent('game_end',{game_name:'solitaire',win:0,reason:'giveup',time:G.time,moves:G.moves,score:G.score,difficulty:set.diff});
  showEnd(false);}
@@ -821,23 +928,24 @@ function renderPile(el,name){el.innerHTML='';var a=pileArr(name);
   if(ti>=0){el.appendChild(cardEl(a[ti],0,0,true,ti));}else{el.appendChild(slotEl(false));}
   return;}
  if(!a.length){el.appendChild(slotEl(false));el.style.height=tabH+'px';return;}
- var offs=[],total=0;
- for(var i=0;i<a.length-1;i++){var o=a[i].up?upOff():downOff();offs.push(o);total+=o;}
- var factor=1;
- if(total+ch>tabH&&total>0){factor=(tabH-ch)/total;}
- var top=0;
- for(var i2=0;i2<a.length;i2++){ if(i2>0){top+=offs[i2-1]*factor;} el.appendChild(cardEl(a[i2],0,top,a[i2].up,i2)); }
+ var col=+name.slice(1),tops=tabTops(col);
+ for(var i2=0;i2<a.length;i2++){
+  if(G.dealing&&!(G.dealt&&G.dealt[col+'_'+i2]))continue;
+  el.appendChild(cardEl(a[i2],0,tops[i2],a[i2].up,i2));}
  el.style.height=tabH+'px';}
 function render(){layout();
  ['stock','waste','f0','f1','f2','f3','t0','t1','t2','t3','t4','t5','t6'].forEach(function(n){var el=document.querySelector('.pile[data-pile="'+n+'"]');if(el)renderPile(el,n);});
  if(sel){var a=pileArr(sel.pile);for(var i=sel.index;i<a.length;i++){var el2=document.querySelector('.pile[data-pile="'+sel.pile+'"] .card[data-index="'+i+'"]');if(el2)el2.classList.add('sel');}}
  $('hTime').textContent=fmt(G.time);$('hMoves').textContent=G.moves;$('hScore').textContent=G.score;$('hDiff').textContent=DIFFS[set.diff].name;
- $('autoBtn').style.display=canAutoFinish()?'inline-block':'none';
- $('undoBtn').disabled=!undoStack.length;
+ var busy=!!G.dealing;
+ $('autoBtn').style.display=(!busy&&canAutoFinish())?'inline-block':'none';
+ $('undoBtn').disabled=busy||!undoStack.length;
+ $('giveBtn').disabled=busy;
  updateHintBtn();
- checkDead();}
+ dealChip(busy);
+ if(!busy)checkDead();}
 function tapHandler(pile,index){
- if(!G||G.over)return;
+ if(!G||G.over||G.dealing)return;
  if(pile==='stock'){sel=null;draw();return;}
  if(index<0){ if(sel){if(!moveRun(sel.pile,sel.index,pile))invalid();sel=null;render();} return; }
  if(sel){
@@ -850,6 +958,7 @@ function tapHandler(pile,index){
  else invalid();}
 var table=$('table');
 table.addEventListener('pointerdown',function(e){
+ if(DEAL.on){dealSkip();e.preventDefault();return;}
  if(!G||G.over||drag)return;
  var pileEl=e.target.closest('.pile');if(!pileEl||!pileEl.dataset.pile)return;
  var cardElm=e.target.closest('.card');
@@ -902,20 +1011,22 @@ function showStats(){
  $('stScore').textContent=ST.bestScore||'—';}
 function applySkin(){document.getElementById('wrap').setAttribute('data-skin',set.skin);}
 $('newBtn').onclick=function(){ensureAudio();newGame();};
-$('hintBtn').onclick=function(){showHint();};
-$('undoBtn').onclick=function(){ensureAudio();doUndo();};
-$('autoBtn').onclick=function(){ensureAudio();autoFinish();};
-$('giveBtn').onclick=function(){ensureAudio();giveUp();};
+$('hintBtn').onclick=function(){if(DEAL.on){dealSkip();return;}showHint();};
+$('undoBtn').onclick=function(){if(DEAL.on){dealSkip();return;}ensureAudio();doUndo();};
+$('autoBtn').onclick=function(){if(DEAL.on){dealSkip();return;}ensureAudio();autoFinish();};
+$('giveBtn').onclick=function(){if(DEAL.on){dealSkip();return;}ensureAudio();giveUp();};
 $('shareLinkBtn').onclick=shareGameLink;
 $('zenBtn').onclick=function(){setZen(!zen);};
 $('muteBtn').onclick=function(){set.mute=!set.mute;saveSet();ensureAudio();updateMuteBtn();if(set.mute){stopLoseMusic();try{window.speechSynthesis.cancel();}catch(e){}}else{sFlip();}};
-$('setBtn').onclick=function(){ensureAudio();$('diffSel').value=set.diff;$('assistSel').value=String(set.assist==null?1:set.assist);$('skinSel').value=set.skin;$('backSel').value=String(set.back||1);$('voiceChk').checked=!!set.voice;$('fxChk').checked=set.fx!==false;$('volSlider').value=Math.round(set.vol*100);$('volV').textContent=Math.round(set.vol*100)+'%';showStats();$('setOverlay').classList.add('show');};
+$('setBtn').onclick=function(){ensureAudio();$('diffSel').value=set.diff;$('assistSel').value=String(set.assist==null?1:set.assist);$('skinSel').value=set.skin;$('backSel').value=String(set.back||1);$('voiceChk').checked=!!set.voice;$('dealChk').checked=set.deal!==false;$('dealSpdSel').value=String(set.dealSpd||2);$('fxChk').checked=set.fx!==false;$('volSlider').value=Math.round(set.vol*100);$('volV').textContent=Math.round(set.vol*100)+'%';showStats();$('setOverlay').classList.add('show');};
 $('setClose').onclick=function(){$('setOverlay').classList.remove('show');};
 $('diffSel').onchange=function(e){set.diff=e.target.value;saveSet();};
 $('assistSel').onchange=function(e){set.assist=parseInt(e.target.value);if(isNaN(set.assist))set.assist=1;saveSet();toast('Помощь: '+({0:'выключена',1:'каждый ход',2:'через ход',3:'через два хода'})[set.assist]);trackEvent('settings_change',{game_name:'solitaire',setting:'assist',value:set.assist});};
 $('skinSel').onchange=function(e){set.skin=e.target.value;saveSet();applySkin();};
 $('backSel').onchange=function(e){set.back=parseInt(e.target.value)||1;saveSet();render();trackEvent('settings_change',{game_name:'solitaire',setting:'back',value:set.back});};
 $('voiceChk').onchange=function(e){set.voice=e.target.checked;saveSet();if(set.voice)say('Озвучка включена');};
+$('dealChk').onchange=function(e){set.deal=!!e.target.checked;saveSet();if(!set.deal)dealSkip();toast(set.deal?'Визуальная раздача включена':'Раздача без анимации');trackEvent('settings_change',{game_name:'solitaire',setting:'deal',value:set.deal?1:0});};
+$('dealSpdSel').onchange=function(e){set.dealSpd=parseInt(e.target.value)||2;saveSet();toast('Скорость раздачи: '+({1:'медленно',2:'обычно',3:'быстро'})[set.dealSpd]);trackEvent('settings_change',{game_name:'solitaire',setting:'deal_speed',value:set.dealSpd});};
 $('fxChk').onchange=function(e){set.fx=!!e.target.checked;saveSet();if(!set.fx){skeleStop();stopCelebrate();}trackEvent('settings_change',{game_name:'solitaire',setting:'fx',value:set.fx});};
 $('volSlider').oninput=function(e){set.vol=e.target.value/100;$('volV').textContent=e.target.value+'%';saveSet();ensureAudio();};
 /* v2.25: сброс статистики через свой оверлей (confirm в WebView не работает) */
@@ -935,12 +1046,12 @@ $('rulesBtn').onclick=function(){$('rulesOverlay').classList.add('show');};
 $('rulesClose').onclick=function(){$('rulesOverlay').classList.remove('show');};
 $('hubBtn').onclick=function(){goToHub();};
 var rzT=null;
-function relayout(){clearTimeout(rzT);rzT=setTimeout(function(){applyOrientation();if(G)render();if(fxOn)fxResize();},70);}
+function relayout(){clearTimeout(rzT);rzT=setTimeout(function(){if(DEAL.on)dealSkip();applyOrientation();if(G)render();if(fxOn)fxResize();},70);}
 window.addEventListener('resize',relayout);
 window.addEventListener('orientationchange',function(){setTimeout(relayout,120);setTimeout(relayout,450);});
 try{var mq=window.matchMedia('(orientation: landscape)');if(mq.addEventListener)mq.addEventListener('change',relayout);else if(mq.addListener)mq.addListener(relayout);}catch(e){}
-window.addEventListener('beforeunload',function(){abandonDeal();stopCelebrate();skeleStop();stopLoseMusic();});
-window.addEventListener('pagehide',function(){abandonDeal();});
+window.addEventListener('beforeunload',function(){dealCancel();abandonDeal();stopCelebrate();skeleStop();stopLoseMusic();});
+window.addEventListener('pagehide',function(){dealCancel();abandonDeal();});
 applySkin();$('verTag').textContent='v'+VER;updateMuteBtn();
 zen=autoZenWanted();document.body.classList.toggle('zen',zen);
 newGame();
