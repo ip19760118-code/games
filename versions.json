@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T12:20:20.104Z",
+ "generatedAt": "2026-12-24T12:25:31.807Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.72",
@@ -1247,6 +1247,16 @@
      "path": "hellgate/png/crosshair.png",
      "sha256": "25924f429eb02d55f14e890218e0fb0271924a329b353d63818ae20190629db5",
      "size": 1894
+    },
+    {
+     "path": "hellgate/png/crosshair_brackets.png",
+     "sha256": "cd0dfd8d8161dea2b8b9e5e68f740f32d8285d5a7f80635a7c9c443d6697c872",
+     "size": 2307
+    },
+    {
+     "path": "hellgate/png/crosshair_dot.png",
+     "sha256": "e2b2e0b03e4cc99b9b0218dc4831f6476ca5201eae812b79215e310d3db9fab6",
+     "size": 392
     },
     {
      "path": "hellgate/png/decor_barrel.png",
