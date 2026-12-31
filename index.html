@@ -60,8 +60,6 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 .hub-desc { margin: 0 10px 4px; color: #a8b4d8; font-size: clamp(12px, 3.4vw, 13.5px); line-height: 1.45; }
 .download-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 16px; margin-bottom: 10px; border-radius: 18px; border: 1px solid rgba(124, 255, 196, 0.5); background: linear-gradient(135deg, rgba(124, 255, 196, 0.14), rgba(51, 214, 255, 0.12)); color: #7cffc4; font-size: clamp(14px, 4vw, 16px); font-weight: 700; cursor: pointer; transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease; font-family: inherit; }
 .download-btn:active { transform: scale(0.98); background: linear-gradient(135deg, rgba(124, 255, 196, 0.24), rgba(51, 214, 255, 0.22)); }
-/* Счётчик НГ: +10% кегль, сверхжирный, оранжевый градиент — ярко в сердцевине
-   глифа, темнеет к кромкам. Fallback на сплошной оранжевый без background-clip. */
 .ny-line { margin: 0 0 12px; font-size: clamp(13.2px, 3.85vw, 15.95px); font-weight: 900; letter-spacing: .3px; line-height: 1.25; white-space: nowrap; color: #ff9a1f; filter: drop-shadow(0 1px 0 rgba(58,18,0,.6)) drop-shadow(0 0 10px rgba(255,138,20,.3)); }
 .ny-line.off { display: none; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -176,6 +174,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <button class="game-btn" data-game="chess" id="chessBtn"><span class="game-emoji">♟️</span><span class="game-text"><b>Шахматы <span class="tag-online">ONLINE</span></b><small>Игра с ИИ или с другом онлайн</small></span></button>
 <button class="game-btn" data-game="durak" id="durakBtn"><span class="game-emoji">🃏</span><span class="game-text"><b>Дурак <span class="tag-online">ONLINE</span></b><small>Подкидной, переводной, игра с ИИ или друзьями до 4</small></span></button>
 <button class="game-btn" data-game="poker" id="pokerBtn"><span class="game-emoji">♠️</span><span class="game-text"><b>Покер <span class="tag-online">ONLINE</span></b><small>Техасский Холдем No-Limit, до 9 игроков</small></span></button>
+<button class="game-btn" data-game="chervy" id="chervyBtn"><span class="game-emoji">♥️</span><span class="game-text"><b>Червы <span class="tag-online">ONLINE</span></b><small>Овальный стол, луна и дама пик · до 4 игроков или боты</small></span></button>
 <button class="game-btn" data-game="nardy" id="nardyBtn"><span class="game-emoji">🎲</span><span class="game-text"><b>Нарды <span class="tag-online">ONLINE</span></b><small>Классические длинные, игра с ИИ или с другом онлайн</small></span></button>
 <button class="game-btn" data-game="shashki" id="shashkiBtn"><span class="game-emoji">⚫</span><span class="game-text"><b>Шашки <span class="tag-online">ONLINE</span></b><small>Русские шашки, игра с ИИ или с другом онлайн</small></span></button>
 <button class="game-btn" data-game="minesweeper" id="minesBtn"><span class="game-emoji">💣</span><span class="game-text"><b>Сапёр</b><small>3 жизни, 3 уровня, скины, очки за жизни</small></span></button>
@@ -194,7 +193,7 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <button class="game-btn disabled" disabled><span class="game-emoji">🚧</span><span class="game-text"><b>Скоро</b><small>Здесь появится новая игра</small></span></button>
 </div>
 <p class="hub-foot">Новые игры появляются здесь регулярно</p>
-<p class="hub-ver" id="hubVer">hub v3.72 · <span class="plat" id="platTag">web</span></p>
+<p class="hub-ver" id="hubVer">hub v3.73 · <span class="plat" id="platTag">web</span></p>
 </div>
 </div>
 <div class="dl-overlay" id="dlOverlay" data-screen="1">
@@ -269,11 +268,11 @@ h1 { margin: 0 0 6px; font-size: clamp(24px, 7vw, 32px); color: #7cffc4; }
 <div class="dl-note">Настройки приложения открываются автоматически при развороте шторки.</div>
 </div>
 </details>
-<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.72 · web</div>
+<div class="dl-note" id="setVerNote" style="text-align:center;margin-top:14px">hub v3.73 · web</div>
 </div>
 </div>
 <script>
-const HUB_VER='3.72';
+const HUB_VER='3.73';
 const WIN_EXE_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr-Setup.exe';
 const APK_URL='https://github.com/ip19760118-code/games/releases/latest/download/IgrovojCentr.apk';
 const WIN_EXE_MIRROR='https://igrovoj-centr-mirror.ru/IgrovojCentr-Setup.exe';
@@ -295,9 +294,7 @@ Platform.close();
 try{document.getElementById('platTag').textContent=PLAT}catch(e){}
 try{gtag('set','user_properties',{platform:PLAT,hub_ver:HUB_VER})}catch(e){}
 /* Дни до Нового года: сегодняшний день НЕ считается. Разница календарных
-   полуночей в UTC — целое число без поправок на часовой пояс и летнее время.
-   Согласование: «Остался 1/21/31 день», «Осталось 2 дня / 5 дней / 11 дней».
-   Последний день (31 декабря) — «Завтра новый год!». */
+полуночей в UTC — целое число без поправок на часовой пояс и летнее время. */
 var NY_KEY='hub_ny_on',nyOn=true;
 try{nyOn=localStorage.getItem(NY_KEY)!=='0'}catch(e){}
 function nyDays(){
@@ -472,7 +469,7 @@ if(IS_FILE)return;
 try{
 if(navigator.connection&&navigator.connection.saveData)return;
 setTimeout(function(){
-['chess','seabattle','durak','poker','tetris','tictactoe','findpair','spider','dungeon','pyramid','hellgate'].forEach(function(g){
+['chess','seabattle','durak','poker','chervy','tetris','tictactoe','findpair','spider','dungeon','pyramid','hellgate'].forEach(function(g){
 var l=document.createElement('link');l.rel='prefetch';l.href='./'+g+'/';document.head.appendChild(l);
 });
 },1500);
@@ -485,6 +482,7 @@ const GAME_MAP={
 'fruit_samurai':'./fruit-samurai/','samurai':'./fruit-samurai/','fruit-samurai':'./fruit-samurai/',
 'chess':'./chess/','durak':'./durak/','nardy':'./nardy/','shashki':'./shashki/',
 'poker':'./poker/','holdem':'./poker/','холдем':'./poker/','покер':'./poker/','texas':'./poker/',
+'chervy':'./chervy/','черви':'./chervy/','червы':'./chervy/','hearts':'./chervy/',
 'minesweeper':'./minesweeper/','mines':'./minesweeper/',
 'crystals':'./crystals/','solitaire':'./solitaire/',
 'spider':'./spider/','паук':'./spider/','spider_solitaire':'./spider/',
@@ -499,7 +497,7 @@ const GAME_MAP={
 };
 [['trendCatchBtn','trend-catch'],['lightsOutBtn','lights-out'],['arkanoidBtn','arkanoid'],['dominoBtn','domino'],
 ['shooterBtn','shooter'],['fruitSamuraiBtn','fruit-samurai'],['chessBtn','chess'],['durakBtn','durak'],
-['pokerBtn','poker'],['nardyBtn','nardy'],['shashkiBtn','shashki'],['minesBtn','minesweeper'],
+['pokerBtn','poker'],['chervyBtn','chervy'],['nardyBtn','nardy'],['shashkiBtn','shashki'],['minesBtn','minesweeper'],
 ['crystalsBtn','crystals'],['solitaireBtn','solitaire'],['seabattleBtn','seabattle'],['mahjongBtn','mahjong'],
 ['tetrisBtn','tetris'],['pyatnashkiBtn','pyatnashki'],['tictactoeBtn','tictactoe'],['findpairBtn','findpair'],
 ['spiderBtn','spider'],['dungeonBtn','dungeon'],['pyramidBtn','pyramid'],['hellgateBtn','hellgate']].forEach(function(p){
@@ -570,9 +568,7 @@ if(UPD_AVAILABLE)try{Platform.toast('Доступна v'+SRV_HUB+' — ⚙️ �
 });
 </script>
 <script>
-/* Снег + пасхалка «Дед Мороз с лопатой» (спрайты jpg/dm1…dm6.png, 256×256).
-   Дед Мороз вдвое меньше и вдвое медленнее; снег вылетает ИЗ ЛОПАТЫ на
-   последнем кадре. Свайп у нижней кромки засчитывается уже во время движения. */
+/* Снег + пасхалка «Дед Мороз с лопатой» (спрайты jpg/dm1…dm6.png, 256×256). */
 (function snowFX(){
 var cv=document.getElementById('snowLayer');if(!cv)return;
 var ctx=cv.getContext('2d');if(!ctx)return;
@@ -1058,6 +1054,6 @@ if(window.AppBridge&&window.AppBridge.openSettings&&appAcc)appAcc.style.display=
 }catch(e){}
 })();
 </script>
-<script src="./js/hub-ver.js"></script>
+<script src="./js/hub-ver.js" onerror="void 0"></script>
 </body>
 </html>
