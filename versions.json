@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-24T16:26:54.765Z",
+ "generatedAt": "2026-12-31T10:33:30.892Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
-  "version": "3.72",
+  "version": "3.73",
   "files": [
    {
     "path": "index.html",
-    "sha256": "88c597be221c9b9ec17e62cad323e2786b3ca74cb5a868f62fb83c6ec97e9817",
-    "size": 72062
+    "sha256": "a580b7acfdbf15da0045daf735d102b6d1f578813daf8361103912c873f757ba",
+    "size": 71755
    },
    {
     "path": "js/platform.js",
@@ -106,7 +106,7 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "8ef52476fb3a46d1b11446f61161211a66776f993cef3f093727e467c04aa61e",
+    "sha256": "431d2d97ca24ac35b772fb20aa42d410cc8d237abe2461581e9ba1a3f53f771a",
     "size": 1722
    }
   ]
