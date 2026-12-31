@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T10:33:30.892Z",
+ "generatedAt": "2026-12-31T10:39:16.221Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.73",
@@ -106,8 +106,8 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "431d2d97ca24ac35b772fb20aa42d410cc8d237abe2461581e9ba1a3f53f771a",
-    "size": 1722
+    "sha256": "fe6d831988d0d46cc4ac5a99139b7796957c041d17aa2d4d5444ce6e9a4bb278",
+    "size": 1787
    }
   ]
  },
@@ -1507,6 +1507,43 @@
      "path": "hellgate/png/pickup_shotgun.png",
      "sha256": "1e51b40c535a93a5e627a64c138c44ac10395bac1f4280ee706ef87495af97b5",
      "size": 4914
+    }
+   ]
+  },
+  "chervy": {
+   "version": "1.02",
+   "online": true,
+   "addedAt": "2026-12-31",
+   "files": [
+    {
+     "path": "chervy/img/back1.png",
+     "sha256": "1466a36d24be60faf90d9d4d31863af2008e03da02296e83584c3b8c32c21a6d",
+     "size": 1061096
+    },
+    {
+     "path": "chervy/img/back2.png",
+     "sha256": "84556e452b74e8ec30c14b9910a76723b645d8118d5239777380a8cd6f9bab05",
+     "size": 1172276
+    },
+    {
+     "path": "chervy/img/back3.png",
+     "sha256": "125876507a5d59bd3d8828925c2912ba06858489dbf58844816f373a12b34fe4",
+     "size": 1140379
+    },
+    {
+     "path": "chervy/img/back4.png",
+     "sha256": "5eb9cfbc31335c047992ffe3f93801651616817f2e896e4b8426cf6ee2216d08",
+     "size": 1213856
+    },
+    {
+     "path": "chervy/img/back5.png",
+     "sha256": "02f2879ac0569f3393af382044d2c582f6cc9e7021241f5c1108c387fc1a415c",
+     "size": 988010
+    },
+    {
+     "path": "chervy/index.html",
+     "sha256": "4721de1e6c07c7f78fe3c6bc90f302c47d90d6056713f0a9b1f55eec63bc6759",
+     "size": 125102
     }
    ]
   }
