@@ -13,7 +13,7 @@ window.Platform={name:'web',init:function(o){try{if(o&&o.bg)document.documentEle
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%}
 body{background:radial-gradient(125% 95% at 50% -5%,#31200e,var(--room) 55%,#080402);color:var(--txt);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 #app{height:100vh;height:100dvh;display:flex;flex-direction:column}
-::-webkit-scrollbar{width:9px;height:7px}::-webkit-scrollbar-track{background:#1b1006;border-radius:8px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),#9c7226);border-radius:8px;border:2px solid #1b1006}::-webkit-scrollbar-thumb:hover{background:var(--gold2)}
+::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-track{background:#1b1006;border-radius:8px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold2),var(--gold) 55%,#9c7226);border-radius:8px;border:2px solid #1b1006}::-webkit-scrollbar-thumb:hover{background:linear-gradient(#fff0c4,var(--gold2))}
 *{scrollbar-color:var(--gold) #1b1006;scrollbar-width:thin}
 #top{background:linear-gradient(180deg,#3d2411,#231205);border-bottom:1px solid rgba(232,182,76,.45);box-shadow:0 6px 22px rgba(0,0,0,.6);padding:calc(7px + env(safe-area-inset-top,0px)) 14px 7px;z-index:800;position:relative;flex:none}
 body.nostart #top{display:none}
@@ -28,7 +28,7 @@ body.nostart #top{display:none}
 .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#c68f2c);color:#2a1704;border-color:#f9e6ae;font-weight:800}
 .btn.gold:hover{box-shadow:0 0 18px rgba(232,182,76,.6)}
 .btn.big{font-size:15px;padding:12px 16px;border-radius:12px}
-.btn.ico{flex:0 0 auto;padding:11px 13px;min-width:46px;font-size:17px;line-height:1}
+.btn.ico{flex:0 0 auto;padding:10px 13px;min-width:46px;font-size:17px;line-height:1}
 .btn.off{color:var(--mut);border-color:rgba(185,168,136,.35)}
 .btn.danger{border-color:rgba(255,93,93,.5);color:#ff9a9a}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
@@ -168,7 +168,6 @@ body.online #pChip{display:none}
 @keyframes dot{40%{transform:translateY(-4px)}80%{opacity:.3}}
 #scene.passing #hintBar{opacity:0}
 #scene.compact #status{font-size:12px}
-#scene.compact #hintBar .in{padding:2px 4px}
 #banner{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:500;pointer-events:none;font:italic 800 clamp(19px,4.2vmin,40px)/1.15 Georgia,serif;color:var(--ivory);text-align:center;text-shadow:0 0 24px rgba(0,0,0,.9),0 3px 10px rgba(0,0,0,.95);opacity:0;padding:0 14px;max-width:94%}
 #banner.show{animation:ban 1.9s ease forwards}
 #banner.gold{color:var(--gold2)}#banner.red{color:#ff97a0}
@@ -182,11 +181,11 @@ body.online #pChip{display:none}
 #passBar.show{display:flex}
 #passBar .inf{font:600 12.5px system-ui;min-width:0;overflow:hidden;text-overflow:ellipsis}#passBar .inf b{color:var(--gold2)}
 #passBar .cnt{font:800 13px system-ui;color:var(--mut);flex:none}#passBar .cnt.ok{color:var(--ok)}
-#passBtn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
 #passBtn{flex:none;font-size:22px;font-weight:900;padding:4px 16px;line-height:1;letter-spacing:0}
+#passBtn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
 #overlay{position:absolute;inset:0;z-index:600;display:flex;align-items:flex-start;justify-content:center;background:rgba(12,6,2,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);padding:16px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 #overlay.off{display:none}
-.panel{background:linear-gradient(170deg,#33210f,#1a0f05 70%);border:1.5px solid rgba(232,182,76,.55);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.8),inset 0 1px 0 rgba(246,217,138,.25);padding:24px 26px;max-width:660px;width:100%;text-align:center;animation:pin .4s cubic-bezier(.2,.9,.3,1.2);margin:auto}
+.panel{position:relative;background:linear-gradient(170deg,#33210f,#1a0f05 70%);border:1.5px solid rgba(232,182,76,.55);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.8),inset 0 1px 0 rgba(246,217,138,.25);padding:24px 26px;max-width:660px;width:100%;text-align:center;animation:pin .4s cubic-bezier(.2,.9,.3,1.2);margin:auto}
 @keyframes pin{from{opacity:0;transform:translateY(20px) scale(.97)}}
 .panel h1{font:italic 800 clamp(30px,6vmin,50px)/1 Georgia,serif;color:var(--gold2);text-shadow:0 0 26px rgba(232,182,76,.45)}
 .panel h1 b{color:var(--ruby);font-style:normal}
@@ -196,6 +195,8 @@ body.online #pChip{display:none}
 .panel .row .btn.big{flex:1 1 auto;min-width:0}
 .panel .stats{margin-top:14px;font:600 12px system-ui;color:var(--mut)}
 .panel .honest{display:inline-flex;gap:6px;margin-top:10px;font:600 11px system-ui;color:var(--ok);border:1px solid rgba(62,207,142,.4);border-radius:20px;padding:4px 12px;background:rgba(62,207,142,.08)}
+.startTools{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.startTools .btn{padding:7px 10px;font-size:15px;line-height:1;min-width:38px}
 .modes{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
 .mode{display:flex;align-items:center;gap:11px;background:rgba(0,0,0,.3);border:1px solid rgba(232,182,76,.32);border-radius:13px;padding:11px 13px;cursor:pointer;text-align:left;color:var(--txt);font-family:inherit;transition:.16s}
 .mode:hover{border-color:var(--gold2);box-shadow:0 0 12px rgba(232,182,76,.3)}
@@ -221,16 +222,20 @@ body.online #pChip{display:none}
 #waitVeil .big{width:56px;height:56px;border:4px solid rgba(232,182,76,.22);border-top-color:var(--gold2);border-radius:50%;animation:sp .8s linear infinite}
 #waitVeil .wt{font:italic 800 clamp(18px,4vmin,26px)/1.25 Georgia,serif;color:var(--gold2)}
 #waitVeil .ws{font:600 12.5px system-ui;color:var(--mut);max-width:340px}
-#waitVeil .btn{margin-top:4px}
-#modal{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;background:rgba(10,5,2,.74);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:14px;touch-action:pan-x pan-y;overscroll-behavior:none}
+#modal{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;background:rgba(10,5,2,.74);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:14px;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #modal.show{display:flex}
-#modalBox{max-width:560px;width:100%;max-height:90vh;max-height:90dvh;display:flex;min-height:0}
-#modalBox .panel{display:flex;flex-direction:column;text-align:left;padding:20px 22px;overflow:hidden;min-height:0}
+#modalBox{max-width:560px;width:100%;display:flex;min-height:0;margin:auto}
+#modalBox .panel{display:flex;flex-direction:column;text-align:left;padding:20px 22px;overflow:hidden;min-height:0;max-height:100%}
 #modalBox h2{text-align:center;flex:none}
-.mbody{flex:1 1 auto;min-height:0;overflow:auto;margin:10px 0 12px;padding-right:4px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
-#modal.drawer{align-items:stretch;justify-content:flex-end;background:rgba(8,4,1,.55);backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
-#modal.drawer #modalBox{max-width:390px;width:min(390px,100vw);max-height:none;height:100%}
-#modal.drawer .panel{position:relative;height:100%;border-radius:0;border:0;border-left:1.5px solid rgba(232,182,76,.55);padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(14px + var(--sab));animation:din .3s cubic-bezier(.2,.9,.3,1)}
+.mbody{flex:1 1 auto;min-height:0;max-height:min(62vh,62dvh);overflow-y:auto;overflow-x:hidden;margin:10px 0 12px;padding-right:6px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--gold) #1b1006}
+.mbody::-webkit-scrollbar{width:10px}
+.mbody::-webkit-scrollbar-track{background:#1b1006;border-radius:8px;border:1px solid rgba(232,182,76,.18)}
+.mbody::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#9c7226);border-radius:8px;border:2px solid #1b1006}
+.mbody::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#fff0c4,var(--gold2))}
+#modal.drawer{align-items:stretch;justify-content:flex-end;background:rgba(8,4,1,.55);backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;overflow:hidden}
+#modal.drawer #modalBox{max-width:390px;width:min(390px,100vw);height:100%;margin:0}
+#modal.drawer .panel{position:relative;height:100%;max-height:100%;border-radius:0;border:0;border-left:1.5px solid rgba(232,182,76,.55);padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(14px + var(--sab));animation:din .3s cubic-bezier(.2,.9,.3,1)}
+#modal.drawer .mbody{max-height:none}
 @keyframes din{from{opacity:0;transform:translateX(40px)}}
 .xbtn{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:36px;height:36px;border-radius:10px;background:#1b1006;border:1px solid rgba(232,182,76,.4);color:var(--gold2);font:700 15px system-ui;cursor:pointer;z-index:3}
 .xbtn:hover{border-color:var(--gold2);box-shadow:0 0 12px rgba(232,182,76,.4)}
@@ -290,7 +295,6 @@ table.score tr.champ td.tot{color:#ffe9a8}
 .pn em{font-style:normal;font-size:11px;color:var(--mut);display:block}
 .mnote{font:600 12.5px system-ui;color:var(--gold2);background:rgba(232,182,76,.1);border:1px solid rgba(232,182,76,.35);border-radius:10px;padding:8px 11px;margin-top:10px;text-align:center}
 .mnote.win{color:#ff97a0;border-color:rgba(216,50,74,.5);background:rgba(126,18,32,.2);font-size:14.5px}
-.mnote.err{color:#ffb9b9;border-color:rgba(255,93,93,.5);background:rgba(126,18,32,.3)}
 .rules{font-size:13.5px}
 .rules h3{font:800 12.5px system-ui;color:var(--gold2);text-transform:uppercase;letter-spacing:.9px;margin:12px 0 5px}
 .rules h3:first-child{margin-top:0}
@@ -317,9 +321,9 @@ table.score tr.champ td.tot{color:#ffe9a8}
 #grain{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:.05;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/></filter><rect width="140" height="140" filter="url(%23n)" opacity=".6"/></svg>')}
 #sab{position:fixed;left:0;bottom:0;width:0;height:var(--sab);pointer-events:none;visibility:hidden}
 @media(max-width:860px){.btn .bl{display:none}.btn{padding:8px 9px}#foot .btn .bl{display:inline}.rb-btns .btn .bl{display:inline}}
-@media(max-width:760px){#top{padding-left:9px;padding-right:9px}#logo{font-size:19px}#ctrl{gap:5px}.btn{padding:7px 8px}#top .r2{gap:6px}.chip{font-size:11px;padding:2px 8px}.panel{padding:18px 15px;border-radius:15px}.panel .row .btn.big{font-size:14px;padding:11px 12px}#modal.drawer #modalBox{max-width:none;width:100vw}#modal.drawer .panel{border-left:0}.presets{grid-template-columns:1fr}.panel h1{font-size:34px}table.score td{font-size:13.5px;padding:6px 4px}.pn .av{width:22px;height:22px}.pl{width:22px;height:22px;font-size:11px}#foot{padding:6px 9px calc(6px + var(--sab));gap:6px}#foot .btn{font-size:12px;padding:8px 9px}}
-@media(max-width:400px){#logo{font-size:17px}#ctrl{gap:4px}.btn{padding:7px}.btn svg{width:15px;height:15px}.panel{padding:15px 12px}.felt .lb{font-size:9px}.ltrick{gap:7px}.ltw .mini{width:52px;height:73px;font-size:18px}#foot .btn{font-size:11.5px;padding:8px 7px}.panel .row .btn.big{font-size:13.5px;padding:10px 10px}#passBar .inf{font-size:11.5px}#passBtn{font-size:20px;padding:4px 13px}}
-@media(max-height:430px){#top{padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:4px}#top .r2{margin-top:4px}#logo{font-size:17px}.panel{padding:14px}.panel .tag{margin:6px 0 10px;font-size:12px}#foot{padding:4px 9px calc(4px + var(--sab))}#foot .btn{padding:6px 8px}}
+@media(max-width:760px){#top{padding-left:9px;padding-right:9px}#logo{font-size:19px}#ctrl{gap:5px}.btn{padding:7px 8px}#top .r2{gap:6px}.chip{font-size:11px;padding:2px 8px}.panel{padding:18px 15px;border-radius:15px}.panel .row .btn.big{font-size:14px;padding:11px 12px}#modal.drawer #modalBox{max-width:none;width:100vw}#modal.drawer .panel{border-left:0}.presets{grid-template-columns:1fr}.panel h1{font-size:34px}table.score td{font-size:13.5px;padding:6px 4px}.pn .av{width:22px;height:22px}.pl{width:22px;height:22px;font-size:11px}#foot{padding:6px 9px calc(6px + var(--sab));gap:6px}#foot .btn{font-size:12px;padding:8px 9px}.startTools{top:8px;right:8px}}
+@media(max-width:400px){#logo{font-size:17px}#ctrl{gap:4px}.btn{padding:7px}.btn svg{width:15px;height:15px}.panel{padding:15px 12px}.felt .lb{font-size:9px}.ltrick{gap:7px}.ltw .mini{width:52px;height:73px;font-size:18px}#foot .btn{font-size:11.5px;padding:8px 7px}.panel .row .btn.big{font-size:13.5px;padding:10px 10px}#passBar .inf{font-size:11.5px}#passBtn{font-size:20px;padding:4px 13px}.panel h1{font-size:30px}}
+@media(max-height:430px){#top{padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:4px}#top .r2{margin-top:4px}#logo{font-size:17px}.panel{padding:14px}.panel .tag{margin:6px 0 10px;font-size:12px}#foot{padding:4px 9px calc(4px + var(--sab))}#foot .btn{padding:6px 8px}.mbody{max-height:52vh}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.08s!important}.amb{animation:none}#waitVeil .big,.spin{animation-duration:1.2s!important}}
 </style></head><body class="nostart">
 <div id="app">
@@ -343,12 +347,14 @@ table.score tr.champ td.tot{color:#ffe9a8}
 <div id="hintBar"><div class="in"><div id="status">Добро пожаловать за стол!</div></div></div>
 <div id="banner"></div><canvas id="parts"></canvas>
 <div id="passBar"><span class="inf" id="passInfo"></span><span class="cnt" id="passCnt">0/3</span><button class="btn gold" id="passBtn" disabled aria-label="Передать">←</button></div>
-<div id="overlay"><div class="panel"><h1><b>♥</b> Червы</h1><p class="tag">Овальный стол, честная раздача и трое соперников с характером.<br>Играйте с ботами или создайте комнату — до 4 игроков онлайн, свободные места займут боты.</p>
+<div id="overlay"><div class="panel">
+<div class="startTools"><button class="btn" id="startRules" title="Правила" aria-label="Правила">📖</button><button class="btn" id="startSet" title="Настройки" aria-label="Настройки">⚙️</button><button class="btn" id="startMute" title="Звук" aria-label="Звук">🔊</button></div>
+<h1><b>♥</b> Червы</h1><p class="tag">Овальный стол, честная раздача и трое соперников с характером.<br>Играйте с ботами или создайте комнату — до 4 игроков онлайн, свободные места займут боты.</p>
 <div class="modes"><button class="mode primary" id="mBots"><span class="ic">🤖</span><span><b>Играть с ботами</b><small>Вы + Трус, Балбес и Бывалый · без сети</small></span></button><button class="mode" id="mHost"><span class="ic">👥</span><span><b>Создать комнату</b><small>Онлайн до 4 игроков · пустые места займут боты</small></span></button><button class="mode" id="mJoin"><span class="ic">🎯</span><span><b>Зайти по коду</b><small>Комната уже создана · 6 символов</small></span></button></div>
 <div class="joinrow" id="joinRow"><input id="joinInput" maxlength="6" placeholder="ABC123" autocomplete="off" spellcheck="false"><button class="btn" id="joinCancel">Отмена</button><button class="btn gold" id="joinGo">Войти</button></div>
 <div class="netmsg" id="netMsg"></div>
 <div class="netrow" id="netRow"><button class="btn" id="netRetry">↻ Повторить</button><button class="btn gold" id="netBots">🤖 Играть с ботами</button></div>
-<div class="stats" id="startStats"></div><div class="honest">✓ Без читов — боты не видят ваши карты</div><div class="ver" id="verTag">v1.05</div></div></div>
+<div class="stats" id="startStats"></div><div class="honest">✓ Без читов — боты не видят ваши карты</div><div class="ver" id="verTag">v1.07</div></div></div>
 </main>
 <footer id="foot"><button class="btn gold" id="shareGameBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg><span class="bl">Поделиться игрой</span></button><button class="btn" id="gameMenuBtn"><svg viewBox="0 0 24 24"><path d="M11 3L2 11h3v10h6v-6h2v6h6V11h3z"/></svg><span class="bl">В меню игры</span></button></footer>
 </div>
@@ -357,7 +363,7 @@ table.score tr.champ td.tot{color:#ffe9a8}
 <noscript><p style="padding:20px">Для игры включите JavaScript.</p></noscript>
 <script>
 "use strict";
-var VER='1.05';
+var VER='1.07';
 const $=s=>document.getElementById(s),scene=$('scene'),cardsBox=$('cards'),platesBox=$('plates'),spotsBox=$('spots'),modalEl=$('modal'),modalBox=$('modalBox'),ABORT='abort';
 const SU=['c','d','s','h'],SC={c:'♣',d:'♦',s:'♠',h:'♥'},SN={c:'трефы',d:'бубны',s:'пики',h:'червы'},SO={c:0,d:1,s:2,h:3},SPD=[.6,1,1.8],SPDN=['Медленный','Обычный','Быстрый'],DIFFN=['Лёгкий','Средний','Сложный'],DIFFD=['Боты чаще ошибаются — спокойная игра.','Разумная игра без подсказок — классический баланс.','Боты считают масти, берегут даму и охотятся за луной.'];
 const RL={11:'В',12:'Д',13:'К',14:'Т'},rl=r=>RL[r]||''+r,isQ=c=>c.s==='s'&&c.r===12,cname=c=>rl(c.r)+SC[c.s],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -440,32 +446,39 @@ let maxHW=hw/2,maxExt=hh/2,maxTop=hh/2;
 for(let i=0;i<n;i++){const a=Math.abs((i-mid)*rot)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),halfW=(hw*c+hh*s)/2,halfH=(hh*c+hw*s)/2,b=Math.pow(Math.abs(i-mid),1.5)*bk;
 maxHW=Math.max(maxHW,halfW);maxExt=Math.max(maxExt,b+halfH);maxTop=Math.max(maxTop,halfH-b)}
 const margin=compact?10:24;
-/* v1.05: первые 2 взятки веер сжат до 82%; шаг никогда не больше fit — карты не выходят за экран */
-const avail=Math.max(40,W-2*margin-2*maxHW),fit=avail/Math.max(1,n-1);
-const openC=(G.trickNo<=2&&n>=10)?.82:1;
-const step=n>1?Math.min(fit,clamp(fit*openC,hw*.5,hw*1.14)):0;
-const handW=(n-1)*step+2*maxHW,handL=W/2-handW/2;
-const yBase=H-(compact?10:14)-SAFEB-maxExt-CH,handTop=yBase-maxTop;
-const p0w=pw(0),p0h=ph(0),youLeft=handL-p0w-16>=6;
-const youX=youLeft?handL-12-p0w/2:margin+p0w/2,youY=youLeft?yBase:H-SAFEB-p0h/2-6;
-const hintH=compact?42:48,tableBottomMax=handTop-hintH,topUsed=ph(2)+12;
-const availH=Math.max(118,tableBottomMax-topUsed),tw=Math.min(W*(compact?.965:.92),1180);
-const th=Math.max(118,Math.min(availH*.98,tw*(compact?.8:.56),560));
-const cy=Math.max(topUsed+th/2,topUsed+availH/2-th*.25),cx=W/2;
-const tl=cx-tw/2,tr=cx+tw/2,tt=cy-th/2,tb=cy+th/2,flat=th/tw<.34,bandCy=(tb+handTop)/2;
+const meP=P[MY_ID],nHand=Math.max(1,(meP&&meP.hand&&meP.hand.length)||13);
+const avail=Math.max(40,W-2*margin-2*maxHW),fitHand=avail/Math.max(1,nHand-1);
+const openC=(G.trickNo<=2&&nHand>=10)?.82:1;
+const step=nHand>1?Math.min(fitHand,clamp(fitHand*openC,hw*.5,hw*1.14)):0;
+const handW=(nHand-1)*step+2*maxHW;
+/* v1.07: под рукой раньше резервировалось margin+CH — половина этой пустоты уходит столу */
+const p0w=pw(0),p0h=ph(0),hintH=compact?34:40,wideBand=(W>=620&&W>H*1.15);
+const bandH=wideBand?Math.max(p0h,hintH)+16:p0h+6+hintH+12;
+const topUsed=ph(2)+12,dead=(compact?10:14)+CH,give=dead*.5;
+const need=topUsed+60+bandH+maxTop+maxExt+SAFEB;
+const bottomPad=clamp(H-need,6,dead-give);
+const yBase=H-SAFEB-bottomPad-maxExt,handTop=yBase-maxTop,bandTop=handTop-bandH;
+const myX=margin+p0w/2,myY=wideBand?bandTop+bandH/2:bandTop+p0h/2+4;
+const hintY=wideBand?bandTop+bandH/2:bandTop+p0h+6+hintH/2+4;
+const bandW=Math.max(170,W-(wideBand?2*(margin+p0w+16):2*margin));
+const availH=Math.max(60,bandTop-topUsed),tw=Math.min(W*(compact?.965:.92),1180);
+let th=Math.min(Math.max(availH*.98,76),tw*(compact?.8:.56),560);
+if(th>availH)th=availH;
+const cy=topUsed+th/2+Math.max(0,(availH-th)*.35),cx=W/2;
+const tl=cx-tw/2,tr=cx+tw/2,tt=cy-th/2,tb=cy+th/2,flat=th/tw<.34;
 const sN=flat?.44:compact?.52:.6,nW=CW*sN,nH=CH*sN,nStep=Math.min(nW*.55,tw*(flat?.5:.44)/(n-1)),nY=tt+8+nH/2;
 const northBB={l:cx-((n-1)*nStep+nW)/2,r:cx+((n-1)*nStep+nW)/2,t:nY-nH/2,b:nY+nH/2};
 const sW=flat?.5:compact?.52:.6,colW=CH*sW,cardH=CW*sW,colCy=flat?cy:cy+th*.05;
 const topLimit=flat?tt+8:northBB.b+ph(1)+12,maxColH=Math.max(cardH+16,Math.min(2*(colCy-topLimit),2*(tb-10-colCy)));
 const cStep=Math.max(3,Math.min(colW*.2,(maxColH-cardH)/(n-1))),colH=(n-1)*cStep+cardH,colTop=colCy-colH/2;
 const wx=tl+colW/2+10,ex=tr-colW/2-10;
-const plate=[{x:youX,y:youY},
+const plate=[{x:myX,y:myY},
 flat?{x:cx-tw*.36,y:Math.max(ph(1)/2+4,tt-ph(1)/2-8)}:{x:clamp(wx,pw(1)/2+6,W-pw(1)/2-6),y:Math.max(ph(1)/2+4,colTop-ph(1)/2-8)},
 {x:cx,y:Math.max(ph(2)/2+4,tt-ph(2)/2-8)},
 flat?{x:cx+tw*.36,y:Math.max(ph(3)/2+4,tt-ph(3)/2-8)}:{x:clamp(ex,pw(3)/2+6,W-pw(3)/2-6),y:Math.max(ph(3)/2+4,colTop-ph(3)/2-8)}];
 const spot=flat?[{x:cx+tw*.07,y:cy+th*.16},{x:cx-tw*.26,y:cy+th*.02},{x:cx-tw*.07,y:cy-th*.04},{x:cx+tw*.26,y:cy+th*.02}]:[{x:cx,y:cy+th*.2},{x:cx-tw*.22,y:cy+th*.02},{x:cx,y:cy-th*.18},{x:cx+tw*.22,y:cy+th*.02}];
 const colBB=i=>({l:(i===1?wx:ex)-colW/2,r:(i===1?wx:ex)+colW/2,t:colTop,b:colTop+colH});
-const g={W,H,cx,cy,tw,th,tt,tb,spot,plate,flat,compact,bandCy,hand:{step,yBase,rot,bk,s:hs,top:handTop},north:{y:nY,step:nStep,s:sN},col:{y:colCy,step:cStep,s:sW,x1:wx,x3:ex}};
+const g={W,H,cx,cy,tw,th,tt,tb,spot,plate,flat,compact,bandCy:hintY,hintY,passY:hintY,bandW,hand:{step,yBase,rot,bk,s:hs,top:handTop},north:{y:nY,step:nStep,s:sN},col:{y:colCy,step:cStep,s:sW,x1:wx,x3:ex}};
 g.ts=fitScale(g,[northBB,colBB(1),colBB(3)]);return g}
 function setPos(el,x,y,r,s,z){if(!isFinite(x)||!isFinite(y))return;el.style.transform=`translate(${(x-CW/2).toFixed(1)}px,${(y-CH/2).toFixed(1)}px) rotate(${(r||0).toFixed(2)}deg) translateY(var(--lift,0px)) scale(${s})`;el.style.zIndex=z}
 function layout(){const g=GEO=geom(),tw=$('tableWrap');tw.style.left=g.cx-g.tw/2+'px';tw.style.top=g.cy-g.th/2+'px';tw.style.width=g.tw+'px';tw.style.height=g.th+'px';
@@ -478,7 +491,9 @@ else if(rp===2)setPos(c.el,g.cx+(i-mid)*g.north.step,g.north.y,0,g.north.s,60+i)
 else setPos(c.el,rp===1?g.col.x1:g.col.x3,g.col.y+(i-mid)*g.col.step,90,g.col.s,60+i)})});
 G.trick.forEach((e,i)=>{if(e.c.zone==='trick')setPos(e.c.el,g.spot[rel(e.p)].x,g.spot[rel(e.p)].y,e.c.jr,g.ts,220+i)});
 spotEls.forEach((el,i)=>{el.style.left=g.spot[i].x+'px';el.style.top=g.spot[i].y+'px';el.style.width=CW*g.ts+'px';el.style.height=CH*g.ts+'px';el.classList.toggle('filled',G.trick.some(e=>rel(e.p)===i))});
-$('hintBar').style.top=g.bandCy+'px';$('passBar').style.top=g.bandCy+'px';pResize()}
+const hb=$('hintBar'),pb=$('passBar');
+hb.style.top=g.hintY+'px';hb.style.maxWidth=g.bandW+'px';
+pb.style.top=g.passY+'px';pb.style.maxWidth=g.bandW+'px';pResize()}
 const scheduleLayout=()=>{if(layoutRaf)return;layoutRaf=requestAnimationFrame(()=>{layoutRaf=0;layout()})};
 /* ---------- DOM ---------- */
 function buildDeck(){let id=0;for(const s of SU)for(let r=2;r<=14;r++){const c={id:id++,s,r,el:null,zone:'deck',jr:0,owner:-1};const el=document.createElement('div');el.className='card down gone';el.dataset.id=c.id;el.tabIndex=-1;el.setAttribute('role','button');el.setAttribute('aria-label',cname(c));
@@ -515,7 +530,7 @@ const mk=(t,f,cls)=>{const b=document.createElement('button');b.className='btn'+
 mk('📤 Пригласить',shareInvite);mk('📱 QR',showQr);mk('🔢 Код',copyCode);
 if(roomData&&roomData.status==='waiting'&&isHost())mk('▶ Начать',hostStart,'gold');
 if(roomData&&roomData.state&&roomData.state.result)mk('🔄 Реванш',requestRematch,'gold');
-mk(G.snd?'🔊 Звук':'🔇 Тихо',()=>{wake();G.snd=!G.snd;applyGain();muteUI();save();if(G.snd)sfx.click();renderRoomExtra()});
+mk(G.snd?'🔊 Звук':'🔇 Тихо',()=>{toggleSound();renderRoomExtra()});
 mk('📖 Правила',()=>{sfx.click();openModal(RULES,{pause:false})});
 mk('⚙️ Настройки',()=>{wake();sfx.click();openModal(buildSettings(),{pause:false,drawer:true})});
 mk('📊 Счёт',()=>{sfx.click();if(G.phase==='start'){banner('Партия ещё не началась','mini',1.2);return}openModal('<h2>Таблица очков</h2><div class="mbody">'+scoreTable(G.over)+'</div><div class="row"><button class="btn gold big" data-act="ok" data-esc>Закрыть</button></div>',{pause:false})});
@@ -700,7 +715,8 @@ const RULES=`<h2>Правила «Червей»</h2><div class="mbody"><div cla
 <h3>Розыгрыш</h3><ul><li>Первую взятку начинает держатель <b>2♣</b> — именно этой картой.</li><li>Ходят по часовой стрелке, <b>обязательно следуя масти захода</b>. Нет масти — сбрасывайте любую.</li><li>На <b>первую взятку</b> нельзя класть ♥ и Д♠ (кроме случая, когда на руке только штрафные карты).</li><li>Взятку берёт старшая карта масти захода; козырей нет. Победитель ходит следующим.</li><li>Заход с ♥ — только после <b>вскрытия червей</b> (кто-то сбросил ♥ без масти). Д♠ червы не вскрывает. Остались одни ♥ — заходите ими сразу.</li></ul>
 <h3>🌙 Луна</h3><p>Собрали <b>все 13♥ и Д♠</b> — вы получаете <b>0</b>, каждому сопернику <b>+26</b>. Промах на одну карту — и вам останется до 25 очков.</p>
 <h3>👥 Онлайн</h3><p>Комната на <b>4 места</b>: создатель — хост, он же раздаёт. Свободные места занимают боты (Трус, Балбес, Бывалый). Друг входит по коду или QR-коду. Как только хост нажимает «Начать», партия стартует у всех одновременно. Если игрок замешкался больше минуты или пропала связь — за него сходит бот.</p>
-<h3>Управление</h3><p><b>Перетащите карту на сукно</b> — она летит вместе с пальцем, ваша зона подсвечивается; отпустите над столом, чтобы сыграть. Клик по карте тоже работает. В онлайн все данные и кнопки — в шторке комнаты сверху.</p>
+<h3>Управление</h3><p><b>Перетащите карту на сукно</b> — она летит вместе с пальцем, ваша зона подсвечивается; отпустите над столом, чтобы сыграть. Клик по карте тоже работает. Ваша плашка с именем стоит над рукой, подсказка — между столом и картами. Золотое кольцо на столе — карта, которая берёт взятку.</p>
+<h3>Рука</h3><p>На первых двух взятках веер сжат, чтобы все 13 карт влезли в экран. Чем меньше карт остаётся, тем шире они расходятся. Карты никогда не выходят за границы экрана.</p>
 </div></div><div class="row"><button class="btn gold big" data-act="ok" data-esc>Понятно</button></div>`;
 /* ---------- настройки ---------- */
 const seg=(n,opts,cur)=>`<div class="seg">${opts.map((o,i)=>`<button data-set="${n}" data-i="${i}" class="${i===cur?'on':''}" aria-pressed="${i===cur}">${o}</button>`).join('')}</div>`;
@@ -731,7 +747,10 @@ function applyFelt(i,silent){G.felt=clamp(i,0,4);const f=FELTS[G.felt],r=documen
 function preloadBacks(){BACKS.forEach((b,i)=>{const tryOne=urls=>{if(!urls.length){IMG_OK[i]=false;if(G.back===i)applyBack(i,true);rerender();return}const im=new Image();im.onload=()=>{IMG_OK[i]=true;IMG_SRC[i]=urls[0];if(G.back===i)applyBack(i,true);rerender()};im.onerror=()=>tryOne(urls.slice(1));im.src=urls[0]};tryOne([`img/back${i+1}.png`,`/img/back${i+1}.png`])})}
 let vt=0;
 function setVol(v){G.vol=clamp(v|0,0,100);if(!G.snd&&G.vol>0){G.snd=true;muteUI()}applyGain();const d=$('dVol');if(d&&+d.value!==G.vol)d.value=G.vol;const dv=$('dVolVal');if(dv)dv.textContent=G.vol+'%';save();const n=performance.now();if(n-vt>110){vt=n;tone(640,.05,'triangle',.14)}}
-function muteUI(){$('muteBtn').setAttribute('aria-pressed',G.snd);$('muteBtn').classList.toggle('off',!G.snd);$('muteLbl').textContent=G.snd?'Звук':'Тихо';$('muteIco').innerHTML=G.snd?'<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/>':'<path d="M3 9v6h4l5 5V4L7 9H3zm18.6 3l2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.1z"/>'}
+function muteUI(){$('muteBtn').setAttribute('aria-pressed',G.snd);$('muteBtn').classList.toggle('off',!G.snd);$('muteLbl').textContent=G.snd?'Звук':'Тихо';
+$('muteIco').innerHTML=G.snd?'<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/>':'<path d="M3 9v6h4l5 5V4L7 9H3zm18.6 3l2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.1z"/>';
+const sm=$('startMute');if(sm){sm.textContent=G.snd?'🔊':'🔇';sm.classList.toggle('off',!G.snd);sm.setAttribute('aria-pressed',G.snd)}}
+function toggleSound(){wake();G.snd=!G.snd;applyGain();muteUI();save();if(G.snd)sfx.click()}
 const setDur=()=>document.documentElement.style.setProperty('--dur',Math.max(.2,Math.min(.7,.45/G.spd))+'s');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 /* ---------- шаринг ---------- */
@@ -970,6 +989,9 @@ $('joinInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinGo').cli
 $('netRetry').addEventListener('click',()=>{sfx.click();if(netLast){const f=netLast;netClear();f()}else createRoom()});
 $('netBots').addEventListener('click',()=>{wake();sfx.click();joinAbort=true;modeBusy(false);hideWait();netClear();if(onlineMode)leaveRoom();MY_ID=0;setTopMode();startGame()});
 $('waitCancel').addEventListener('click',()=>{joinAbort=true;sfx.click();cancelWait()});
+$('startRules').addEventListener('click',()=>{wake();sfx.click();openModal(RULES,{pause:true})});
+$('startSet').addEventListener('click',()=>{wake();sfx.click();openModal(buildSettings(),{pause:true,drawer:true})});
+$('startMute').addEventListener('click',toggleSound);
 $('rulesBtn').addEventListener('click',()=>{if(modalBlock)return;sfx.click();openModal(RULES,{pause:!onlineMode})});
 $('settingsBtn').addEventListener('click',()=>{if(modalBlock)return;wake();sfx.click();openModal(buildSettings(),{pause:!onlineMode,drawer:true})});
 $('scoreBtn').addEventListener('click',()=>{if(modalBlock)return;sfx.click();if(G.phase==='start'){banner('Сначала начните игру','mini',1.2);return}openModal(`<h2>Таблица очков</h2><div class="mbody">${scoreTable(G.over)}</div><div class="row"><button class="btn gold big" data-act="ok" data-esc>Закрыть</button></div>`,{pause:!onlineMode})});
@@ -979,7 +1001,7 @@ if(G.phase==='start'||G.over){wake();if(onlineMode){if(isHost())hostStart();else
 if(onlineMode){banner(isHost()?'Новая партия — через реванш после итогов':'Новую партию запускает хост','mini',1.6);return}
 const a=await openModal(`<h2>Новая партия?</h2><div class="mbody"><p style="text-align:center;color:var(--mut)">Текущий счёт будет потерян.</p></div><div class="row"><button class="btn gold big" data-act="yes">Начать заново</button><button class="btn big" data-act="no" data-esc>Отмена</button></div>`,{pause:true,block:true});
 if(a==='yes')startGame()});
-$('muteBtn').addEventListener('click',()=>{wake();G.snd=!G.snd;applyGain();muteUI();save();if(G.snd)sfx.click();if(onlineMode&&$('rbExtra').classList.contains('on'))renderRoomExtra()});
+$('muteBtn').addEventListener('click',()=>{toggleSound();if(onlineMode&&$('rbExtra').classList.contains('on'))renderRoomExtra()});
 $('hubBtn').addEventListener('click',()=>{sfx.click();goToHub()});
 $('shareGameBtn').addEventListener('click',shareGameLink);
 $('gameMenuBtn').addEventListener('click',async()=>{sfx.click();if(G.phase==='start'){goToHub();return}
