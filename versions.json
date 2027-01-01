@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T12:55:02.047Z",
+ "generatedAt": "2027-01-01T13:20:39.530Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.73",
@@ -106,7 +106,7 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "d3b5ded54659e278cbd23e75775d84c1eac33a373d07b11943b1e0c5199400a7",
+    "sha256": "ae73b2dd17d2c403068e32d7eb7d07087888a26716e3662a0b0b05b62536da1a",
     "size": 1787
    }
   ]
@@ -255,7 +255,7 @@
    ]
   },
   "tictactoe": {
-   "version": "2.3",
+   "version": "2.4",
    "online": true,
    "addedAt": "2026-11-04",
    "files": [
@@ -271,8 +271,8 @@
     },
     {
      "path": "tictactoe/index.html",
-     "sha256": "2828ce61eb4b100f74a0e33e86a0a9f8650519fce237b266fe8fd5116da3525d",
-     "size": 108856
+     "sha256": "901689393987e1d29fa2336b3104925aeeeb3dc42e8764179ae340879247bf9c",
+     "size": 109969
     }
    ]
   },
