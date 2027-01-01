@@ -21,9 +21,9 @@ body.nostart #top{display:none}
 #logo{font:italic 700 24px/1 Georgia,serif;color:var(--gold2);white-space:nowrap;text-shadow:0 2px 10px rgba(232,182,76,.35)}
 #logo b{color:var(--ruby);font-style:normal;text-shadow:0 0 12px rgba(216,50,74,.8)}
 #ctrl{margin-left:auto;display:flex;align-items:center;gap:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#35210f,#1d1006);color:var(--txt);border:1px solid rgba(232,182,76,.45);border-radius:9px;padding:7px 11px;font:600 13px system-ui;cursor:pointer;transition:.16s;touch-action:manipulation;white-space:nowrap}
-.btn:hover{border-color:var(--gold2);box-shadow:0 0 12px rgba(232,182,76,.35);transform:translateY(-1px)}
-.btn:active{transform:scale(.96)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#35210f,#1d1006);color:var(--txt);border:1px solid rgba(232,182,76,.45);border-radius:9px;padding:7px 11px;font:600 13px system-ui;cursor:pointer;transition:border-color .16s,box-shadow .16s,color .16s;touch-action:manipulation;white-space:nowrap}
+.btn:hover{border-color:var(--gold2);box-shadow:0 0 12px rgba(232,182,76,.35)}
+.btn:active{transform:scale(.97)}
 .btn svg{width:16px;height:16px;fill:currentColor;flex:none}
 .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#c68f2c);color:#2a1704;border-color:#f9e6ae;font-weight:800}
 .btn.gold:hover{box-shadow:0 0 18px rgba(232,182,76,.6)}
@@ -117,6 +117,7 @@ body.online #pChip{display:none}
 .card.sel .face{box-shadow:0 0 0 3px var(--gold),0 8px 18px rgba(0,0,0,.5)}
 .card.playable .face{box-shadow:0 0 0 2px rgba(232,182,76,.9),0 0 16px rgba(232,182,76,.5),0 3px 8px rgba(0,0,0,.45)}
 .card.dim{opacity:.42;filter:saturate(.35)}.card.dim.mine{cursor:not-allowed}
+.card.wait{opacity:.62;filter:saturate(.6)}
 .card.drag{transition:none!important;cursor:grabbing;--lift:0px}
 .card.drag .in{transition:none!important}
 .card.drag .face{box-shadow:0 0 0 2px var(--gold2),0 22px 44px rgba(0,0,0,.7),0 0 26px rgba(232,182,76,.45)}
@@ -246,7 +247,7 @@ body.online #pChip{display:none}
 .set h3{font:800 12px system-ui;color:var(--gold2);text-transform:uppercase;letter-spacing:1.1px;margin-bottom:7px}
 .set .hint{font:500 11px/1.4 system-ui;color:var(--mut);margin-top:6px}
 .presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.preset{display:flex;align-items:center;gap:8px;background:#1b1006;border:1px solid rgba(232,182,76,.32);border-radius:11px;padding:8px;cursor:pointer;text-align:left;transition:.16s}
+.preset{display:flex;align-items:center;gap:8px;background:#1b1006;border:1px solid rgba(232,182,76,.32);border-radius:11px;padding:8px;cursor:pointer;text-align:left;transition:border-color .16s,box-shadow .16s,background .16s}
 .preset:hover{border-color:var(--gold2);box-shadow:0 0 12px rgba(232,182,76,.3)}
 .preset.on{border-color:var(--gold);background:rgba(232,182,76,.13);box-shadow:0 0 0 1px var(--gold)}
 .preset .sw{width:30px;height:42px;border-radius:5px;flex:none;position:relative;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.5)}
@@ -255,7 +256,7 @@ body.online #pChip{display:none}
 .preset b{display:block;font:800 12px system-ui;color:var(--gold2)}
 .preset span{font:500 10.5px/1.3 system-ui;color:var(--mut)}
 .seg{display:flex;background:#1b1006;border:1px solid rgba(232,182,76,.35);border-radius:11px;padding:3px;gap:3px}
-.seg button{flex:1;padding:9px 4px;border-radius:8px;font:600 12px system-ui;color:var(--mut);background:transparent;border:0;cursor:pointer;transition:.15s}
+.seg button{flex:1;padding:9px 4px;border-radius:8px;font:600 12px system-ui;color:var(--mut);background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
 .seg button:hover{color:var(--txt)}
 .seg button.on{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#c68f2c);color:#2a1704;font-weight:800}
 .volrow{display:flex;align-items:center;gap:10px}
@@ -354,7 +355,7 @@ table.score tr.champ td.tot{color:#ffe9a8}
 #grain{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:.05;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/></filter><rect width="140" height="140" filter="url(%23n)" opacity=".6"/></svg>')}
 #sab{position:fixed;left:0;bottom:0;width:0;height:var(--sab);pointer-events:none;visibility:hidden}
 @media(max-width:860px){.btn .bl{display:none}.btn{padding:8px 9px}#foot .btn .bl{display:inline}.rb-btns .btn .bl{display:inline}.startTools .btn .bl{display:inline}}
-@media(max-width:760px){#top{padding-left:9px;padding-right:9px}#logo{font-size:19px}#ctrl{gap:5px}.btn{padding:7px 8px}#top .r2{gap:6px}.chip{font-size:11px;padding:2px 8px}.panel{padding:18px 15px;border-radius:15px}.panel .row .btn.big{font-size:14px;padding:11px 12px}#modal.drawer #modalBox{max-width:none;width:100vw}#modal.drawer .panel{border-left:0}.presets{grid-template-columns:1fr}.panel h1{font-size:34px}table.score td{font-size:13.5px;padding:6px 4px}.pn .av{width:22px;height:22px}.pl{width:22px;height:22px;font-size:11px}#foot{padding:6px 9px calc(6px + var(--sab));gap:6px}#foot .btn{font-size:12px;padding:8px 9px}.statGrid{gap:6px}.statCell b{font-size:18px}}
+@media(max-width:760px){#top{padding-left:9px;padding-right:9px}#logo{font-size:19px}#ctrl{gap:5px}.btn{padding:7px 8px}#top .r2{gap:6px}.chip{font-size:11px;padding:2px 8px}.panel{padding:18px 15px;border-radius:15px}.panel .row .btn.big{font-size:14px;padding:11px 12px}#modal.drawer #modalBox{max-width:none;width:100vw}#modal.drawer .panel{border-left:0}.presets{grid-template-columns:1fr}.panel h1{font-size:34px}table.score td{font-size:13.5px;padding:6px 4px}.pn .av{width:22px;height:22px}.pl{width:22px;height:22px;font-size:11px}#foot{padding:6px 9px calc(6px + var(--sab));gap:6px}#foot .btn{font-size:12px;padding:8px 9px}.startTools{top:8px;right:8px}.statGrid{gap:6px}.statCell b{font-size:18px}}
 @media(max-width:400px){#logo{font-size:17px}#ctrl{gap:4px}.btn{padding:7px}.btn svg{width:15px;height:15px}.panel{padding:15px 12px}.felt .lb{font-size:9px}.ltrick{gap:7px}.ltw .mini{width:52px;height:73px;font-size:18px}#foot .btn{font-size:11.5px;padding:8px 7px}.panel .row .btn.big{font-size:13.5px;padding:10px 10px}#passBar .inf{font-size:11.5px}#passBtn{padding:5px 13px}#passBtn svg{width:25px;height:25px}.panel h1{font-size:30px}.startTools{gap:6px}.startTools .btn{padding:8px 2px}.startTools .ic{font-size:17px}.startTools .tl{font-size:9.5px}.statCell b{font-size:16px}.statCell span{font-size:9px}.statBar .lb{min-width:66px;font-size:11px}}
 @media(max-height:430px){#top{padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:4px}#top .r2{margin-top:4px}#logo{font-size:17px}.panel{padding:14px}.panel .tag{margin:6px 0 10px;font-size:12px}#foot{padding:4px 9px calc(4px + var(--sab))}#foot .btn{padding:6px 8px}.mbody{max-height:54vh}.startTools{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.08s!important}.amb{animation:none}#waitVeil .big,.spin{animation-duration:1.2s!important}}
@@ -393,16 +394,16 @@ table.score tr.champ td.tot{color:#ffe9a8}
 <div class="joinrow" id="joinRow"><input id="joinInput" maxlength="6" placeholder="ABC123" autocomplete="off" spellcheck="false"><button class="btn" id="joinCancel">Отмена</button><button class="btn gold" id="joinGo">Войти</button></div>
 <div class="netmsg" id="netMsg"></div>
 <div class="netrow" id="netRow"><button class="btn" id="netRetry">↻ Повторить</button><button class="btn gold" id="netBots">🤖 Играть с ботами</button></div>
-<div class="stats" id="startStats"></div><div class="honest">✓ Без читов — боты не видят ваши карты</div><div class="ver" id="verTag">v1.08</div></div></div>
+<div class="stats" id="startStats"></div><div class="honest">✓ Без читов — боты не видят ваши карты</div><div class="ver" id="verTag">v1.09</div></div></div>
 </main>
-<footer id="foot"><button class="btn gold" id="shareGameBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg><span class="bl">Поделиться игрой</span></button><button class="btn" id="gameMenuBtn"><svg viewBox="0 0 24 24"><path d="M11 3L2 11h3v10h6v-6h2v6h6V11h3z"/></svg><span class="bl">В меню игры</span></button></footer>
+<footer id="foot"><button class="btn gold" id="shareGameBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg><span class="bl">Поделиться игрой</span></button><button class="btn" id="gameMenuBtn"><svg viewBox="0 0 24 24"><path d="M11 3L2 11h3v10h6v-6h2v6h6V11h3z"/></svg><span class="bl" id="gameMenuLbl">В меню игр</span></button></footer>
 </div>
 <div id="waitVeil"><div class="big"></div><div class="wt" id="waitTitle">Подключение…</div><div class="ws" id="waitSub"></div><button class="btn danger" id="waitCancel">✕ Отмена</button></div>
 <div id="modal"><div id="modalBox"></div></div><div id="grain"></div><div id="sab"></div>
 <noscript><p style="padding:20px">Для игры включите JavaScript.</p></noscript>
 <script>
 "use strict";
-var VER='1.08';
+var VER='1.09';
 const $=s=>document.getElementById(s),scene=$('scene'),cardsBox=$('cards'),platesBox=$('plates'),spotsBox=$('spots'),modalEl=$('modal'),modalBox=$('modalBox'),ABORT='abort';
 const SU=['c','d','s','h'],SC={c:'♣',d:'♦',s:'♠',h:'♥'},SN={c:'трефы',d:'бубны',s:'пики',h:'червы'},SO={c:0,d:1,s:2,h:3},SPD=[.6,1,1.8],SPDN=['Медленный','Обычный','Быстрый'],DIFFN=['Лёгкий','Средний','Сложный'],DIFFD=['Боты чаще ошибаются — спокойная игра.','Разумная игра без подсказок — классический баланс.','Боты считают масти, берегут даму и охотятся за луной.'];
 const RL={11:'В',12:'Д',13:'К',14:'Т'},rl=r=>RL[r]||''+r,isQ=c=>c.s==='s'&&c.r===12,cname=c=>rl(c.r)+SC[c.s],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -410,7 +411,6 @@ function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 const SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg>';
 const SHARE_BTN='<button class="btn ico" data-act="share" title="Отправить результат" aria-label="Отправить результат">'+SHARE_SVG+'</button>';
-/* v1.08: получатель «напротив» сидит сверху — стрелка вверх; жирные SVG-стрелки */
 const ARROW_PATH={1:'M20 12H5M11 5l-7 7 7 7',2:'M12 20V4M5 11l7-7 7 7',3:'M4 12h15M13 5l7 7-7 7'};
 function arrowSvg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ARROW_PATH[k]||ARROW_PATH[1])+'"/></svg>'}
 const AV=[
@@ -487,12 +487,12 @@ else h+='<div class="statEmpty">История пуста — здесь поя�
 h+='<div class="statFoot"><button class="btn danger" data-act="statreset">🗑 Сбросить статистику</button></div></div>';
 return h}
 function trackEvent(n,p){p=p||{};try{p.platform=(window.Platform&&Platform.name)||'web';if(typeof gtag==='function')gtag('event',n,p)}catch(e){}}
-function goToHub(){try{cancel();hideWait();if(onlineMode)leaveRoom()}catch(e){}try{Platform.haptic('light')}catch(e){}try{if(window.Platform&&Platform.goToHub){Platform.goToHub();return}}catch(e){}location.href='../?plat='+((window.Platform&&Platform.name)||'web')}
+function goToHub(){try{cancel();hideWait();clearRetry();if(onlineMode)leaveRoom()}catch(e){}try{Platform.haptic('light')}catch(e){}try{if(window.Platform&&Platform.goToHub){Platform.goToHub();return}}catch(e){}location.href='../?plat='+((window.Platform&&Platform.name)||'web')}
 function backHandler(){try{
 if($('waitVeil').classList.contains('on')){cancelWait();return}
 if(modalEl.classList.contains('show')){const b=modalBox.querySelector('[data-esc]');if(b){b.click();return}if(!modalBlock){closeModal();return}}
 if(onlineMode){leaveRoom();showStart();return}
-if($('overlay')&&!$('overlay').classList.contains('off')){goToHub();return}
+if($('overlay')&&!$('overlay').classList.contains('off')){if(G.phase==='start'){goToHub();return}showStart();return}
 }catch(e){}
 goToHub()}
 try{Platform.init({bg:'#140c06',back:backHandler,game:'chervy'})}catch(e){}
@@ -596,7 +596,13 @@ function resetPlayers(){P=META.map((m,i)=>({...m,id:i,name:(i===MY_ID?'Вы':m.n
 function updPlate(p){const el=plate(p.id);if(!el)return;el.querySelector('.sc span').textContent=p.score;const bar=el.querySelector('.bar i'),pc=clamp(p.score,0,100);bar.style.width=pc+'%';bar.style.background=pc>=80?'var(--bad)':pc>=50?'var(--warn)':'var(--ok)';
 const h=p.taken.filter(c=>c.s==='h').length,q=p.taken.some(isQ),tk=el.querySelector('.tk');tk.classList.toggle('show',h>0||q);tk.querySelector('.h b').textContent=h;tk.querySelector('.h').style.display=h>0?'':'none';tk.querySelector('.q').hidden=!q;
 const dot=el.querySelector('.off');if(onlineMode&&!p.bot){dot.hidden=false;dot.classList.toggle('live',!!p.live)}else dot.hidden=true;scheduleLayout()}
-const setPhase=p=>{G.phase=p;scene.classList.toggle('playing',p==='play')};
+/* v1.09: подпись кнопки подвала соответствует реальному переходу */
+function syncFoot(){const b=$('gameMenuBtn'),t=$('gameMenuLbl');if(!b||!t)return;
+const atStart=G.phase==='start',lbl=atStart?'В меню игр':'В меню игры';
+if(t.textContent!==lbl)t.textContent=lbl;
+const ttl=atStart?'Выйти в игровой центр':'Вернуться в меню «Червей»';
+if(b.title!==ttl){b.title=ttl;b.setAttribute('aria-label',ttl)}}
+const setPhase=p=>{G.phase=p;scene.classList.toggle('playing',p==='play');syncFoot()};
 const setActive=i=>P.forEach(p=>plate(p.id).classList.toggle('on',p.id===i&&G.phase==='play'));
 function quip(i,k){const m=META[i];if(!m.quip||!m.quip[k]||!P[i].bot)return;const b=plate(i).querySelector('.bubble');b.textContent=m.quip[k];b.classList.add('show');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),2400)}
 function floatTxt(i,txt,cls){const g=GEO||geom(),f=document.createElement('span');f.className='float '+cls;f.textContent=txt;const rp=rel(i);f.style.left=g.plate[rp].x+'px';f.style.top=g.plate[rp].y-32+'px';scene.appendChild(f);f.addEventListener('animationend',()=>f.remove())}
@@ -614,7 +620,11 @@ const nm=bot?META[i].name+' · бот':(s.name||'Игрок')+(k===mySeat?' (в�
 const live=bot?true:presenceFresh(k);const sc=p?p.score:0,hh=p?p.taken.filter(c=>c.s==='h').length:0,q=p?p.taken.some(isQ):false;
 h+='<div class="rb-pl'+(k===mySeat?' me':'')+(bot?' bot':'')+'"><span class="pd'+(live?'':' off')+'"></span><span class="pn">'+esc(nm)+'</span>'+(hh?'<span class="pt">♥'+hh+'</span>':'')+(q?'<span class="pq">Д♠</span>':'')+'<span class="ps">'+sc+'</span></div>'}
 return h+'</div>'}
-function renderRoomExtra(){const ex=$('rbExtra');if(!ex)return;ex.innerHTML=roomPlayersHtml();
+function renderRoomExtra(){const ex=$('rbExtra');if(!ex)return;
+const players=roomPlayersHtml();
+const sig=players+'|'+(roomData&&roomData.status)+'|'+(roomData&&roomData.state&&roomData.state.result?1:0)+'|'+(G.snd?1:0)+'|'+(isHost()?1:0);
+if(sig===NET.rbSig&&ex.childElementCount)return;NET.rbSig=sig;
+ex.innerHTML=players;
 const row=document.createElement('div');row.className='rb-btns';ex.appendChild(row);
 const mk=(t,f,cls)=>{const b=document.createElement('button');b.className='btn'+(cls?' '+cls:'');b.innerHTML=t;b.onclick=f;row.appendChild(b);return b};
 mk('📤 Пригласить',shareInvite);mk('📱 QR',showQr);mk('🔢 Код',copyCode);
@@ -667,10 +677,30 @@ P.forEach(p=>{if(p.moon&&G.threat!==p.id&&act.some(o=>o.id!==p.id))p.moon=false}
 /* ---------- перетаскивание ---------- */
 let drag=null,dragSuppress=false;
 const overFelt=(x,y)=>{const g=GEO;return((x-g.cx)/(g.tw/2))**2+((y-g.cy)/(g.th/2))**2<=1.12};
-function myTurnPlay(){return G.phase==='play'&&G.turn===MY_ID&&(onlineMode&&!isHost()?(NET.needPlay===MY_ID):!!G.pendH)}
-function myTurnPass(){return G.phase==='pass'&&(onlineMode&&!isHost()?(NET.needPass&&!NET.sentPass):!!G.pendP)}
-function submitCard(c){if(onlineMode&&!isHost()){if(NET.needPlay!==MY_ID)return;NET.needPlay=-1;clearMarks();sendAct({kind:'play',card:c.id});status('Ход отправлен',true);return}if(G.pendH){const r=G.pendH;G.pendH=null;clearMarks();r.res(c)}}
-function submitPass(){const ids=[...G.sel];if(ids.length!==3)return;if(onlineMode&&!isHost()){NET.sentPass=true;NET.needPass=false;G.sel.clear();$('passBar').classList.remove('show');scene.classList.remove('passing');P[MY_ID].hand.forEach(c=>c.el.classList.remove('canpick','sel'));sendAct({kind:'pass',cards:ids});status('Карты отправлены',true);layout();return}if(G.pendP){const r=G.pendP;G.pendP=null;r.res()}}
+function myTurnPlay(){if(G.phase!=='play'||G.turn!==MY_ID)return false;
+if(onlineMode&&!isHost())return NET.needPlay===MY_ID&&NET.sentSeq!==NET.stateSeq;
+return !!G.pendH}
+function myTurnPass(){if(G.phase!=='pass')return false;
+if(onlineMode&&!isHost())return NET.needPass&&!NET.sentPass&&NET.sentSeq!==NET.stateSeq;
+return !!G.pendP}
+function markWaiting(){P[MY_ID].hand.forEach(c=>{c.el.classList.remove('playable','dim');c.el.classList.add('wait');c.el.tabIndex=-1})}
+function submitCard(c){
+if(onlineMode&&!isHost()){
+if(NET.needPlay!==MY_ID||NET.sentSeq===NET.stateSeq)return;
+NET.sentSeq=NET.stateSeq;NET.tries=0;
+NET.pending={kind:'play',card:c.id,seq:NET.stateSeq,at:Date.now()};
+G.legal.clear();markWaiting();sendAct(NET.pending);armRetry();
+status('Ход отправлен',true);return}
+if(G.pendH){const r=G.pendH;G.pendH=null;clearMarks();r.res(c)}}
+function submitPass(){const ids=[...G.sel];if(ids.length!==3)return;
+if(onlineMode&&!isHost()){
+if(NET.sentSeq===NET.stateSeq)return;
+NET.sentPass=true;NET.needPass=false;NET.sentSeq=NET.stateSeq;NET.tries=0;
+NET.pending={kind:'pass',cards:ids,seq:NET.stateSeq,at:Date.now()};
+G.sel.clear();$('passBar').classList.remove('show');scene.classList.remove('passing');
+P[MY_ID].hand.forEach(c=>c.el.classList.remove('canpick','sel'));
+sendAct(NET.pending);armRetry();status('Карты отправлены',true);layout();return}
+if(G.pendP){const r=G.pendP;G.pendP=null;r.res()}}
 function dragMove(e){if(!drag||e.pointerId!==drag.pid)return;const r=scene.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
 if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>7){drag.moved=true;drag.el.classList.add('drag');drag.el.style.zIndex=650;spotEls[0].classList.add('drop');spotEls[0].classList.toggle('bad',!drag.legal);drag.el.classList.toggle('bad',!drag.legal);sfx.pick();if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}}
 if(!drag.moved)return;e.preventDefault();
@@ -717,25 +747,26 @@ const picks=P.map(p=>p.id===MY_ID?null:(isBot(p.id)?aiPass(p):null));
 G.needPass=true;G.sel.clear();
 passUi(G.hand);
 $('passCnt').textContent='0/3';$('passCnt').classList.remove('ok');$('passBtn').disabled=true;$('passBar').classList.add('show');scene.classList.add('passing');layout();
-P[MY_ID].hand.forEach(c=>c.el.classList.add('canpick'));status('Выберите 3 карты для обмена');pub();
-const remote=P.filter(p=>p.id!==MY_ID&&!isBot(p.id)).map(p=>waitRemote(p.id,'pass',75000).then(a=>{picks[p.id]=(a&&a.cards&&a.cards.length===3)?a.cards.map(id=>deck[id]).filter(Boolean):aiPass(p);if(picks[p.id].length!==3)picks[p.id]=aiPass(p)}));
+P[MY_ID].hand.forEach(c=>c.el.classList.add('canpick'));status('Выберите 3 карты для обмена');
+const sq=pub();
+const remote=P.filter(p=>p.id!==MY_ID&&!isBot(p.id)).map(p=>waitRemote(p.id,'pass',sq,75000).then(a=>{picks[p.id]=(a&&a.cards&&a.cards.length===3)?a.cards.map(id=>deck[id]).filter(Boolean):aiPass(p);if(picks[p.id].length!==3)picks[p.id]=aiPass(p)}));
 await new Promise((res,rej)=>{G.pendP={res,rej}});G.pendP=null;
 await Promise.all(remote);
 $('passBar').classList.remove('show');scene.classList.remove('passing');P[MY_ID].hand.forEach(c=>c.el.classList.remove('canpick','sel'));
 picks[MY_ID]=[...G.sel].map(id=>deck[id]);G.sel.clear();G.needPass=false;
 const g=GEO||geom();sfx.pass();status('Обмен карт',true);
-P.forEach(p=>picks[p.id].forEach((c,i)=>{c.zone='fly';c.el.classList.add('down');c.el.classList.remove('mine','playable','dim');const to=g.plate[rel((p.id+dir.k)%4)];c.el.style.transitionDelay=i*70/G.spd+'ms';setPos(c.el,to.x,to.y,0,.6,320+i)}));
+P.forEach(p=>picks[p.id].forEach((c,i)=>{c.zone='fly';c.el.classList.add('down');c.el.classList.remove('mine','playable','dim','wait');const to=g.plate[rel((p.id+dir.k)%4)];c.el.style.transitionDelay=i*70/G.spd+'ms';setPos(c.el,to.x,to.y,0,.6,320+i)}));
 pub();await wait(740);
 P.forEach(p=>{const to=(p.id+dir.k)%4;picks[p.id].forEach(c=>{c.el.style.transitionDelay='0ms';p.hand.splice(p.hand.indexOf(c),1);c.owner=to;c.zone='hand';P[to].hand.push(c)})});
 sortHand(P[MY_ID]);layout();await wait(540);
 P[MY_ID].hand.forEach((c,i)=>{if(c.el.classList.contains('down')){c.el.style.setProperty('--fd',i*24/G.spd+'ms');c.el.classList.remove('down');c.el.classList.add('mine')}});
 banner('Вы получили 3 карты от '+((P[(4+MY_ID-dir.k)%4]||{}).name||'соперника'),'mini');await wait(480);P[MY_ID].hand.forEach(c=>c.el.style.setProperty('--fd','0ms'));
 if(G.diff===2)P.slice(1).forEach(p=>{if(!p.bot)return;const h=p.hand,pow=h.filter(c=>c.r>=12).length+(h.some(isQ)?2:0)+(h.some(c=>c.s==='s'&&c.r===14)?1:0)+(h.some(c=>c.s==='s'&&c.r===13)?1:0);if(h.filter(c=>c.s==='h').length>=4&&pow>=9)p.moon=true});pub()}
-function markLegal(){const L=legalMoves(P[MY_ID]);G.legal=new Set(L.map(c=>c.id));P[MY_ID].hand.forEach(c=>{const ok=G.legal.has(c.id);c.el.classList.toggle('playable',ok);c.el.classList.toggle('dim',!ok);c.el.tabIndex=ok?0:-1})}
-function clearMarks(){G.legal.clear();P[MY_ID].hand.forEach(c=>{c.el.classList.remove('playable','dim');c.el.tabIndex=-1})}
+function markLegal(){const L=legalMoves(P[MY_ID]);G.legal=new Set(L.map(c=>c.id));P[MY_ID].hand.forEach(c=>{const ok=G.legal.has(c.id);c.el.classList.remove('wait');c.el.classList.toggle('playable',ok);c.el.classList.toggle('dim',!ok);c.el.tabIndex=ok?0:-1})}
+function clearMarks(){G.legal.clear();P[MY_ID].hand.forEach(c=>{c.el.classList.remove('playable','dim','wait');c.el.tabIndex=-1})}
 async function playCard(p,c){p.hand.splice(p.hand.indexOf(c),1);c.zone='trick';c.jr=(Math.random()-.5)*8;const led=G.trick.length?G.trick[0].c.s:null;
 if(led&&c.s!==led){G.voids[p.id]=G.voids[p.id]||{};G.voids[p.id][led]=true}
-G.trick.push({c,p:p.id});c.el.classList.remove('down','mine','playable','dim','sel','drag');c.el.classList.add('onTable');c.el.style.setProperty('--sc',META[p.id].accent);
+G.trick.push({c,p:p.id});c.el.classList.remove('down','mine','playable','dim','sel','drag','wait');c.el.classList.add('onTable');c.el.style.setProperty('--sc',META[p.id].accent);
 sfx.play();layout();markLeading();
 if(c.s==='h'&&!G.broken){G.broken=true;chips();banner('Червы вскрыты!','red');sfx.brk();const s=GEO.spot[rel(p.id)];burst(s.x,s.y,'h',18,['#d8324a','#ff5d6e','#e8b64c'])}
 pub();await wait(430)}
@@ -752,7 +783,7 @@ G.trick=[];G.trickNo++;G.turn=wp.id;chips();layout();if(onlineMode&&$('rbExtra')
 async function playLoop(){while(G.trickNo<=13){const p=P[G.turn];setActive(G.turn);
 if(p.id===MY_ID){const t=G.trick;let hint;if(!t.length)hint=G.trickNo===1?'Вы начинаете: ходите 2♣':'Ваш ход — перетащите карту на сукно';else{const led=t[0].c.s;hint=p.hand.some(c=>c.s===led)?'Ваш ход: масть '+SC[led]+' '+SN[led]:'Нет масти — сбросьте любую карту'}
 status(hint);markLegal();G.needPlay=MY_ID;pub();const c=await new Promise((res,rej)=>{G.pendH={res,rej}});G.pendH=null;G.needPlay=-1;clearMarks();await playCard(p,c)}
-else if(!isBot(p.id)){status(p.name+' думает',true);G.needPlay=p.id;pub();const a=await waitRemote(p.id,'play',60000);G.needPlay=-1;
+else if(!isBot(p.id)){status(p.name+' думает',true);G.needPlay=p.id;const sq=pub();const a=await waitRemote(p.id,'play',sq,60000);G.needPlay=-1;
 let c=null;if(a&&a.card!=null){const cc=deck[a.card];if(cc&&p.hand.indexOf(cc)>=0&&legalMoves(p).indexOf(cc)>=0)c=cc}
 if(!c){c=aiPlay(p);banner(p.name+': автоход','mini',1.2)}await playCard(p,c)}
 else{status(p.name+' думает',true);pub();await wait(600+Math.random()*520);await playCard(p,aiPlay(p))}
@@ -792,7 +823,9 @@ if(a===ABORT)throw ABORT;
 startGame();throw ABORT}
 function endHtml(wi,tie,online){const w=P[wi];return`<h2>Партия окончена</h2><div class="mbody"><div class="mnote win" style="margin:0 0 10px">${wi===MY_ID?'🏆 Вы победили!'+(tie?' <small>(ничья — в вашу пользу)</small>':''):'Побеждает <b>'+esc(w.name)+'</b> — '+w.score+' очков'}</div>${scoreTable(true)}<div class="stats" style="text-align:center;margin-top:12px;color:var(--mut);font:600 12px system-ui">${statLine()}</div></div><div class="row"><button class="btn gold big" data-act="${online?'rematch':'new'}" data-esc>${online?'🔄 Реванш':'Новая партия'}</button>${SHARE_BTN}${online?'<button class="btn ico" data-act="invite" title="Поделиться комнатой" aria-label="Поделиться комнатой">👥</button>':''}</div>`}
 async function runMatch(){try{while(true){await playHand();if(await scoreHand()){await matchOver();return}G.hand++}}catch(e){if(e!==ABORT)console.error(e)}}
-function startGame(){cancel();closeModal(true);hideWait();netClear();topVisible(true);$('newBtn').classList.remove('pulse');$('overlay').classList.add('off');G.over=false;G.hand=1;G.paused=false;G.handCounted=false;G.matchCounted=false;NET.summary=null;NET.sentPass=false;NET.counted=false;NET.handCounted=false;resetPlayers();if(onlineMode)applySeats();layout();
+function startGame(){cancel();closeModal(true);hideWait();clearRetry();netClear();topVisible(true);syncFoot();$('newBtn').classList.remove('pulse');$('overlay').classList.add('off');G.over=false;G.hand=1;G.paused=false;G.handCounted=false;G.matchCounted=false;
+NET.summary=null;NET.sentPass=false;NET.counted=false;NET.rendered=false;NET.stateSeq=-1;NET.sentSeq=-1;NET.pending=null;NET.tries=0;
+resetPlayers();if(onlineMode)applySeats();layout();
 trackEvent('game_start',{game_name:'chervy',mode:onlineMode?'online':'ai',players:onlineMode?humanCount():1,difficulty:DIFFN[G.diff]});
 if(onlineMode&&!isHost()){status('Ожидание раздачи от хоста…',true);showWait('Хост раздаёт карты…','Партия началась. Ждём первую раздачу.');return}
 runMatch()}
@@ -821,7 +854,7 @@ const RULES=`<h2>Правила «Червей»</h2><div class="mbody"><div cla
 <h3>Обмен перед раздачей</h3><p>Выберите 3 карты и передайте соседу; вы тоже получаете 3 карты. В строке написано, <b>для кого</b> карты, а жирная стрелка на кнопке показывает, где сидит получатель.</p><div class="cyc"><span>1-я ← налево</span><span>2-я → направо</span><span>3-я ↑ вверх</span><span>4-я ∅ без обмена</span></div>
 <h3>Розыгрыш</h3><ul><li>Первую взятку начинает держатель <b>2♣</b> — именно этой картой.</li><li>Ходят по часовой стрелке, <b>обязательно следуя масти захода</b>. Нет масти — сбрасывайте любую.</li><li>На <b>первую взятку</b> нельзя класть ♥ и Д♠ (кроме случая, когда на руке только штрафные карты).</li><li>Взятку берёт старшая карта масти захода; козырей нет. Победитель ходит следующим.</li><li>Заход с ♥ — только после <b>вскрытия червей</b> (кто-то сбросил ♥ без масти). Д♠ червы не вскрывает. Остались одни ♥ — заходите ими сразу.</li></ul>
 <h3>🌙 Луна</h3><p>Собрали <b>все 13♥ и Д♠</b> — вы получаете <b>0</b>, каждому сопернику <b>+26</b>. Промах на одну карту — и вам останется до 25 очков.</p>
-<h3>👥 Онлайн</h3><p>Комната на <b>4 места</b>: создатель — хост, он же раздаёт. Свободные места занимают боты (Трус, Балбес, Бывалый). Друг входит по коду или QR-коду. Как только хост нажимает «Начать», партия стартует у всех одновременно. Если игрок замешкался больше минуты или пропала связь — за него сходит бот.</p>
+<h3>👥 Онлайн</h3><p>Комната на <b>4 места</b>: создатель — хост, он же раздаёт. Свободные места занимают боты (Трус, Балбес, Бывалый). Друг входит по коду или QR-коду. Как только хост нажимает «Начать», партия стартует у всех одновременно. Ход привязан к номеру состояния: он не теряется и не дублируется, при медленной сети отправляется повторно автоматически.</p>
 <h3>📊 Статистика</h3><p>Кнопка «Счёт» в игре открывает таблицу очков, а под ней — подробную статистику: победы и поражения, места, луны, дамы пик, взятки, режимы, сложность и 10 последних партий. На экране выбора режима кнопка «Статистика» показывает только статистику. Всё хранится на этом устройстве.</p>
 <h3>Управление</h3><p><b>Перетащите карту на сукно</b> — она летит вместе с пальцем, ваша зона подсвечивается; отпустите над столом, чтобы сыграть. Клик по карте тоже работает. Ваша плашка с именем стоит над рукой, подсказка — между столом и картами. Золотое кольцо на столе — карта, которая берёт взятку.</p>
 <h3>Рука</h3><p>На первых двух взятках веер сжат, чтобы все 13 карт влезли в экран. Чем меньше карт остаётся, тем шире они расходятся. Карты никогда не выходят за границы экрана.</p>
@@ -841,7 +874,16 @@ return`<h2>Настройки</h2><button class="xbtn" data-act="ok" data-esc ar
 </div><div class="dfoot"><button class="btn" data-set="reset">Сбросить</button><button class="btn gold big" data-act="ok" data-esc>Готово</button></div>`}
 function paintMinis(){modalBox.querySelectorAll('[data-bi]').forEach(el=>{const i=+el.dataset.bi,b=BACKS[i],w=el.closest('.mini');el.style.backgroundImage=layers(i);w.style.setProperty('--cw','62px');w.style.setProperty('--backedge',b.edge);w.style.setProperty('--backframe',b.frame);w.style.setProperty('--backemc',b.emc);w.style.setProperty('--backem',`'${b.em}'`);w.style.setProperty('--deco',IMG_OK[i]?0:1)});
 modalBox.querySelectorAll('.pvb').forEach(el=>{el.style.backgroundImage=layers(+el.dataset.bi2)})}
-function rerender(){if(!modalEl.classList.contains('drawer'))return;const mb=modalBox.querySelector('.mbody'),st=mb?mb.scrollTop:0;modalBox.innerHTML='<div class="panel">'+buildSettings()+'</div>';paintMinis();const nb=modalBox.querySelector('.mbody');if(nb)nb.scrollTop=st}
+/* v1.09: обновляем ТОЛЬКО тело окна — панель не пересоздаётся, анимация входа не повторяется */
+function rerender(){if(!modalEl.classList.contains('drawer'))return;
+const mb=modalBox.querySelector('.mbody');if(!mb)return;
+const st=mb.scrollTop,sg=mb.querySelector('.skingal'),sl=sg?sg.scrollLeft:0;
+const ae=document.activeElement,ak=ae&&ae.dataset?ae.dataset.set:null,ai=ae&&ae.dataset?ae.dataset.i:null;
+const tmp=document.createElement('div');tmp.innerHTML='<div class="panel">'+buildSettings()+'</div>';
+const nb=tmp.querySelector('.mbody');if(!nb)return;
+mb.innerHTML=nb.innerHTML;paintMinis();mb.scrollTop=st;
+const sg2=mb.querySelector('.skingal');if(sg2)sg2.scrollLeft=sl;
+if(ak){const el=mb.querySelector('[data-set="'+ak+'"]'+(ai!=null?'[data-i="'+ai+'"]':''));if(el)el.focus({preventScroll:true})}}
 function handleSet(s){const k=s.dataset.set,i=+s.dataset.i;
 if(k==='preset'){const p=PRESETS[i];if(!p)return;applyBack(p.back,true);applyFelt(p.felt,true);save();sfx.click();banner('Пресет: '+p.name,'mini',1.3);rerender();return}
 if(k==='back'){applyBack(i);sfx.click();rerender()}
@@ -877,8 +919,21 @@ const FB_SETS=[
 ['https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js','https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js'],
 ['https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-app.js','https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-auth.js','https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-database.js']];
 const FB_CFG={apiKey:"AIzaSyAE_64LRvG7ac6Y3fvqXDV5bzHUOD4Liz4",authDomain:"tg-games-69c06.firebaseapp.com",databaseURL:"https://tg-games-69c06-default-rtdb.firebaseio.com",projectId:"tg-games-69c06",storageBucket:"tg-games-69c06.firebasestorage.app",messagingSenderId:"797878618357",appId:"1:797878618357:web:7a1b91ff76fe4ea85c9dbc"};
-let onlineMode=false,roomCode=null,roomRef=null,roomData=null,myUid='',myName='',mySeat=null,fbDb=null,fbAuth=null,fbLoading=null,hbTimer=null,wdTimer=null,qrLoading=null,pendingJoin=null,lastNetErr=null,netLast=null,lobbySig='',joinAbort=false;
-const NET={needPlay:-1,needPass:false,sentPass:false,summary:null,waiters:{},inbox:{},lastAct:{},seq:0,rmSent:false,counted:false,handCounted:false};
+let onlineMode=false,roomCode=null,roomRef=null,roomData=null,myUid='',myName='',mySeat=null,fbDb=null,fbAuth=null,fbLoading=null,hbTimer=null,wdTimer=null,qrLoading=null,pendingJoin=null,lastNetErr=null,netLast=null,lobbySig='',joinAbort=false,retryT=null;
+/* v1.09: ходы привязаны к номеру состояния (seq) — не теряются, не дублируются, не зависят от часов */
+const NET={needPlay:-1,needPass:false,sentPass:false,summary:null,waiters:{},inbox:{},doneSeq:{},seq:0,rmSent:false,counted:false,
+stateSeq:-1,sentSeq:-1,pending:null,tries:0,rendered:false,rbSig:''};
+function clearRetry(){if(retryT){clearInterval(retryT);retryT=null}}
+function armRetry(){clearRetry();retryT=setInterval(function(){
+if(!onlineMode||isHost()||!NET.pending){clearRetry();return}
+if(NET.stateSeq!==NET.pending.seq){clearRetry();return}
+NET.tries=(NET.tries||0)+1;
+if(NET.tries>3){clearRetry();NET.sentSeq=-1;NET.pending=null;
+banner('Связь медлит — нажмите карту ещё раз','mini',2);
+if(G.phase==='play'&&G.turn===MY_ID){markLegal();status('Ход не подтверждён — попробуйте снова')}
+else if(G.phase==='pass'){P[MY_ID].hand.forEach(c=>c.el.classList.add('canpick'));status('Обмен не подтверждён — выберите 3 карты снова')}
+return}
+NET.pending.at=Date.now();sendAct(NET.pending);status('Повторяем отправку ('+NET.tries+')',true)},4000)}
 function netMsg(kind,html){const e=$('netMsg');if(!e)return;e.className='netmsg on '+kind;e.innerHTML=(kind==='busy'?'<span class="spin"></span>':'')+html;const r=$('netRow');if(r&&kind!=='err')r.classList.remove('on')}
 function netClear(){const e=$('netMsg');if(e){e.className='netmsg';e.innerHTML=''}const r=$('netRow');if(r)r.classList.remove('on');netLast=null}
 function netFail(msg,retry){hideWait();netLast=retry||null;const e=$('netMsg');if(e){e.className='netmsg on err';e.innerHTML='⚠️ '+esc(msg)}const r=$('netRow');if(r)r.classList.add('on');try{Platform.toast(msg)}catch(x){}}
@@ -944,7 +999,7 @@ async function createRoom(){
  const ref=await writeRoom(code,data);
  if(joinAbort){modeBusy(false);hideWait();return}
  if(!ref){modeBusy(false);netFail('Комната не создана: '+netErrText()+'. Повтори или играй с ботами.',createRoom);return}
- roomRef=ref;roomCode=code;mySeat='p0';MY_ID=0;roomData=data;onlineMode=true;lobbySig='';
+ roomRef=ref;roomCode=code;mySeat='p0';MY_ID=0;roomData=data;onlineMode=true;lobbySig='';NET.doneSeq={};NET.rbSig='';
  modeBusy(false);hideWait();netMsg('ok','Комната <b>'+code+'</b> создана. Приглашай друзей или начинай — пустые места займут боты.');
  $('overlay').classList.add('off');resetPlayers();applySeats();roomBarUI();subscribe();setPresence();showLobby(true);
  trackEvent('room_created',{game_name:'chervy'});
@@ -972,7 +1027,8 @@ async function joinRoom(code){
   for(const k of SEATS){if(!m[k]||m[k].bot){if(await claimSeat(k)){side=k;break}}}
   if(!side){modeBusy(false);netFail('Комната заполнена (4/4).',()=>joinRoom(code));showStart();return}
  }
- roomCode=code;mySeat=side;MY_ID=seatIdx(side);roomData=r;onlineMode=true;lobbySig='';
+ roomCode=code;mySeat=side;MY_ID=seatIdx(side);roomData=r;onlineMode=true;lobbySig='';NET.rbSig='';
+ NET.rendered=false;NET.stateSeq=-1;NET.sentSeq=-1;NET.pending=null;
  modeBusy(false);hideWait();netClear();$('joinRow').classList.remove('on');$('overlay').classList.add('off');
  resetPlayers();applySeats();roomBarUI();subscribe();setPresence();
  trackEvent('room_joined',{game_name:'chervy',seat:side});
@@ -981,9 +1037,12 @@ async function joinRoom(code){
 function applySeats(){if(!roomData)return;const m=seatsMap();for(let i=0;i<4;i++){const k=SEATS[i],s=m[k];const p=P[i];if(!p)continue;
 if(s&&s.uid&&!s.bot){p.bot=false;p.name=(k===mySeat?(myName||s.name||'Вы'):(s.name||'Игрок'));p.live=presenceFresh(k)}else{p.bot=true;p.name=(i===MY_ID?'Вы':META[i].name);p.live=true}}
 relabelSeats();P.forEach(updPlate)}
-function enterOnlinePlay(r){if(modalBox.querySelector('.lobby')||modalEl.classList.contains('show'))closeModal(true);
-$('overlay').classList.add('off');topVisible(true);setTopMode();
-if(!r||!r.state){status('Хост раздаёт карты…',true);showWait('Хост раздаёт карты…','Партия началась. Ждём первую раздачу.')}else hideWait()}
+/* v1.09: закрываем только лобби — открытые настройки/счёт больше не «передёргиваются» */
+function enterOnlinePlay(r){
+if(modalBox.querySelector('.lobby'))closeModal(true);
+$('overlay').classList.add('off');topVisible(true);setTopMode();syncFoot();
+if(!r||!r.state){if(!modalEl.classList.contains('show')){status('Хост раздаёт карты…',true);showWait('Хост раздаёт карты…','Партия началась. Ждём первую раздачу.')}}
+else hideWait()}
 function showLobby(force){if(!roomData)return;let rows='';for(let i=0;i<4;i++){const k=SEATS[i],s=seatsMap()[k];
 if(s&&s.uid&&!s.bot)rows+=`<div class="row${roomData.host===k?' host':''}"><span>${i+1}. ${esc(s.name)}${k===mySeat?' (вы)':''}${roomData.host===k?' 👑':''}</span><span>${presenceFresh(k)?'🟢':'⚪'}</span></div>`;
 else rows+=`<div class="row free"><span>${i+1}. ${META[i].name} · бот</span><span>🤖</span></div>`}
@@ -993,6 +1052,7 @@ lobbySig=sig;
 openModal(`<h2>👥 Комната ${roomCode}</h2><div class="mbody"><p class="tag" style="text-align:center">До 4 игроков. Пустые места займут боты — можно начинать в одиночку.</p><div class="lobby">${rows}</div>${host?'':'<div class="wait"><span class="spin"></span>Ожидание хоста… партия начнётся автоматически</div>'}</div><div class="row"><button class="btn" data-act="invite">📤 Пригласить</button><button class="btn" data-act="qr">📱 QR</button>${host?'<button class="btn gold big" data-act="hoststart" data-esc>▶ Начать</button>':''}<button class="btn danger" data-act="leave">🚪 Выйти</button></div>`,{block:true}).then(a=>{if(a==='hoststart')hostStart();else if(a==='leave'){leaveRoom();showStart()}})}
 function hostStart(){if(!isHost()||!roomRef)return;const m=seatsMap(),seats={};
 for(let i=0;i<4;i++){const k=SEATS[i],s=m[k];seats[k]=(s&&s.uid&&!s.bot)?{uid:s.uid,name:s.name,at:Date.now(),bot:false}:{uid:'bot'+i,name:META[i].name,at:Date.now(),bot:true}}
+NET.doneSeq={};
 roomRef.update({seats:seats,status:'playing',state:null,priv:null,act:null,rematch:null,round:(roomData.round||1)})
 .then(()=>{roomData.seats=seats;roomData.status='playing';applySeats();enterOnlinePlay(roomData);startGame()})
 .catch(e=>{lastNetErr=e;try{Platform.toast('Не удалось начать: '+netErrText())}catch(x){}})}
@@ -1001,34 +1061,50 @@ if(!r){try{Platform.toast('Комната закрыта')}catch(e){}leaveRoom()
 roomData=r;
 if(!mySeat||!seatsMap()[mySeat]||seatsMap()[mySeat].uid!==myUid){for(const k of SEATS)if(seatsMap()[k]&&seatsMap()[k].uid===myUid&&!seatsMap()[k].bot){mySeat=k;MY_ID=seatIdx(k);break}}
 applySeats();roomBarUI();
-if(r.status==='waiting'){topVisible(false);hideWait();if(!modalEl.classList.contains('show')||modalBox.querySelector('.lobby'))showLobby();return}
+if(r.status==='waiting'){topVisible(false);hideWait();syncFoot();if(!modalEl.classList.contains('show')||modalBox.querySelector('.lobby'))showLobby();return}
 enterOnlinePlay(r);
 if(isHost()){processActs(r);checkRematch(r)}
 const st=r.state;if(!st)return;
 if(!isHost())applyNet(st,r)});startWD()}
 function startWD(){if(wdTimer)clearInterval(wdTimer);wdTimer=setInterval(()=>{if(!onlineMode||!roomData||roomData.status!=='playing'||!isHost())return;
 const st=roomData.state;if(!st||st.result)return;
-if(st.needPlay>=0&&Date.now()-(st.turnAt||0)>65000){const key=st.needPlay+'|play';if(NET.waiters[key]){const r=NET.waiters[key];delete NET.waiters[key];r(null)}}
-if(st.needPass&&Date.now()-(st.turnAt||0)>80000){for(const k in NET.waiters)if(k.indexOf('|pass')>0){const r=NET.waiters[k];delete NET.waiters[k];r(null)}}},5000)}
-function processActs(r){const acts=r.act||{};for(const k in acts){const a=acts[k];if(!a||!a.at)continue;if((NET.lastAct[k]||0)>=a.at)continue;NET.lastAct[k]=a.at;
-const i=seatIdx(k);if(i<0)continue;const key=i+'|'+a.kind;
-if(NET.waiters[key]){const res=NET.waiters[key];delete NET.waiters[key];res(a)}else NET.inbox[key]=a}}
-function waitRemote(seat,kind,ms){const key=seat+'|'+kind;
-if(NET.inbox[key]){const a=NET.inbox[key];delete NET.inbox[key];return Promise.resolve(a)}
-return new Promise(res=>{NET.waiters[key]=res;setTimeout(()=>{if(NET.waiters[key]){delete NET.waiters[key];res(null)}},ms||60000)})}
+if(st.needPlay>=0&&Date.now()-(st.turnAt||0)>65000){const key=st.needPlay+'|play|'+(st.seq||0),f=NET.waiters[key];if(f)f(null)}
+if(st.needPass&&Date.now()-(st.turnAt||0)>80000){for(const k in NET.waiters)if(k.indexOf('|pass|')>0){const f=NET.waiters[k];if(f)f(null)}}},5000)}
+function consumeAct(seat,a){if(!a)return;NET.doneSeq[SEATS[seat]]=a.seq;try{roomRef.child('act/'+SEATS[seat]).remove()}catch(e){}}
+function processActs(r){const acts=r.act||{},st=r.state||{},seq=st.seq||0;
+for(const k in acts){const a=acts[k];if(!a||a.seq==null)continue;
+const i=seatIdx(k);if(i<0)continue;
+if(a.seq!==seq)continue;
+if((NET.doneSeq[k]||-1)>=a.seq)continue;
+const key=i+'|'+a.kind+'|'+a.seq;
+if(NET.waiters[key]){const f=NET.waiters[key];f(a)}
+else NET.inbox[key]=a}}
+function waitRemote(seat,kind,seq,ms){const key=seat+'|'+kind+'|'+seq;
+if(NET.inbox[key]){const a=NET.inbox[key];delete NET.inbox[key];consumeAct(seat,a);return Promise.resolve(a)}
+return new Promise(res=>{
+function fin(a){if(NET.waiters[key]!==fin)return;delete NET.waiters[key];if(a)consumeAct(seat,a);res(a)}
+NET.waiters[key]=fin;
+setTimeout(function(){if(NET.waiters[key]===fin){delete NET.waiters[key];res(null)}},ms||60000)})}
 function sendAct(o){if(!roomRef||!mySeat)return;o.at=Date.now();roomRef.child('act/'+mySeat).set(o).catch(()=>{})}
-function pub(){if(!onlineMode||!isHost()||!roomRef)return;
+function pub(){if(!onlineMode||!isHost()||!roomRef)return NET.seq;
+const sq=++NET.seq;
 const st={phase:G.phase,hand:G.hand,trickNo:G.trickNo,turn:G.turn,broken:G.broken,qTaken:G.qTaken,threat:G.threat,
 counts:P.map(p=>p.hand.length),scores:P.map(p=>p.score),hp:P.map(p=>p.hp),
 trick:G.trick.map(e=>({c:e.c.id,p:e.p})),taken:P.map(p=>p.taken.map(c=>c.id)),
 names:P.map(p=>p.name),bots:P.map(p=>p.bot?1:0),
 needPlay:G.needPlay,needPass:!!G.needPass,last:G.last,summary:NET.summary||null,
-result:G.over?{winner:winnerIdx()}:null,turnAt:Date.now(),seq:++NET.seq};
+result:G.over?{winner:winnerIdx()}:null,turnAt:Date.now(),seq:sq};
 const priv={};for(let i=0;i<4;i++)priv[SEATS[i]]=P[i].hand.map(c=>c.id);
-roomRef.update({state:st,priv:priv}).catch(()=>{})}
-function applyNet(st,r){hideWait();topVisible(true);NET.needPlay=st.needPlay;NET.needPass=!!st.needPass;NET.summary=st.summary;
+roomRef.update({state:st,priv:priv}).catch(()=>{});
+return sq}
+function applyNet(st,r){
+if(NET.rendered&&st.seq===NET.stateSeq){NET.needPlay=st.needPlay;NET.needPass=!!st.needPass;return}
+clearRetry();NET.pending=null;NET.tries=0;NET.sentSeq=-1;
+NET.stateSeq=st.seq;NET.rendered=true;
+hideWait();topVisible(true);
+NET.needPlay=st.needPlay;NET.needPass=!!st.needPass;NET.summary=st.summary;
 G.phase=st.phase;G.hand=st.hand;G.trickNo=st.trickNo;G.turn=st.turn;G.broken=st.broken;G.qTaken=st.qTaken;G.threat=st.threat;G.last=st.last;G.over=!!st.result;
-scene.classList.toggle('playing',st.phase==='play');
+scene.classList.toggle('playing',st.phase==='play');syncFoot();
 for(let i=0;i<4;i++){P[i].score=st.scores[i];P[i].hp=st.hp[i];P[i].name=(i===MY_ID?(myName||st.names[i]||'Вы'):(st.names[i]||META[i].name));P[i].bot=!!st.bots[i]}
 const myIds=(r.priv&&r.priv[mySeat])||[];const takenIds=[].concat.apply([],st.taken||[[],[],[],[]]);const trickIds=(st.trick||[]).map(e=>e.c);
 const known=new Set(myIds.concat(takenIds,trickIds));const pool=deck.filter(c=>!known.has(c.id));
@@ -1044,7 +1120,7 @@ if(st.phase==='pass'&&NET.needPass&&!NET.sentPass){passUi(st.hand);$('passCnt').
 else{$('passBar').classList.remove('show');scene.classList.remove('passing');P[MY_ID].hand.forEach(c=>c.el.classList.remove('canpick'));if(st.phase!=='pass')NET.sentPass=false}
 setActive(st.phase==='play'?st.turn:-1);
 if(myTurnPlay()){markLegal();const t=G.trick;status(!t.length?(G.trickNo===1?'Вы начинаете: ходите 2♣':'Ваш ход — перетащите карту на сукно'):(P[MY_ID].hand.some(c=>c.s===t[0].c.s)?'Ваш ход: масть '+SC[t[0].c.s]:'Нет масти — сбросьте любую карту'))}
-else{clearMarks();if(st.phase==='play')status(P[st.turn].name+' думает',true);else if(st.phase==='deal')status('Раздача карт',true)}
+else{clearMarks();if(st.phase==='play'){if(st.needPlay===MY_ID){markWaiting();status('Ход отправлен',true)}else status(P[st.turn].name+' думает',true)}else if(st.phase==='deal')status('Раздача карт',true)}
 if(st.phase!=='handEnd')NET.handCounted=false;
 if(st.phase==='handEnd'&&NET.summary&&!modalEl.classList.contains('show'))showNetSummary(false);
 if(st.result&&NET.summary&&!modalEl.classList.contains('show'))showNetSummary(true);
@@ -1070,17 +1146,18 @@ openModal(`<div data-netsum="1"></div><h2>${head}</h2><div class="mbody">${note}
 function requestRematch(){if(!onlineMode||!roomRef||!mySeat)return;NET.rmSent=true;roomRef.child('rematch/'+mySeat).set(true).catch(()=>{});banner('🔄 Ждём остальных для реванша…','gold',1.8);closeModal(true);checkRematch(roomData)}
 function checkRematch(r){if(!isHost()||!r||!r.state||!r.state.result)return;const rm=r.rematch||{};
 const need=SEATS.filter(k=>seatsMap()[k]&&seatsMap()[k].uid&&!seatsMap()[k].bot&&presenceFresh(k));
-if(need.length&&need.every(k=>rm[k])){roomRef.update({status:'waiting',state:null,priv:null,act:null,rematch:null,round:(r.round||1)+1}).then(()=>{NET.lastAct={};NET.inbox={};NET.waiters={};NET.summary=null;NET.counted=false;NET.handCounted=false;lobbySig='';closeModal(true);hostStart()}).catch(()=>{})}}
+if(need.length&&need.every(k=>rm[k])){roomRef.update({status:'waiting',state:null,priv:null,act:null,rematch:null,round:(r.round||1)+1}).then(()=>{NET.inbox={};NET.waiters={};NET.doneSeq={};NET.summary=null;NET.counted=false;NET.handCounted=false;lobbySig='';closeModal(true);hostStart()}).catch(()=>{})}}
 function waitRematch(){return new Promise(res=>{const iv=setInterval(()=>{if(!onlineMode||!roomData||roomData.status==='waiting'){clearInterval(iv);res()}},400)})}
 function waitNetPhase(){return new Promise(res=>{const iv=setInterval(()=>{if(!onlineMode||G.phase!=='handEnd'){clearInterval(iv);res()}},350)})}
-function leaveRoom(){stopHB();if(wdTimer){clearInterval(wdTimer);wdTimer=null}
+function leaveRoom(){stopHB();if(wdTimer){clearInterval(wdTimer);wdTimer=null}clearRetry();
 try{if(roomRef&&mySeat){roomRef.child('presence/'+mySeat).remove();roomRef.child('seats/'+mySeat).remove()}}catch(e){}
 try{if(roomRef)roomRef.off()}catch(e){}
 cancel();hideWait();onlineMode=false;roomRef=null;roomData=null;roomCode=null;mySeat=null;MY_ID=0;lobbySig='';
-NET.needPlay=-1;NET.needPass=false;NET.sentPass=false;NET.summary=null;NET.waiters={};NET.inbox={};NET.lastAct={};NET.rmSent=false;NET.counted=false;NET.handCounted=false;
-$('roomBar').classList.remove('on','open');$('rbExtra').classList.remove('on');$('passBar').classList.remove('show');scene.classList.remove('passing');
+NET.needPlay=-1;NET.needPass=false;NET.sentPass=false;NET.summary=null;NET.waiters={};NET.inbox={};NET.doneSeq={};NET.rmSent=false;NET.counted=false;NET.handCounted=false;
+NET.stateSeq=-1;NET.sentSeq=-1;NET.pending=null;NET.tries=0;NET.rendered=false;NET.rbSig='';
+$('roomBar').classList.remove('on','open');$('rbExtra').classList.remove('on');$('rbExtra').innerHTML='';$('passBar').classList.remove('show');scene.classList.remove('passing');
 setTopMode();closeModal(true);resetPlayers();G.over=false;setPhase('start');deck.forEach(c=>{c.zone='deck';c.owner=-1;c.el.className='card down gone'});layout()}
-function showStart(){cancel();closeModal(true);hideWait();modeBusy(false);netClear();topVisible(false);setTopMode();setPhase('start');G.over=false;resetPlayers();$('overlay').classList.remove('off');refreshStatLine();deck.forEach(c=>{c.zone='deck';c.owner=-1;c.el.className='card down gone'});const g=GEO||geom();deck.forEach(c=>setPos(c.el,g.cx,g.cy,0,.5,90));status('Добро пожаловать за стол!')}
+function showStart(){cancel();closeModal(true);hideWait();clearRetry();modeBusy(false);netClear();topVisible(false);setTopMode();setPhase('start');G.over=false;resetPlayers();$('overlay').classList.remove('off');refreshStatLine();deck.forEach(c=>{c.zone='deck';c.owner=-1;c.el.className='card down gone'});const g=GEO||geom();deck.forEach(c=>setPos(c.el,g.cx,g.cy,0,.5,90));status('Добро пожаловать за стол!')}
 function maybeJoin(code){const inApp=(Platform.name==='pc'||Platform.name==='android');if(inApp){joinRoom(code);return}
 if(/Android/i.test(navigator.userAgent||'')){pendingJoin=code;openModal(`<h2>🎮 Как играть?</h2><div class="mbody"><p class="tag" style="text-align:center">Комната <b>${esc(code)}</b>. Где открыть партию?</p></div><div class="row"><button class="btn gold big" data-act="inapp">📱 В приложении</button><button class="btn big" data-act="inbrowser" data-esc>🌐 В браузере</button></div>`,{block:true}).then(a=>{if(a==='inapp')location.href=intentUrl(pendingJoin);else if(a==='inbrowser')joinRoom(pendingJoin);else showStart()});return}
 joinRoom(code)}
@@ -1093,14 +1170,14 @@ if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}
 else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const list=P[MY_ID].hand.filter(c=>myTurnPass()||G.legal.has(c.id));if(!list.length)return;const i=list.findIndex(c=>c.el===el),n=list[(i+(e.key==='ArrowRight'?1:-1)+list.length)%list.length];if(n){e.preventDefault();n.el.focus({preventScroll:true})}}});
 $('passBtn').addEventListener('click',()=>{if(G.sel.size===3&&myTurnPass()){sfx.click();submitPass()}});
 const wake=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume()};
-$('mBots').addEventListener('click',()=>{wake();sfx.click();joinAbort=true;modeBusy(false);hideWait();netClear();if(onlineMode)leaveRoom();MY_ID=0;setTopMode();startGame()});
+$('mBots').addEventListener('click',()=>{wake();sfx.click();joinAbort=true;modeBusy(false);hideWait();clearRetry();netClear();if(onlineMode)leaveRoom();MY_ID=0;setTopMode();startGame()});
 $('mHost').addEventListener('click',()=>{wake();sfx.click();createRoom()});
 $('mJoin').addEventListener('click',()=>{wake();sfx.click();netClear();$('joinRow').classList.add('on');$('joinInput').value='';$('joinInput').focus()});
 $('joinCancel').addEventListener('click',()=>{$('joinRow').classList.remove('on');netClear()});
 $('joinGo').addEventListener('click',()=>{joinRoom($('joinInput').value)});
 $('joinInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinGo').click()});
 $('netRetry').addEventListener('click',()=>{sfx.click();if(netLast){const f=netLast;netClear();f()}else createRoom()});
-$('netBots').addEventListener('click',()=>{wake();sfx.click();joinAbort=true;modeBusy(false);hideWait();netClear();if(onlineMode)leaveRoom();MY_ID=0;setTopMode();startGame()});
+$('netBots').addEventListener('click',()=>{wake();sfx.click();joinAbort=true;modeBusy(false);hideWait();clearRetry();netClear();if(onlineMode)leaveRoom();MY_ID=0;setTopMode();startGame()});
 $('waitCancel').addEventListener('click',()=>{joinAbort=true;sfx.click();cancelWait()});
 $('startRules').addEventListener('click',()=>{wake();sfx.click();openModal(RULES,{pause:true})});
 $('startSet').addEventListener('click',()=>{wake();sfx.click();openModal(buildSettings(),{pause:true,drawer:true})});
@@ -1118,7 +1195,9 @@ if(a==='yes'){statsAbandon();startGame()}});
 $('muteBtn').addEventListener('click',()=>{toggleSound();if(onlineMode&&$('rbExtra').classList.contains('on'))renderRoomExtra()});
 $('hubBtn').addEventListener('click',()=>{sfx.click();goToHub()});
 $('shareGameBtn').addEventListener('click',shareGameLink);
-$('gameMenuBtn').addEventListener('click',async()=>{sfx.click();if(G.phase==='start'){goToHub();return}
+/* v1.09: кнопка честно ведёт туда, что написано: старт → хаб, игра → меню «Червей» */
+$('gameMenuBtn').addEventListener('click',async()=>{sfx.click();
+if(G.phase==='start'){goToHub();return}
 const a=await openModal(`<h2>Выйти в меню игры?</h2><div class="mbody"><p style="text-align:center;color:var(--mut)">${onlineMode?'Вы покинете комнату, место освободится.':'Текущая партия будет завершена.'}</p></div><div class="row"><button class="btn gold big" data-act="yes">Выйти</button><button class="btn big" data-act="no" data-esc>Отмена</button></div>`,{pause:!onlineMode,block:true});
 if(a==='yes'){if(!onlineMode)statsAbandon();if(onlineMode)leaveRoom();showStart()}});
 const onResize=()=>{SAFEB=$('sab').offsetHeight||0;if(drag)dragEnd(true);scheduleLayout()};
@@ -1127,7 +1206,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(AC&&AC
 window.addEventListener('beforeunload',()=>{try{if(roomRef&&mySeat){roomRef.child('presence/'+mySeat).remove();roomRef.child('seats/'+mySeat).remove()}}catch(e){}});
 /* ---------- запуск ---------- */
 SAFEB=$('sab').offsetHeight||0;
-buildDeck();buildPlates();buildSpots();resetPlayers();applyFelt(G.felt,true);applyBack(G.back,true);preloadBacks();muteUI();setDur();setTopMode();topVisible(false);layout();
+buildDeck();buildPlates();buildSpots();resetPlayers();applyFelt(G.felt,true);applyBack(G.back,true);preloadBacks();muteUI();setDur();setTopMode();topVisible(false);syncFoot();layout();
 {const g=GEO;deck.forEach(c=>setPos(c.el,g.cx,g.cy,0,.5,90))}
 refreshStatLine();$('verTag').textContent='v'+VER;
 (function(){try{const q=new URL(location.href).searchParams;const r=(q.get('room')||'').toUpperCase();if(r&&r.length===6){$('overlay').classList.add('off');maybeJoin(r)}}catch(e){}})();
