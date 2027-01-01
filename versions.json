@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T10:14:24.872Z",
+ "generatedAt": "2027-01-01T11:23:21.292Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.73",
@@ -106,7 +106,7 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "da05fc6c4dfb3b7e10af071960391c0b99accd340f89e9dd1a399ca6650adedf",
+    "sha256": "97916824e033a872c65bf4f05529a219ec2930db080ebdf78eb6f9a1115592b0",
     "size": 1787
    }
   ]
@@ -1511,7 +1511,7 @@
    ]
   },
   "chervy": {
-   "version": "1.09",
+   "version": "1.10",
    "online": true,
    "addedAt": "2026-12-31",
    "files": [
@@ -1542,8 +1542,8 @@
     },
     {
      "path": "chervy/index.html",
-     "sha256": "9b6fe75f917939bd5e9c02566137e9b92155187da2af6381a55a5d33f3da5e6e",
-     "size": 156564
+     "sha256": "959b3ec07b886eec374ff95d478557aa1d114bf62569a94bb38c417e6218c5a8",
+     "size": 163828
     }
    ]
   }
