@@ -72,6 +72,8 @@ body.online #pChip{display:none}
 .connRow.q3{border-color:rgba(246,217,138,.35)}.connRow.q3 b{color:var(--gold2)}
 .connRow.q2{border-color:rgba(255,159,67,.4)}.connRow.q2 b{color:var(--amber)}
 .connRow.q1,.connRow.q0{border-color:rgba(255,93,93,.5)}.connRow.q1 b,.connRow.q0 b{color:#ff8f8f}
+.warnRow{display:none;align-items:center;gap:8px;background:rgba(126,18,32,.3);border:1px solid rgba(255,93,93,.5);border-radius:10px;padding:6px 10px;font:600 12px system-ui;color:#ffb9b9}
+.warnRow.on{display:flex}
 .rb-extra{display:none;flex-direction:column;gap:8px;margin-top:6px}
 .rb-extra.on{display:flex}
 .rb-players{display:flex;flex-direction:column;gap:5px}
@@ -417,7 +419,7 @@ table.score tr.champ td.tot{color:#ffe9a8}
 <div class="joinrow" id="joinRow"><input id="joinInput" maxlength="6" placeholder="ABC123" autocomplete="off" spellcheck="false"><button class="btn" id="joinCancel">Отмена</button><button class="btn gold" id="joinGo">Войти</button></div>
 <div class="netmsg" id="netMsg"></div>
 <div class="netrow" id="netRow"><button class="btn" id="netRetry">↻ Повторить</button><button class="btn gold" id="netBots">🤖 Играть с ботами</button></div>
-<div class="stats" id="startStats"></div><div class="honest">✓ Без читов — боты не видят ваши карты</div><div class="ver" id="verTag">v1.10</div></div></div>
+<div class="stats" id="startStats"></div><div class="honest">✓ Без читов — боты не видят ваши карты</div><div class="ver" id="verTag">v1.11</div></div></div>
 </main>
 <footer id="foot"><button class="btn gold" id="shareGameBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg><span class="bl">Поделиться игрой</span></button><button class="btn" id="gameMenuBtn"><svg viewBox="0 0 24 24"><path d="M11 3L2 11h3v10h6v-6h2v6h6V11h3z"/></svg><span class="bl" id="gameMenuLbl">В меню игр</span></button></footer>
 </div>
@@ -426,12 +428,16 @@ table.score tr.champ td.tot{color:#ffe9a8}
 <noscript><p style="padding:20px">Для игры включите JavaScript.</p></noscript>
 <script>
 "use strict";
-var VER='1.10';
+var VER='1.11';
 const $=s=>document.getElementById(s),scene=$('scene'),cardsBox=$('cards'),platesBox=$('plates'),spotsBox=$('spots'),modalEl=$('modal'),modalBox=$('modalBox'),ABORT='abort';
 const SU=['c','d','s','h'],SC={c:'♣',d:'♦',s:'♠',h:'♥'},SN={c:'трефы',d:'бубны',s:'пики',h:'червы'},SO={c:0,d:1,s:2,h:3},SPD=[.6,1,1.8],SPDN=['Медленный','Обычный','Быстрый'],DIFFN=['Лёгкий','Средний','Сложный'],DIFFD=['Боты чаще ошибаются — спокойная игра.','Разумная игра без подсказок — классический баланс.','Боты считают масти, берегут даму и охотятся за луной.'];
 const RL={11:'В',12:'Д',13:'К',14:'Т'},rl=r=>RL[r]||''+r,isQ=c=>c.s==='s'&&c.r===12,cname=c=>rl(c.r)+SC[c.s],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* v1.11: постоянный ID устройства — место возвращается тому же игроку, дублей нет */
+const DEV_ID=(function(){let v=lsGet('chervy_did','');if(!v||v.length<8){v='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);lsSet('chervy_did',v)}return v})();
+function inAppShell(){try{if(Platform&&(Platform.name==='pc'||Platform.name==='android'))return true}catch(e){}return !!window.AppBridge}
 const SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg>';
 const SHARE_BTN='<button class="btn ico" data-act="share" title="Отправить результат" aria-label="Отправить результат">'+SHARE_SVG+'</button>';
 const ARROW_PATH={1:'M20 12H5M11 5l-7 7 7 7',2:'M12 20V4M5 11l7-7 7 7',3:'M4 12h15M13 5l7 7-7 7'};
@@ -616,7 +622,8 @@ function buildPlates(){META.forEach((m,i)=>{const d=document.createElement('div'
 function buildSpots(){META.forEach((m,i)=>{const d=document.createElement('div');d.className='spot';d.style.setProperty('--sc',m.accent);d.innerHTML=`<span>${m.name}</span>`;spotsBox.appendChild(d);spotEls.push(d)})}
 function relabelSeats(){for(let i=0;i<4;i++){const rp=rel(i),pl=platesBox.children[rp],sp=spotEls[rp];if(!pl||!sp)continue;const nm=P[i]?P[i].name:META[i].name;pl.style.setProperty('--sc',META[i].accent);pl.querySelector('.nm').textContent=nm+(i===MY_ID&&onlineMode?' (вы)':'');sp.style.setProperty('--sc',META[i].accent);sp.querySelector('span').textContent=nm}}
 const plate=i=>platesBox.children[rel(i)];
-function resetPlayers(){P=META.map((m,i)=>({...m,id:i,name:(i===MY_ID?'Вы':m.name),score:0,hp:0,hand:[],taken:[],tricks:0,moon:false,bot:true,live:true}));P.forEach(updPlate);relabelSeats()}
+let seatSig='';
+function resetPlayers(){seatSig='';P=META.map((m,i)=>({...m,id:i,name:(i===MY_ID?'Вы':m.name),score:0,hp:0,hand:[],taken:[],tricks:0,moon:false,bot:true,live:true}));P.forEach(updPlate);relabelSeats()}
 function updPlate(p){const el=plate(p.id);if(!el)return;el.querySelector('.sc span').textContent=p.score;const bar=el.querySelector('.bar i'),pc=clamp(p.score,0,100);bar.style.width=pc+'%';bar.style.background=pc>=80?'var(--bad)':pc>=50?'var(--warn)':'var(--ok)';
 const h=p.taken.filter(c=>c.s==='h').length,q=p.taken.some(isQ),tk=el.querySelector('.tk');tk.classList.toggle('show',h>0||q);tk.querySelector('.h b').textContent=h;tk.querySelector('.h').style.display=h>0?'':'none';tk.querySelector('.q').hidden=!q;
 const dot=el.querySelector('.off');if(onlineMode&&!p.bot){dot.hidden=false;dot.classList.toggle('live',!!p.live)}else dot.hidden=true;scheduleLayout()}
@@ -637,7 +644,6 @@ function placeChips(){const c=$('chips'),r1=document.querySelector('#top .r1'),r
 if(onlineMode){if(c.parentNode!==r1)r1.insertBefore(c,$('ctrl'))}else{if(c.parentNode!==r2)r2.appendChild(c)}}
 function setTopMode(){document.body.classList.toggle('online',!!onlineMode);placeChips()}
 function topVisible(on){document.body.classList.toggle('nostart',!on)}
-/* v1.10: качество связи — пинг из heartbeat, статус сокета из .info/connected */
 function rttLevel(ms){return ms<150?4:ms<350?3:ms<700?2:ms<1500?1:0}
 function connInfo(){if(!onlineMode)return null;
 if(!NET.connected)return{lvl:0,txt:'нет связи',ms:0};
@@ -648,10 +654,15 @@ function playerLevel(k){const p=roomData&&roomData.presence&&roomData.presence[k
 if(!p||!p.at||Date.now()-p.at>=HB_TTL)return 0;
 return p.rtt>0?rttLevel(p.rtt):3}
 function connRowHtml(c){return barsHtml(c.lvl)+'<span>Связь: <b>'+c.txt+'</b></span><span class="ms">'+(c.ms?c.ms+' мс':'—')+'</span>'}
+function hostStale(){if(!onlineMode||!roomData||isHost())return false;
+const k=roomData.host,p=roomData.presence&&roomData.presence[k];
+return !(p&&p.at&&Date.now()-p.at<25000)}
 function updateConnUI(){const c=connInfo(),mini=$('connMini');
 if(mini)mini.innerHTML=c?barsHtml(c.lvl,true):'';
 const row=$('connLine');if(row&&c){row.className='connRow q'+c.lvl;row.innerHTML=connRowHtml(c)}
-const lb=$('connLobby');if(lb&&c){lb.className='connRow q'+c.lvl;lb.innerHTML=connRowHtml(c)}}
+const lb=$('connLobby');if(lb&&c){lb.className='connRow q'+c.lvl;lb.innerHTML=connRowHtml(c)}
+const w1=$('hostWarn'),w2=$('hostWarnLobby'),hs=hostStale();
+if(w1)w1.classList.toggle('on',hs);if(w2)w2.classList.toggle('on',hs)}
 function roomPlayersHtml(){if(!roomData)return'';const m=seatsMap();let h='<div class="rb-players">';
 for(let i=0;i<4;i++){const k=SEATS[i],s=m[k],p=P[i];const bot=!(s&&s.uid&&!s.bot);
 const nm=bot?META[i].name+' · бот':(s.name||'Игрок')+(k===mySeat?' (вы)':'')+(roomData.host===k?' 👑':'');
@@ -660,12 +671,13 @@ h+='<div class="rb-pl'+(k===mySeat?' me':'')+(bot?' bot':'')+'"><span class="pd'
 return h+'</div>'}
 function renderRoomExtra(){const ex=$('rbExtra');if(!ex)return;
 const players=roomPlayersHtml();
-const sig=players+'|'+(roomData&&roomData.status)+'|'+(roomData&&roomData.state&&roomData.state.result?1:0)+'|'+(G.snd?1:0)+'|'+(isHost()?1:0);
+const sig=players+'|'+(roomData&&roomData.status)+'|'+(roomData&&roomData.state&&roomData.state.result?1:0)+'|'+(G.snd?1:0)+'|'+(isHost()?1:0)+'|'+(inAppShell()?1:0)+'|'+(hostStale()?1:0);
 if(sig===NET.rbSig&&ex.childElementCount)return;NET.rbSig=sig;
-ex.innerHTML='<div class="connRow" id="connLine"></div>'+players;
+ex.innerHTML='<div class="connRow" id="connLine"></div><div class="warnRow" id="hostWarn">⚠️ Хост не отвечает — партия может не продолжиться</div>'+players;
 const row=document.createElement('div');row.className='rb-btns';ex.appendChild(row);
 const mk=(t,f,cls)=>{const b=document.createElement('button');b.className='btn'+(cls?' '+cls:'');b.innerHTML=t;b.onclick=f;row.appendChild(b);return b};
 mk('📤 Пригласить',shareInvite);mk('📱 QR',showQr);mk('🔢 Код',copyCode);
+if(!inAppShell())mk('📱 В приложении',openInApp);
 if(roomData&&roomData.status==='waiting'&&isHost())mk('▶ Начать',hostStart,'gold');
 if(roomData&&roomData.state&&roomData.state.result)mk('🔄 Реванш',requestRematch,'gold');
 mk(G.snd?'🔊 Звук':'🔇 Тихо',()=>{toggleSound();renderRoomExtra()});
@@ -771,7 +783,6 @@ function passUi(hand){const dir=DIRS[(hand-1)%4]||DIRS[0],who=passWho(hand);
 $('passInfo').innerHTML='<b>3 карты</b> · для '+esc(who);
 $('passBtn').innerHTML=arrowSvg(dir.k);
 $('passBtn').setAttribute('aria-label','Передать 3 карты: для '+who)}
-/* v1.10: ожидание обмена — имена думающих, кнопка скрыта сразу */
 function waitNames(arr){return(arr||[]).map(k=>{const s=seatsMap()[k];return s&&s.uid?s.name:null}).filter(Boolean)}
 function passWaitText(arr){const nm=waitNames(arr);
 if(!nm.length)return'Карты отправлены · соперник думает…';
@@ -803,7 +814,7 @@ const waitUpd=()=>{if(!onlineMode||!isHost())return;const left=humans.filter(k=>
 try{roomRef.update({passWait:left})}catch(e){}
 if(!G.pendP&&G.phase==='pass'){const t=left.length?passWaitText(left):'Все карты отправлены · обмен…';showPassWait(t)}};
 if(onlineMode&&isHost()){try{roomRef.update({passWait:humans,passAck:null})}catch(e){}}
-const remote=P.filter(p=>p.id!==MY_ID&&!isBot(p.id)).map(p=>waitRemote(p.id,'pass',sq,75000).then(a=>{picks[p.id]=(a&&a.cards&&a.cards.length===3)?a.cards.map(id=>deck[id]).filter(Boolean):aiPass(p);if(picks[p.id].length!==3)picks[p.id]=aiPass(p);sentSet.add(SEATS[p.id]);waitUpd()}));
+const remote=P.filter(p=>p.id!==MY_ID&&!isBot(p.id)).map(p=>waitRemote(p.id,'pass',sq,90000).then(a=>{picks[p.id]=(a&&a.cards&&a.cards.length===3)?a.cards.map(id=>deck[id]).filter(Boolean):aiPass(p);if(picks[p.id].length!==3)picks[p.id]=aiPass(p);sentSet.add(SEATS[p.id]);waitUpd()}));
 await new Promise((res,rej)=>{G.pendP={res,rej}});G.pendP=null;
 sentSet.add(mySeat||SEATS[MY_ID]);
 $('passBar').classList.remove('show');scene.classList.remove('passing');P[MY_ID].hand.forEach(c=>c.el.classList.remove('canpick','sel'));markWaiting();
@@ -896,7 +907,7 @@ function scoreModalBody(){return(modalKind==='score'?scoreTable(G.over):'')+stat
 function openScore(){modalKind='score';sfx.click();openModal('<h2>Таблица очков</h2><div class="mbody">'+scoreModalBody()+'</div><div class="row"><button class="btn gold big" data-act="ok" data-esc>Закрыть</button></div>',{pause:!onlineMode})}
 function openStats(){modalKind='stats';sfx.click();openModal('<h2>📊 Статистика</h2><div class="mbody">'+scoreModalBody()+'</div><div class="row"><button class="btn gold big" data-act="ok" data-esc>Закрыть</button></div>',{pause:!onlineMode})}
 modalEl.addEventListener('click',e=>{const s=e.target.closest('[data-set]');if(s){handleSet(s);return}const b=e.target.closest('[data-act]');if(b){const a=b.dataset.act;
-if(a==='share'){shareResult();return}if(a==='invite'){shareInvite();return}if(a==='qr'){showQr();return}if(a==='copycode'){copyCode();return}if(a==='rematch'){requestRematch();return}
+if(a==='share'){shareResult();return}if(a==='invite'){shareInvite();return}if(a==='qr'){showQr();return}if(a==='copycode'){copyCode();return}if(a==='rematch'){requestRematch();return}if(a==='inapp'){openInApp();return}
 if(a==='statreset'){
 if(b.dataset.armed==='1'){statsReset();const mb=modalBox.querySelector('.mbody');if(mb){const st=mb.scrollTop;mb.innerHTML=scoreModalBody();mb.scrollTop=st}try{Platform.toast('Статистика сброшена')}catch(x){}trackEvent('stats_reset',{game_name:'chervy'})}
 else{b.dataset.armed='1';b.textContent='⚠️ Точно сбросить?';b.classList.add('danger')}
@@ -912,7 +923,8 @@ const RULES=`<h2>Правила «Червей»</h2><div class="mbody"><div cla
 <h3>Обмен перед раздачей</h3><p>Выберите 3 карты и передайте соседу; вы тоже получаете 3 карты. В строке написано, <b>для кого</b> карты, а жирная стрелка на кнопке показывает, где сидит получатель. После нажатия кнопка исчезает — идёт ожидание соперников: «Карты отправлены · имя думает…». Обмен открывается, когда отправили все.</p><div class="cyc"><span>1-я ← налево</span><span>2-я → направо</span><span>3-я ↑ вверх</span><span>4-я ∅ без обмена</span></div>
 <h3>Розыгрыш</h3><ul><li>Первую взятку начинает держатель <b>2♣</b> — именно этой картой.</li><li>Ходят по часовой стрелке, <b>обязательно следуя масти захода</b>. Нет масти — сбрасывайте любую.</li><li>На <b>первую взятку</b> нельзя класть ♥ и Д♠ (кроме случая, когда на руке только штрафные карты).</li><li>Взятку берёт старшая карта масти захода; козырей нет. Победитель ходит следующим.</li><li>Заход с ♥ — только после <b>вскрытия червей</b> (кто-то сбросил ♥ без масти). Д♠ червы не вскрывает. Остались одни ♥ — заходите ими сразу.</li></ul>
 <h3>🌙 Луна</h3><p>Собрали <b>все 13♥ и Д♠</b> — вы получаете <b>0</b>, каждому сопернику <b>+26</b>. Промах на одну карту — и вам останется до 25 очков.</p>
-<h3>👥 Онлайн</h3><p>Комната на <b>4 места</b>: создатель — хост, он же раздаёт. Свободные места занимают боты (Трус, Балбес, Бывалый). Друг входит по коду или QR-коду — вопрос «приложение или браузер» задаётся один раз. Как только хост нажимает «Начать», партия стартует у всех одновременно. Если игрок замешкался больше минуты или пропала связь — за него сходит бот.</p>
+<h3>👥 Онлайн</h3><p>Комната на <b>4 места</b>: создатель — хост, он же раздаёт. Свободные места занимают боты (Трус, Балбес, Бывалый). Как только хост нажимает «Начать», партия стартует у всех одновременно. Если игрок замешкался больше минуты или пропала связь — за него сходит бот.</p>
+<h3>🔑 Вход и переподключение</h3><p>Устройство запоминает свой ключ, поэтому при повторном входе вы возвращаетесь <b>на своё место</b> — второй записи в списке не появляется. Мёртвые места в ожидании хост убирает автоматически. Вход делает до трёх попыток и ждёт подъёма соединения, поэтому «нет сети» при живой сети больше не появляется. Вопрос «приложение или браузер» задаёт только система при открытии QR — страница его не дублирует; переключиться в приложение можно кнопкой «📱 В приложении».</p>
 <h3>📶 Качество связи</h3><p>Полоски в шторке комнаты и в лобби показывают качество вашей связи: зелёные — отличная, золотые — хорошая, оранжевые — средняя, красные — слабая или обрыв. Рядом — задержка в миллисекундах. У каждого игрока в списке свои полоски по его задержке.</p>
 <h3>📊 Статистика</h3><p>Кнопка «Счёт» в игре открывает таблицу очков, а под ней — подробную статистику: победы и поражения, места, луны, дамы пик, взятки, режимы, сложность и 10 последних партий. На экране выбора режима кнопка «Статистика» показывает только статистику. Всё хранится на этом устройстве.</p>
 <h3>Управление</h3><p><b>Перетащите карту на сукно</b> — она летит вместе с пальцем, ваша зона подсвечивается; отпустите над столом, чтобы сыграть. Клик по карте тоже работает. Ваша плашка с именем стоит над рукой, подсказка — между столом и картами. Золотое кольцо на столе — карта, которая берёт взятку.</p>
@@ -971,17 +983,16 @@ t+=' Набери меньше всех — и не поймай даму пик
 try{Platform.shareGame('chervy',t,{title:'Червы — результат',copiedToast:'Результат скопирован — отправь другу!'})}catch(e){}
 trackEvent('game_share',{game_name:'chervy',share_type:'result',score:me?me.score:0})}
 /* ---------- сеть ---------- */
-const SEATS=['p0','p1','p2','p3'],HB_MS=5000,HB_TTL=15000;
+const SEATS=['p0','p1','p2','p3'],HB_MS=5000,HB_TTL=15000,SEAT_TTL=22000;
 const ROOM_ROOTS=['rooms','rooms_chervy'];
 const FB_SETS=[
 ['https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js','https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js'],
 ['https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-app.js','https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-auth.js','https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-database.js']];
 const FB_CFG={apiKey:"AIzaSyAE_64LRvG7ac6Y3fvqXDV5bzHUOD4Liz4",authDomain:"tg-games-69c06.firebaseapp.com",databaseURL:"https://tg-games-69c06-default-rtdb.firebaseio.com",projectId:"tg-games-69c06",storageBucket:"tg-games-69c06.firebasestorage.app",messagingSenderId:"797878618357",appId:"1:797878618357:web:7a1b91ff76fe4ea85c9dbc"};
-let onlineMode=false,roomCode=null,roomRef=null,roomData=null,myUid='',myName='',mySeat=null,fbDb=null,fbAuth=null,fbLoading=null,hbTimer=null,wdTimer=null,qrLoading=null,pendingJoin=null,lastNetErr=null,netLast=null,lobbySig='',joinAbort=false,retryT=null;
+let onlineMode=false,roomCode=null,roomRef=null,roomData=null,myUid='',myName='',mySeat=null,fbDb=null,fbAuth=null,fbLoading=null,hbTimer=null,wdTimer=null,qrLoading=null,lastNetErr=null,netLast=null,lobbySig='',joinAbort=false,retryT=null,connRef=null;
 const NET={needPlay:-1,needPass:false,sentPass:false,summary:null,waiters:{},inbox:{},doneSeq:{},seq:0,rmSent:false,counted:false,
-stateSeq:-1,sentSeq:-1,pending:null,tries:0,rendered:false,rbSig:'',ping:0,connected:true,connBound:false};
+stateSeq:-1,sentSeq:-1,pending:null,tries:0,rendered:false,rbSig:'',ping:0,connected:true,handCounted:false};
 function clearRetry(){if(retryT){clearInterval(retryT);retryT=null}}
-/* v1.10: обмен ждёт соперников сколько нужно — тихий повтор без сброса выбора */
 function armRetry(){clearRetry();retryT=setInterval(function(){
 if(!onlineMode||isHost()||!NET.pending){clearRetry();return}
 if(NET.stateSeq!==NET.pending.seq){clearRetry();return}
@@ -996,107 +1007,164 @@ function netMsg(kind,html){const e=$('netMsg');if(!e)return;e.className='netmsg 
 function netClear(){const e=$('netMsg');if(e){e.className='netmsg';e.innerHTML=''}const r=$('netRow');if(r)r.classList.remove('on');netLast=null}
 function netFail(msg,retry){hideWait();netLast=retry||null;const e=$('netMsg');if(e){e.className='netmsg on err';e.innerHTML='⚠️ '+esc(msg)}const r=$('netRow');if(r)r.classList.add('on');try{Platform.toast(msg)}catch(x){}}
 function modeBusy(on){['mHost','mJoin','mBots','joinGo','netRetry'].forEach(id=>{const b=$(id);if(b)b.classList.toggle('busy',!!on)});const j=$('joinGo');if(j)j.disabled=!!on}
-function netErrText(){const m=String((lastNetErr&&(lastNetErr.code||lastNetErr.message))||'нет связи');
-if(/permission|denied/i.test(m))return'база отклонила запись (правила Firebase)';
-if(/network|offline|unavailable|timeout/i.test(m))return'нет связи с базой';
-return m.slice(0,140)}
 function withTimeout(p,ms){return new Promise((res,rej)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;rej(new Error('timeout'))}},ms);
 Promise.resolve(p).then(v=>{if(!done){done=true;clearTimeout(t);res(v)}},e=>{if(!done){done=true;clearTimeout(t);rej(e)}})})}
 function loadScriptTag(src,ms){return new Promise(res=>{const s=document.createElement('script');let done=false;
 const fin=v=>{if(done)return;done=true;res(v)};s.src=src;s.async=true;s.onload=()=>fin(true);s.onerror=()=>fin(false);
-setTimeout(()=>fin(false),ms||9000);document.head.appendChild(s)})}
+setTimeout(()=>fin(false),ms||12000);document.head.appendChild(s)})}
+/* v1.11: app грузим первым, auth и database — параллельно; при сбое整套 берём с резервного CDN */
 function ensureFirebase(){if(fbDb)return Promise.resolve(true);if(fbLoading)return fbLoading;
 fbLoading=(async()=>{
-for(let i=0;i<FB_SETS.length;i++){const set=FB_SETS[i];let ok=true;
-for(let j=0;j<set.length;j++){if(!(await loadScriptTag(set[j],9000))){ok=false;break}}
-if(!ok||!window.firebase||!firebase.database)continue;
+for(let i=0;i<FB_SETS.length;i++){const set=FB_SETS[i];
+if(!(await loadScriptTag(set[0],12000)))continue;
+const rest=await Promise.all([loadScriptTag(set[1],12000),loadScriptTag(set[2],12000)]);
+if(rest.some(x=>!x))continue;
+if(!window.firebase||!firebase.database)continue;
 try{if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FB_CFG);
 fbDb=firebase.database();fbAuth=firebase.auth?firebase.auth():null;return true}catch(e){lastNetErr=e}}
 return false})().then(v=>{if(!v)fbLoading=null;return v});
 return fbLoading}
+function bindConnected(){if(connRef||!fbDb)return;
+try{connRef=fbDb.ref('.info/connected');connRef.on('value',s=>{NET.connected=!!s.val();updateConnUI()})}catch(e){connRef=null}}
+function waitConnected(ms){bindConnected();if(NET.connected)return Promise.resolve(true);
+return new Promise(res=>{if(!fbDb)return res(false);let done=false;
+const fin=v=>{if(done)return;done=true;clearTimeout(tm);try{ref.off('value',h)}catch(e){}res(v)};
+const ref=fbDb.ref('.info/connected'),h=s=>{if(s.val()===true){NET.connected=true;updateConnUI();fin(true)}};
+try{ref.on('value',h)}catch(e){return res(false)}
+const tm=setTimeout(()=>fin(false),ms||8000)})}
 async function ensureAuth(){await ensureFirebase();myUid='';
-if(fbAuth){if(!fbAuth.currentUser){try{await withTimeout(fbAuth.signInAnonymously(),7000)}catch(e){lastNetErr=e}}
+if(fbAuth){if(!fbAuth.currentUser){try{await withTimeout(fbAuth.signInAnonymously(),9000)}catch(e){lastNetErr=e}}
 myUid=(fbAuth.currentUser&&fbAuth.currentUser.uid)||''}
-if(!myUid){myUid=lsGet('chervy_uid','');if(!myUid){myUid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);lsSet('chervy_uid',myUid)}}
+if(!myUid)myUid=DEV_ID;
 return myUid}
 async function getName(){try{if((Platform.name==='pc'||Platform.name==='android')&&window.AppBridge&&AppBridge.getProfile){let p=AppBridge.getProfile();if(p&&typeof p.then==='function')p=await p;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}if(p&&p.name)return String(p.name).slice(0,20)}}catch(e){}
 try{const u=Platform.user();if(u&&u.name&&u.name!=='Гость')return String(u.name).slice(0,20)}catch(e){}
 let n=lsGet('chervy_name','');if(!n){n='Игрок'+Math.floor(Math.random()*900+100);lsSet('chervy_name',n)}return n}
 function genCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=L[Math.random()*L.length|0];return s}
 function inviteLink(c){return'https://ip19760118-code.github.io/games/chervy/?game=chervy&room='+encodeURIComponent(c)}
-/* v1.10: фоллбек помечен web=1 — повторного вопроса «приложение/браузер» нет */
-function intentUrl(c){const h=inviteLink(c)+'&web=1';return'intent://ip19760118-code.github.io/games/chervy/?game=chervy&room='+encodeURIComponent(c)+'&plat=android#Intent;scheme=https;package=ru.ip19760118.igrovojcentr;S.browser_fallback_url='+encodeURIComponent(h)+';end';}
+function intentJoinUrl(c){const h=inviteLink(c)+'&web=1';return'intent://ip19760118-code.github.io/games/chervy/?game=chervy&room='+encodeURIComponent(c)+'&plat=android#Intent;scheme=https;package=ru.ip19760118.igrovojcentr;S.browser_fallback_url='+encodeURIComponent(h)+';end'}
+function openInApp(){if(!roomCode){try{Platform.toast('Сначала войдите в комнату')}catch(e){}return}sfx.click();location.href=intentJoinUrl(roomCode)}
 function isHost(){return !!roomData&&roomData.host===mySeat}
 function seatIdx(k){return SEATS.indexOf(k)}
 function seatsMap(){return(roomData&&roomData.seats)||{}}
 function seatKeys(){return SEATS.filter(k=>seatsMap()[k]&&seatsMap()[k].uid)}
 function humanCount(){return seatKeys().filter(k=>!seatsMap()[k].bot).length}
 function presenceFresh(k){const p=roomData&&roomData.presence&&roomData.presence[k];return !!(p&&p.at&&Date.now()-p.at<HB_TTL)}
+function seatIsMine(s){return !!(s&&s.uid&&!s.bot&&(s.did===DEV_ID||s.uid===myUid))}
 async function writeRoom(code,data){for(let i=0;i<ROOM_ROOTS.length;i++){const ref=fbDb.ref(ROOM_ROOTS[i]+'/'+code);
-try{await withTimeout(ref.set(data),12000);return ref}catch(e){lastNetErr=e}}return null}
-async function findRoom(code){for(let i=0;i<ROOM_ROOTS.length;i++){const ref=fbDb.ref(ROOM_ROOTS[i]+'/'+code);
-try{const sn=await withTimeout(ref.once('value'),12000);if(sn.exists()){const v=sn.val();if(v&&v.game==='chervy')return{ref:ref,data:v}}}catch(e){lastNetErr=e}}return null}
-function ensureQr(){if(window.qrcode)return Promise.resolve(true);if(qrLoading)return qrLoading;qrLoading=loadScriptTag('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',9000).then(()=>!!window.qrcode).catch(()=>{qrLoading=null;return false});return qrLoading}
+try{await withTimeout(ref.set(data),18000);return ref}catch(e){lastNetErr=e}}return null}
+async function findRoom(code){let err=null;
+for(let round=0;round<2;round++){
+for(let i=0;i<ROOM_ROOTS.length;i++){const ref=fbDb.ref(ROOM_ROOTS[i]+'/'+code);
+try{const sn=await withTimeout(ref.once('value'),18000);
+if(sn.exists()){const v=sn.val();if(v&&v.game==='chervy')return{ref:ref,data:v}}}catch(e){err=e;lastNetErr=e}}
+if(round===0)await sleep(800)}
+return err?{err:err}:null}
+function ensureQr(){if(window.qrcode)return Promise.resolve(true);if(qrLoading)return qrLoading;qrLoading=loadScriptTag('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',10000).then(()=>!!window.qrcode).catch(()=>{qrLibLoadingReset();return false});return qrLoading}
+function qrLibLoadingReset(){qrLoading=null}
 function showQr(){if(!roomCode){netFail('Сначала создайте комнату');return}sfx.click();
-openModal(`<h2>📱 QR комнаты</h2><div class="mbody"><div class="qrtext">${roomCode}</div><div class="qrbox" id="qrBox"><div class="tag" style="text-align:center">Генерация…</div></div><p class="tag" style="text-align:center">Наведи камеру телефона — вопрос «приложение или браузер» появится один раз.</p></div><div class="row"><button class="btn" data-act="copycode">🔢 Скопировать код</button><button class="btn gold big" data-act="ok" data-esc>Закрыть</button></div>`,{pause:false});
+openModal(`<h2>📱 QR комнаты</h2><div class="mbody"><div class="qrtext">${roomCode}</div><div class="qrbox" id="qrBox"><div class="tag" style="text-align:center">Генерация…</div></div><p class="tag" style="text-align:center">Наведи камеру телефона. Выбор «приложение или браузер» покажет система — страница второй раз не спрашивает.</p></div><div class="row"><button class="btn" data-act="copycode">🔢 Скопировать код</button><button class="btn gold big" data-act="ok" data-esc>Закрыть</button></div>`,{pause:false});
 ensureQr().then(ok=>{const box=$('qrBox');if(!box)return;if(!ok){box.innerHTML='<div class="tag" style="text-align:center">QR недоступен без сети. Используй код выше.</div>';return}
 try{const q=window.qrcode(0,'M');q.addData(inviteLink(roomCode));q.make();box.innerHTML=q.createImgTag(4,8)}catch(e){box.innerHTML='<div class="tag" style="text-align:center">Ошибка генерации QR.</div>'}})}
 function shareInvite(){if(!roomCode)return;initAudio();sfx.click();const url=inviteLink(roomCode);
 try{Platform.share(url,'♥ Червы онлайн! Комната '+roomCode+'\n'+url,{title:'Червы — партия '+roomCode,copiedToast:'Ссылка-приглашение скопирована'})}catch(e){}}
 function copyCode(){try{navigator.clipboard.writeText(roomCode)}catch(e){}try{Platform.toast('Код '+roomCode+' скопирован')}catch(e){}}
 function startHB(){stopHB();if(!roomRef||!mySeat)return;
-const beat=()=>{if(!roomRef||!mySeat)return;const t0=performance.now();
-try{roomRef.child('presence/'+mySeat).set({uid:myUid,name:myName,at:Date.now(),rtt:Math.round(NET.ping)||0}).then(()=>{const d=performance.now()-t0;NET.ping=NET.ping?NET.ping*.6+d*.4:d;NET.connected=true;updateConnUI()}).catch(()=>{NET.connected=false;updateConnUI()})}catch(e){}};
+const beat=()=>{if(!roomRef||!mySeat)return;const t0=performance.now(),now=Date.now();
+try{roomRef.child('seats/'+mySeat+'/at').set(now)}catch(e){}
+try{roomRef.child('presence/'+mySeat).set({uid:myUid,did:DEV_ID,name:myName,at:now,rtt:Math.round(NET.ping)||0})
+.then(()=>{const d=performance.now()-t0;NET.ping=NET.ping?NET.ping*.6+d*.4:d;NET.connected=true;updateConnUI()})
+.catch(()=>{NET.connected=false;updateConnUI()})}catch(e){}};
 beat();hbTimer=setInterval(beat,HB_MS)}
 function stopHB(){if(hbTimer){clearInterval(hbTimer);hbTimer=null}}
-function setPresence(){if(!roomRef||!mySeat)return;try{const p=roomRef.child('presence/'+mySeat);p.set({uid:myUid,name:myName,at:Date.now(),rtt:Math.round(NET.ping)||0});p.onDisconnect().remove()}catch(e){}startHB()}
-async function createRoom(){
- joinAbort=false;modeBusy(true);netMsg('busy','Загружаем сетевой модуль…');showWait('Создаём комнату…','Загружаем сетевой модуль');
- if(!(await ensureFirebase())){modeBusy(false);netFail('Firebase не загрузился — сеть или блокировщик режет CDN. Можно играть с ботами.',createRoom);return}
- showWait('Создаём комнату…','Подключаемся к базе');await ensureAuth();myName=await getName();
+function setPresence(){if(!roomRef||!mySeat)return;
+try{const p=roomRef.child('presence/'+mySeat);p.set({uid:myUid,did:DEV_ID,name:myName,at:Date.now(),rtt:Math.round(NET.ping)||0});p.onDisconnect().remove()}catch(e){}
+startHB()}
+/* v1.11: хост убирает мёртвые и задвоенные места в ожидании */
+function gcSeats(){if(!onlineMode||!isHost()||!roomRef||!roomData||roomData.status!=='waiting')return;
+const m=seatsMap(),pres=roomData.presence||{},now=Date.now(),rm=[],byDid={};
+for(const k of SEATS){const s=m[k];if(!s||!s.uid||s.bot||k===mySeat)continue;
+const p=pres[k],fresh=p&&p.at&&now-p.at<HB_TTL;
+const seatFresh=s.at&&now-s.at<SEAT_TTL;
+if(!fresh&&!seatFresh){rm.push(k);continue}
+const id=s.did||s.uid;
+if(byDid[id]){const prev=byDid[id],fa=(pres[prev]&&pres[prev].at)||0,fb=(p&&p.at)||0;
+if(fb>fa){rm.push(prev);byDid[id]=k}else rm.push(k)}
+else byDid[id]=k}
+if(!rm.length)return;const u={};rm.forEach(k=>{u['seats/'+k]=null;u['presence/'+k]=null});
+roomRef.update(u).catch(()=>{})}
+async function createRoom(attempt){
+ attempt=attempt||1;joinAbort=false;modeBusy(true);
+ netMsg('busy','Создаём комнату…');showWait('Создаём комнату',attempt>1?('Попытка '+attempt+' из 3 · загружаем модуль'):'Загружаем сетевой модуль');
+ if(!(await ensureFirebase())){
+  if(joinAbort){modeBusy(false);hideWait();return}
+  if(attempt<3){showWait('Создаём комнату','Модуль не загрузился · повтор '+(attempt+1)+'/3');await sleep(1000);return createRoom(attempt+1)}
+  modeBusy(false);netFail('Сетевой модуль не загрузился. Проверьте сеть или отключите блокировщик — и нажмите «Повторить».',()=>createRoom());return}
+ showWait('Создаём комнату','Подключаемся к базе');await ensureAuth();bindConnected();
  if(joinAbort){modeBusy(false);hideWait();return}
+ myName=await getName();await waitConnected(6000);
  const code=genCode(),data={game:'chervy',host:'p0',createdAt:Date.now(),status:'waiting',round:1,
-  seats:{p0:{uid:myUid,name:myName,at:Date.now(),bot:false}},state:null,priv:null,passWait:null,passAck:null};
- showWait('Создаём комнату '+code+'…','Записываем в базу');
+  seats:{p0:{uid:myUid,did:DEV_ID,name:myName,at:Date.now(),bot:false}},state:null,priv:null,passWait:null,passAck:null};
+ showWait('Комната '+code,'Записываем в базу');
  const ref=await writeRoom(code,data);
  if(joinAbort){modeBusy(false);hideWait();return}
- if(!ref){modeBusy(false);netFail('Комната не создана: '+netErrText()+'. Повтори или играй с ботами.',createRoom);return}
- roomRef=ref;roomCode=code;mySeat='p0';MY_ID=0;roomData=data;onlineMode=true;lobbySig='';NET.doneSeq={};NET.rbSig='';NET.ping=0;
+ if(!ref){if(attempt<3){showWait('Создаём комнату','База не ответила · повтор '+(attempt+1)+'/3');await sleep(900);return createRoom(attempt+1)}
+  modeBusy(false);netFail('Комната не создана: база не ответила. Нажмите «Повторить».',()=>createRoom());return}
+ roomRef=ref;roomCode=code;mySeat='p0';MY_ID=0;roomData=data;onlineMode=true;lobbySig='';NET.doneSeq={};NET.rbSig='';NET.ping=0;seatSig='';
  modeBusy(false);hideWait();netMsg('ok','Комната <b>'+code+'</b> создана. Приглашай друзей или начинай — пустые места займут боты.');
  $('overlay').classList.add('off');resetPlayers();applySeats();roomBarUI();subscribe();setPresence();showLobby(true);
  trackEvent('room_created',{game_name:'chervy'});
 }
 function claimSeat(k){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};
-setTimeout(()=>fin(false),12000);
-try{roomRef.child('seats/'+k).transaction(cur=>{if(cur&&cur.uid&&!cur.bot)return cur.uid===myUid?cur:undefined;return{uid:myUid,name:myName,at:Date.now(),bot:false}},
-(err,committed,snap)=>{fin(!err&&committed&&snap&&snap.val()&&snap.val().uid===myUid)},false)}catch(e){lastNetErr=e;fin(false)}})}
-async function joinRoom(code){
- code=String(code||'').trim().toUpperCase();
+setTimeout(()=>fin(false),15000);
+try{roomRef.child('seats/'+k).transaction(cur=>{
+if(cur&&cur.uid&&!cur.bot){
+if(cur.uid===myUid||cur.did===DEV_ID)return{uid:myUid,did:DEV_ID,name:myName,at:Date.now(),bot:false};
+return undefined}
+return{uid:myUid,did:DEV_ID,name:myName,at:Date.now(),bot:false}},
+(err,committed,snap)=>{fin(!err&&committed&&snap&&snap.val()&&snap.val().uid===myUid&&(snap.val().did===DEV_ID||!snap.val().did))},false)}catch(e){lastNetErr=e;fin(false)}})}
+async function joinRoom(code,attempt){
+ code=String(code||'').trim().toUpperCase();attempt=attempt||1;
  if(code.length!==6){netFail('Введите 6 символов кода.');showStart();return}
- joinAbort=false;modeBusy(true);netMsg('busy','Загружаем сетевой модуль…');showWait('Подключение к комнате '+code+'…','Загружаем сетевой модуль');
- if(!(await ensureFirebase())){modeBusy(false);netFail('Firebase не загрузился — сеть или блокировщик. Можно играть с ботами.',()=>joinRoom(code));showStart();return}
- showWait('Подключение к комнате '+code+'…','Ищем комнату в базе');await ensureAuth();myName=await getName();
+ joinAbort=false;modeBusy(true);
+ netMsg('busy','Подключение к комнате '+code+'…');
+ showWait('Комната '+code,attempt>1?('Попытка '+attempt+' из 3 · загружаем модуль'):'Загружаем сетевой модуль');
+ if(!(await ensureFirebase())){
+  if(joinAbort){modeBusy(false);hideWait();showStart();return}
+  if(attempt<3){showWait('Комната '+code,'Модуль не загрузился · повтор '+(attempt+1)+'/3');await sleep(1000);return joinRoom(code,attempt+1)}
+  modeBusy(false);netFail('Сетевой модуль не загрузился. Проверьте сеть или отключите блокировщик — и нажмите «Повторить».',()=>joinRoom(code));showStart();return}
+ showWait('Комната '+code,'Подключаемся к базе');await ensureAuth();bindConnected();myName=await getName();
  if(joinAbort){modeBusy(false);hideWait();showStart();return}
+ await waitConnected(8000);
+ if(joinAbort){modeBusy(false);hideWait();showStart();return}
+ showWait('Комната '+code,'Ищем комнату в базе');
  const found=await findRoom(code);
  if(joinAbort){modeBusy(false);hideWait();showStart();return}
- if(!found){modeBusy(false);netFail('Комната '+code+' не найдена (или закрыта, или это другая игра).',()=>joinRoom(code));showStart();return}
+ if(!found||found.err){
+  if(attempt<3){showWait('Комната '+code,'Связь медлит · повтор '+(attempt+1)+'/3');await sleep(900);return joinRoom(code,attempt+1)}
+  modeBusy(false);
+  netFail(found&&found.err?'База не ответила. Нажмите «Повторить» — соединение поднимется.':'Комната '+code+' не найдена или уже закрыта.',()=>joinRoom(code));
+  showStart();return}
  const r=found.data,m=r.seats||{};let side=null;
- for(const k of SEATS)if(m[k]&&m[k].uid===myUid&&!m[k].bot){side=k;break}
+ for(const k of SEATS){if(seatIsMine(m[k])){side=k;break}}
  roomRef=found.ref;
+ showWait('Комната '+code,side?'Возвращаемся на ваше место':'Занимаем место');
+ if(side){const got=await claimSeat(side);if(!got)side=null}
  if(!side){
   if(r.status!=='waiting'){modeBusy(false);netFail('Партия уже идёт, свободных мест нет.',()=>joinRoom(code));showStart();return}
-  showWait('Подключение к комнате '+code+'…','Занимаем свободное место');
-  for(const k of SEATS){if(!m[k]||m[k].bot){if(await claimSeat(k)){side=k;break}}}
-  if(!side){modeBusy(false);netFail('Комната заполнена (4/4).',()=>joinRoom(code));showStart();return}
- }
- roomCode=code;mySeat=side;MY_ID=seatIdx(side);roomData=r;onlineMode=true;lobbySig='';NET.rbSig='';NET.ping=0;
+  for(const k of SEATS){const s=m[k];if(!s||!s.uid||s.bot){if(await claimSeat(k)){side=k;break}}}
+  if(!side){modeBusy(false);netFail('Комната заполнена (4/4).',()=>joinRoom(code));showStart();return}}
+ roomCode=code;mySeat=side;MY_ID=seatIdx(side);roomData=r;onlineMode=true;lobbySig='';NET.rbSig='';NET.ping=0;seatSig='';
  NET.rendered=false;NET.stateSeq=-1;NET.sentSeq=-1;NET.pending=null;
  modeBusy(false);hideWait();netClear();$('joinRow').classList.remove('on');$('overlay').classList.add('off');
  resetPlayers();applySeats();roomBarUI();subscribe();setPresence();
  trackEvent('room_joined',{game_name:'chervy',seat:side});
  if(r.status==='waiting')showLobby(true);else enterOnlinePlay(r);
 }
-function applySeats(){if(!roomData)return;const m=seatsMap();for(let i=0;i<4;i++){const k=SEATS[i],s=m[k];const p=P[i];if(!p)continue;
+function applySeats(){if(!roomData)return;const m=seatsMap();
+const sig=SEATS.map(k=>{const s=m[k];return s?(s.uid||'')+'|'+(s.did||'')+'|'+(s.name||'')+'|'+(s.bot?1:0):'-'}).join(';')+'#'+SEATS.map(k=>presenceFresh(k)?1:0).join('');
+if(sig===seatSig)return;seatSig=sig;
+for(let i=0;i<4;i++){const k=SEATS[i],s=m[k];const p=P[i];if(!p)continue;
 if(s&&s.uid&&!s.bot){p.bot=false;p.name=(k===mySeat?(myName||s.name||'Вы'):(s.name||'Игрок'));p.live=presenceFresh(k)}else{p.bot=true;p.name=(i===MY_ID?'Вы':META[i].name);p.live=true}}
 relabelSeats();P.forEach(updPlate)}
 function enterOnlinePlay(r){
@@ -1108,25 +1176,24 @@ function showLobby(force){if(!roomData)return;let rows='';for(let i=0;i<4;i++){c
 if(s&&s.uid&&!s.bot){const fresh=presenceFresh(k);
 rows+=`<div class="row${roomData.host===k?' host':''}"><span>${i+1}. ${esc(s.name)}${k===mySeat?' (вы)':''}${roomData.host===k?' 👑':''}</span><span class="lr">${barsHtml(playerLevel(k),true)}<span>${fresh?'🟢':'⚪'}</span></span></div>`}
 else rows+=`<div class="row free"><span>${i+1}. ${META[i].name} · бот</span><span class="lr">🤖</span></div>`}
-const host=isHost(),sig=roomCode+'|'+rows+'|'+(host?1:0);
+const host=isHost(),sig=roomCode+'|'+rows+'|'+(host?1:0)+'|'+(inAppShell()?1:0);
 if(!force&&modalEl.classList.contains('show')&&modalBox.querySelector('.lobby')&&sig===lobbySig)return;
 lobbySig=sig;
-openModal(`<h2>👥 Комната ${roomCode}</h2><div class="mbody"><p class="tag" style="text-align:center">До 4 игроков. Пустые места займут боты — можно начинать в одиночку.</p><div class="connRow" id="connLobby"></div><div class="lobby">${rows}</div>${host?'':'<div class="wait"><span class="spin"></span>Ожидание хоста… партия начнётся автоматически</div>'}</div><div class="row"><button class="btn" data-act="invite">📤 Пригласить</button><button class="btn" data-act="qr">📱 QR</button>${host?'<button class="btn gold big" data-act="hoststart" data-esc>▶ Начать</button>':''}<button class="btn danger" data-act="leave">🚪 Выйти</button></div>`,{block:true}).then(a=>{if(a==='hoststart')hostStart();else if(a==='leave'){leaveRoom();showStart()}});
+openModal(`<h2>👥 Комната ${roomCode}</h2><div class="mbody"><p class="tag" style="text-align:center">До 4 игроков. Пустые места займут боты — можно начинать в одиночку.</p><div class="connRow" id="connLobby"></div><div class="warnRow" id="hostWarnLobby">⚠️ Хост не отвечает — партия может не продолжиться</div><div class="lobby">${rows}</div>${host?'':'<div class="wait"><span class="spin"></span>Ожидание хоста… партия начнётся автоматически</div>'}</div><div class="row"><button class="btn" data-act="invite">📤 Пригласить</button><button class="btn" data-act="qr">📱 QR</button>${inAppShell()?'':'<button class="btn" data-act="inapp">📱 В приложении</button>'}${host?'<button class="btn gold big" data-act="hoststart" data-esc>▶ Начать</button>':''}<button class="btn danger" data-act="leave">🚪 Выйти</button></div>`,{block:true}).then(a=>{if(a==='hoststart')hostStart();else if(a==='leave'){leaveRoom();showStart()}});
 updateConnUI()}
 function hostStart(){if(!isHost()||!roomRef)return;const m=seatsMap(),seats={};
-for(let i=0;i<4;i++){const k=SEATS[i],s=m[k];seats[k]=(s&&s.uid&&!s.bot)?{uid:s.uid,name:s.name,at:Date.now(),bot:false}:{uid:'bot'+i,name:META[i].name,at:Date.now(),bot:true}}
+for(let i=0;i<4;i++){const k=SEATS[i],s=m[k];seats[k]=(s&&s.uid&&!s.bot)?{uid:s.uid,did:s.did||'',name:s.name,at:Date.now(),bot:false}:{uid:'bot'+i,name:META[i].name,at:Date.now(),bot:true}}
 NET.doneSeq={};
 roomRef.update({seats:seats,status:'playing',state:null,priv:null,act:null,rematch:null,passWait:null,passAck:null,round:(roomData.round||1)})
-.then(()=>{roomData.seats=seats;roomData.status='playing';applySeats();enterOnlinePlay(roomData);startGame()})
-.catch(e=>{lastNetErr=e;try{Platform.toast('Не удалось начать: '+netErrText())}catch(x){}})}
-function subscribe(){if(!roomRef)return;
-if(!NET.connBound&&fbDb){NET.connBound=true;try{fbDb.ref('.info/connected').on('value',s=>{NET.connected=!!s.val();updateConnUI()})}catch(e){}}
+.then(()=>{roomData.seats=seats;roomData.status='playing';seatSig='';applySeats();enterOnlinePlay(roomData);startGame()})
+.catch(e=>{lastNetErr=e;try{Platform.toast('Не удалось начать: база не ответила')}catch(x){}})}
+function subscribe(){if(!roomRef)return;bindConnected();
 roomRef.on('value',snap=>{const r=snap.val();
 if(!r){try{Platform.toast('Комната закрыта')}catch(e){}leaveRoom();showStart();return}
 roomData=r;
-if(!mySeat||!seatsMap()[mySeat]||seatsMap()[mySeat].uid!==myUid){for(const k of SEATS)if(seatsMap()[k]&&seatsMap()[k].uid===myUid&&!seatsMap()[k].bot){mySeat=k;MY_ID=seatIdx(k);break}}
+if(!mySeat||!seatIsMine(seatsMap()[mySeat])){for(const k of SEATS)if(seatIsMine(seatsMap()[k])){mySeat=k;MY_ID=seatIdx(k);seatSig='';break}}
 applySeats();roomBarUI();
-if(r.status==='waiting'){topVisible(false);hideWait();hidePassWait();syncFoot();if(!modalEl.classList.contains('show')||modalBox.querySelector('.lobby'))showLobby();updateConnUI();return}
+if(r.status==='waiting'){topVisible(false);hideWait();hidePassWait();syncFoot();gcSeats();if(!modalEl.classList.contains('show')||modalBox.querySelector('.lobby'))showLobby();updateConnUI();return}
 enterOnlinePlay(r);
 if(isHost()){processActs(r);checkRematch(r)}
 const st=r.state;
@@ -1137,10 +1204,13 @@ if(NET.pending&&NET.pending.kind==='pass'&&pa!=null&&pa===NET.pending.seq){NET.p
 if(NET.sentPass&&G.phase==='pass'){const t=r.passWait&&r.passWait.length?passWaitText(r.passWait):(r.passWait?'Все карты отправлены · обмен…':'Карты отправлены · соперник думает…');showPassWait(t)}
 }
 updateConnUI()});startWD()}
-function startWD(){if(wdTimer)clearInterval(wdTimer);wdTimer=setInterval(()=>{if(!onlineMode||!roomData||roomData.status!=='playing'||!isHost())return;
+function startWD(){if(wdTimer)clearInterval(wdTimer);wdTimer=setInterval(()=>{
+if(!onlineMode||!roomData||!isHost())return;
+gcSeats();
+if(roomData.status!=='playing')return;
 const st=roomData.state;if(!st||st.result)return;
 if(st.needPlay>=0&&Date.now()-(st.turnAt||0)>65000){const key=st.needPlay+'|play|'+(st.seq||0),f=NET.waiters[key];if(f)f(null)}
-if(st.needPass&&Date.now()-(st.turnAt||0)>80000){for(const k in NET.waiters)if(k.indexOf('|pass|')>0){const f=NET.waiters[k];if(f)f(null)}}},5000)}
+if(st.needPass&&Date.now()-(st.turnAt||0)>110000){for(const k in NET.waiters)if(k.indexOf('|pass|')>0){const f=NET.waiters[k];if(f)f(null)}}},5000)}
 function consumeAct(seat,a){if(!a)return;NET.doneSeq[SEATS[seat]]=a.seq;try{roomRef.child('act/'+SEATS[seat]).remove()}catch(e){}}
 function processActs(r){const acts=r.act||{},st=r.state||{},seq=st.seq||0;
 for(const k in acts){const a=acts[k];if(!a||a.seq==null)continue;
@@ -1223,18 +1293,14 @@ if(need.length&&need.every(k=>rm[k])){roomRef.update({status:'waiting',state:nul
 function waitRematch(){return new Promise(res=>{const iv=setInterval(()=>{if(!onlineMode||!roomData||roomData.status==='waiting'){clearInterval(iv);res()}},400)})}
 function waitNetPhase(){return new Promise(res=>{const iv=setInterval(()=>{if(!onlineMode||G.phase!=='handEnd'){clearInterval(iv);res()}},350)})}
 function leaveRoom(){stopHB();if(wdTimer){clearInterval(wdTimer);wdTimer=null}clearRetry();
-try{if(roomRef&&mySeat){roomRef.child('presence/'+mySeat).remove();roomRef.child('seats/'+mySeat).remove()}}catch(e){}
+try{if(roomRef&&mySeat){const p=roomRef.child('presence/'+mySeat);p.onDisconnect().cancel();p.remove();roomRef.child('seats/'+mySeat).remove()}}catch(e){}
 try{if(roomRef)roomRef.off()}catch(e){}
-cancel();hideWait();hidePassWait();onlineMode=false;roomRef=null;roomData=null;roomCode=null;mySeat=null;MY_ID=0;lobbySig='';
+cancel();hideWait();hidePassWait();onlineMode=false;roomRef=null;roomData=null;roomCode=null;mySeat=null;MY_ID=0;lobbySig='';seatSig='';
 NET.needPlay=-1;NET.needPass=false;NET.sentPass=false;NET.summary=null;NET.waiters={};NET.inbox={};NET.doneSeq={};NET.rmSent=false;NET.counted=false;NET.handCounted=false;
 NET.stateSeq=-1;NET.sentSeq=-1;NET.pending=null;NET.tries=0;NET.rendered=false;NET.rbSig='';NET.ping=0;
 $('roomBar').classList.remove('on','open');$('rbExtra').classList.remove('on');$('rbExtra').innerHTML='';$('passBar').classList.remove('show');scene.classList.remove('passing');
 setTopMode();updateConnUI();closeModal(true);resetPlayers();G.over=false;setPhase('start');deck.forEach(c=>{c.zone='deck';c.owner=-1;c.el.className='card down gone'});layout()}
 function showStart(){cancel();closeModal(true);hideWait();hidePassWait();clearRetry();modeBusy(false);netClear();topVisible(false);setTopMode();setPhase('start');G.over=false;resetPlayers();$('overlay').classList.remove('off');refreshStatLine();deck.forEach(c=>{c.zone='deck';c.owner=-1;c.el.className='card down gone'});const g=GEO||geom();deck.forEach(c=>setPos(c.el,g.cx,g.cy,0,.5,90));status('Добро пожаловать за стол!')}
-function maybeJoin(code){const inApp=(Platform.name==='pc'||Platform.name==='android');if(inApp){joinRoom(code);return}
-if(lsGet('chervy_web_'+code,'')==='1'){joinRoom(code);return}
-if(/Android/i.test(navigator.userAgent||'')){pendingJoin=code;openModal(`<h2>🎮 Как играть?</h2><div class="mbody"><p class="tag" style="text-align:center">Комната <b>${esc(code)}</b>. Где открыть партию? Этот вопрос задаётся один раз.</p></div><div class="row"><button class="btn gold big" data-act="inapp">📱 В приложении</button><button class="btn big" data-act="inbrowser" data-esc>🌐 В браузере</button></div>`,{block:true}).then(a=>{if(a==='inapp')location.href=intentUrl(pendingJoin);else if(a==='inbrowser'){lsSet('chervy_web_'+pendingJoin,'1');joinRoom(pendingJoin)}else showStart()});return}
-joinRoom(code)}
 /* ---------- ввод ---------- */
 cardsBox.addEventListener('click',e=>{if(dragSuppress){dragSuppress=false;return}const el=e.target.closest('.card');if(!el)return;const c=deck[+el.dataset.id];if(!c||c.owner!==MY_ID)return;
 if(myTurnPass()){if(G.sel.has(c.id)){G.sel.delete(c.id);el.classList.remove('sel')}else{if(G.sel.size>=3){sfx.err();banner('Уже выбрано 3 карты','mini',1.1);return}G.sel.add(c.id);el.classList.add('sel')}sfx.click();$('passCnt').textContent=G.sel.size+'/3';$('passCnt').classList.toggle('ok',G.sel.size===3);$('passBtn').disabled=G.sel.size!==3;return}
@@ -1276,15 +1342,16 @@ if(a==='yes'){if(!onlineMode)statsAbandon();if(onlineMode)leaveRoom();showStart(
 const onResize=()=>{SAFEB=$('sab').offsetHeight||0;if(drag)dragEnd(true);scheduleLayout()};
 window.addEventListener('resize',onResize);window.addEventListener('orientationchange',()=>setTimeout(onResize,240));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(AC&&AC.state==='suspended'&&G.snd)AC.resume();onResize();if(onlineMode)setPresence()}});
-window.addEventListener('beforeunload',()=>{try{if(roomRef&&mySeat){roomRef.child('presence/'+mySeat).remove();roomRef.child('seats/'+mySeat).remove()}}catch(e){}});
+window.addEventListener('pagehide',()=>{try{if(roomRef&&mySeat)roomRef.child('presence/'+mySeat).remove()}catch(e){}});
+window.addEventListener('beforeunload',()=>{try{if(roomRef&&mySeat)roomRef.child('presence/'+mySeat).remove()}catch(e){}});
 /* ---------- запуск ---------- */
 SAFEB=$('sab').offsetHeight||0;
 buildDeck();buildPlates();buildSpots();resetPlayers();applyFelt(G.felt,true);applyBack(G.back,true);preloadBacks();muteUI();setDur();setTopMode();topVisible(false);syncFoot();layout();
 {const g=GEO;deck.forEach(c=>setPos(c.el,g.cx,g.cy,0,.5,90))}
 refreshStatLine();$('verTag').textContent='v'+VER;
+/* v1.11: вход по ссылке/QR сразу в комнату — системный выбор уже спросил, страница не дублирует */
 (function(){try{const q=new URL(location.href).searchParams;const r=(q.get('room')||'').toUpperCase();
-if(r&&r.length===6){$('overlay').classList.add('off');
-if(q.get('web')==='1')joinRoom(r);else maybeJoin(r)}}catch(e){}})();
+if(r&&r.length===6){$('overlay').classList.add('off');joinRoom(r)}}catch(e){}})();
 </script>
 <script>setTimeout(function(){try{var ov=document.getElementById('overlay'),st=document.getElementById('status'),wv=document.getElementById('waitVeil');var err=window.__ERR||'';if(err&&st){st.innerHTML='⚠️ Ошибка: '+err;st.className='warn'}if(ov&&ov.classList.contains('off')&&!document.getElementById('roomBar').classList.contains('on')&&!wv.classList.contains('on')){ov.classList.remove('off')}}catch(e){}},1200);</script>
 </body></html>
