@@ -159,16 +159,16 @@ body.online #pChip{display:none}
 .bubble::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--ivory)}
 .bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
 #scene.compact .bubble{font-size:10.5px;padding:4px 7px}
-#hintBar{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:455;max-width:calc(100% - 20px);pointer-events:none;transition:opacity .25s}
-#hintBar .in{display:inline-block;background:linear-gradient(180deg,rgba(40,24,10,.92),rgba(20,11,4,.92));border:1px solid rgba(232,182,76,.4);border-radius:20px;padding:5px 16px;box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(246,217,138,.15);text-align:center}
-#status{font:600 13.5px/1.3 system-ui;color:var(--gold2);text-align:center}
+#hintBar{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:455;max-width:calc(100% - 16px);pointer-events:none;transition:opacity .25s}
+#hintBar .in{display:block;background:none;border:0;border-radius:0;padding:2px 4px;box-shadow:none;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.7)}
+#status{font:600 13.5px/1.3 system-ui;color:var(--gold2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #status.warn{color:#ff97a0}
 #status .dots i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--gold);margin-left:3px;animation:dot 1s infinite}
 #status .dots i:nth-child(2){animation-delay:.15s}#status .dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{40%{transform:translateY(-4px)}80%{opacity:.3}}
 #scene.passing #hintBar{opacity:0}
 #scene.compact #status{font-size:12px}
-#scene.compact #hintBar .in{padding:4px 12px}
+#scene.compact #hintBar .in{padding:2px 4px}
 #banner{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:500;pointer-events:none;font:italic 800 clamp(19px,4.2vmin,40px)/1.15 Georgia,serif;color:var(--ivory);text-align:center;text-shadow:0 0 24px rgba(0,0,0,.9),0 3px 10px rgba(0,0,0,.95);opacity:0;padding:0 14px;max-width:94%}
 #banner.show{animation:ban 1.9s ease forwards}
 #banner.gold{color:var(--gold2)}#banner.red{color:#ff97a0}
@@ -178,11 +178,12 @@ body.online #pChip{display:none}
 .float.bad{color:#ff8089}.float.gold{color:var(--gold2)}
 @keyframes fu{0%{opacity:0;transform:translate(-50%,0) scale(.7)}18%{opacity:1;transform:translate(-50%,-12px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-52px)}}
 #parts{position:absolute;inset:0;z-index:510;pointer-events:none}
-#passBar{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:460;display:none;align-items:center;gap:10px;background:linear-gradient(180deg,rgba(48,28,12,.97),rgba(23,12,5,.97));border:1.5px solid var(--gold);border-radius:13px;padding:8px 11px;box-shadow:0 12px 28px rgba(0,0,0,.7);max-width:calc(100% - 18px)}
+#passBar{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:460;display:none;align-items:center;gap:9px;background:none;border:0;border-radius:0;padding:2px 4px;box-shadow:none;max-width:calc(100% - 12px);white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.7)}
 #passBar.show{display:flex}
-#passBar .inf{font:600 13px system-ui}#passBar .inf b{color:var(--gold2)}
-#passBar .cnt{font:800 13px system-ui;color:var(--mut)}#passBar .cnt.ok{color:var(--ok)}
+#passBar .inf{font:600 12.5px system-ui;min-width:0;overflow:hidden;text-overflow:ellipsis}#passBar .inf b{color:var(--gold2)}
+#passBar .cnt{font:800 13px system-ui;color:var(--mut);flex:none}#passBar .cnt.ok{color:var(--ok)}
 #passBtn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+#passBtn{flex:none;font-size:22px;font-weight:900;padding:4px 16px;line-height:1;letter-spacing:0}
 #overlay{position:absolute;inset:0;z-index:600;display:flex;align-items:flex-start;justify-content:center;background:rgba(12,6,2,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);padding:16px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 #overlay.off{display:none}
 .panel{background:linear-gradient(170deg,#33210f,#1a0f05 70%);border:1.5px solid rgba(232,182,76,.55);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.8),inset 0 1px 0 rgba(246,217,138,.25);padding:24px 26px;max-width:660px;width:100%;text-align:center;animation:pin .4s cubic-bezier(.2,.9,.3,1.2);margin:auto}
@@ -317,7 +318,7 @@ table.score tr.champ td.tot{color:#ffe9a8}
 #sab{position:fixed;left:0;bottom:0;width:0;height:var(--sab);pointer-events:none;visibility:hidden}
 @media(max-width:860px){.btn .bl{display:none}.btn{padding:8px 9px}#foot .btn .bl{display:inline}.rb-btns .btn .bl{display:inline}}
 @media(max-width:760px){#top{padding-left:9px;padding-right:9px}#logo{font-size:19px}#ctrl{gap:5px}.btn{padding:7px 8px}#top .r2{gap:6px}.chip{font-size:11px;padding:2px 8px}.panel{padding:18px 15px;border-radius:15px}.panel .row .btn.big{font-size:14px;padding:11px 12px}#modal.drawer #modalBox{max-width:none;width:100vw}#modal.drawer .panel{border-left:0}.presets{grid-template-columns:1fr}.panel h1{font-size:34px}table.score td{font-size:13.5px;padding:6px 4px}.pn .av{width:22px;height:22px}.pl{width:22px;height:22px;font-size:11px}#foot{padding:6px 9px calc(6px + var(--sab));gap:6px}#foot .btn{font-size:12px;padding:8px 9px}}
-@media(max-width:400px){#logo{font-size:17px}#ctrl{gap:4px}.btn{padding:7px}.btn svg{width:15px;height:15px}.panel{padding:15px 12px}.felt .lb{font-size:9px}.ltrick{gap:7px}.ltw .mini{width:52px;height:73px;font-size:18px}#foot .btn{font-size:11.5px;padding:8px 7px}.panel .row .btn.big{font-size:13.5px;padding:10px 10px}}
+@media(max-width:400px){#logo{font-size:17px}#ctrl{gap:4px}.btn{padding:7px}.btn svg{width:15px;height:15px}.panel{padding:15px 12px}.felt .lb{font-size:9px}.ltrick{gap:7px}.ltw .mini{width:52px;height:73px;font-size:18px}#foot .btn{font-size:11.5px;padding:8px 7px}.panel .row .btn.big{font-size:13.5px;padding:10px 10px}#passBar .inf{font-size:11.5px}#passBtn{font-size:20px;padding:4px 13px}}
 @media(max-height:430px){#top{padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:4px}#top .r2{margin-top:4px}#logo{font-size:17px}.panel{padding:14px}.panel .tag{margin:6px 0 10px;font-size:12px}#foot{padding:4px 9px calc(4px + var(--sab))}#foot .btn{padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.08s!important}.amb{animation:none}#waitVeil .big,.spin{animation-duration:1.2s!important}}
 </style></head><body class="nostart">
@@ -341,13 +342,13 @@ table.score tr.champ td.tot{color:#ffe9a8}
 <div id="spots"></div><div id="deck" class="off"></div><div id="cards"></div><div id="plates"></div>
 <div id="hintBar"><div class="in"><div id="status">Добро пожаловать за стол!</div></div></div>
 <div id="banner"></div><canvas id="parts"></canvas>
-<div id="passBar"><span class="inf" id="passInfo"></span><span class="cnt" id="passCnt">0/3</span><button class="btn gold" id="passBtn" disabled>Передать</button></div>
+<div id="passBar"><span class="inf" id="passInfo"></span><span class="cnt" id="passCnt">0/3</span><button class="btn gold" id="passBtn" disabled aria-label="Передать">←</button></div>
 <div id="overlay"><div class="panel"><h1><b>♥</b> Червы</h1><p class="tag">Овальный стол, честная раздача и трое соперников с характером.<br>Играйте с ботами или создайте комнату — до 4 игроков онлайн, свободные места займут боты.</p>
 <div class="modes"><button class="mode primary" id="mBots"><span class="ic">🤖</span><span><b>Играть с ботами</b><small>Вы + Трус, Балбес и Бывалый · без сети</small></span></button><button class="mode" id="mHost"><span class="ic">👥</span><span><b>Создать комнату</b><small>Онлайн до 4 игроков · пустые места займут боты</small></span></button><button class="mode" id="mJoin"><span class="ic">🎯</span><span><b>Зайти по коду</b><small>Комната уже создана · 6 символов</small></span></button></div>
 <div class="joinrow" id="joinRow"><input id="joinInput" maxlength="6" placeholder="ABC123" autocomplete="off" spellcheck="false"><button class="btn" id="joinCancel">Отмена</button><button class="btn gold" id="joinGo">Войти</button></div>
 <div class="netmsg" id="netMsg"></div>
 <div class="netrow" id="netRow"><button class="btn" id="netRetry">↻ Повторить</button><button class="btn gold" id="netBots">🤖 Играть с ботами</button></div>
-<div class="stats" id="startStats"></div><div class="honest">✓ Без читов — боты не видят ваши карты</div><div class="ver" id="verTag">v1.04</div></div></div>
+<div class="stats" id="startStats"></div><div class="honest">✓ Без читов — боты не видят ваши карты</div><div class="ver" id="verTag">v1.05</div></div></div>
 </main>
 <footer id="foot"><button class="btn gold" id="shareGameBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg><span class="bl">Поделиться игрой</span></button><button class="btn" id="gameMenuBtn"><svg viewBox="0 0 24 24"><path d="M11 3L2 11h3v10h6v-6h2v6h6V11h3z"/></svg><span class="bl">В меню игры</span></button></footer>
 </div>
@@ -356,7 +357,7 @@ table.score tr.champ td.tot{color:#ffe9a8}
 <noscript><p style="padding:20px">Для игры включите JavaScript.</p></noscript>
 <script>
 "use strict";
-var VER='1.04';
+var VER='1.05';
 const $=s=>document.getElementById(s),scene=$('scene'),cardsBox=$('cards'),platesBox=$('plates'),spotsBox=$('spots'),modalEl=$('modal'),modalBox=$('modalBox'),ABORT='abort';
 const SU=['c','d','s','h'],SC={c:'♣',d:'♦',s:'♠',h:'♥'},SN={c:'трефы',d:'бубны',s:'пики',h:'червы'},SO={c:0,d:1,s:2,h:3},SPD=[.6,1,1.8],SPDN=['Медленный','Обычный','Быстрый'],DIFFN=['Лёгкий','Средний','Сложный'],DIFFD=['Боты чаще ошибаются — спокойная игра.','Разумная игра без подсказок — классический баланс.','Боты считают масти, берегут даму и охотятся за луной.'];
 const RL={11:'В',12:'Д',13:'К',14:'Т'},rl=r=>RL[r]||''+r,isQ=c=>c.s==='s'&&c.r===12,cname=c=>rl(c.r)+SC[c.s],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -439,14 +440,15 @@ let maxHW=hw/2,maxExt=hh/2,maxTop=hh/2;
 for(let i=0;i<n;i++){const a=Math.abs((i-mid)*rot)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),halfW=(hw*c+hh*s)/2,halfH=(hh*c+hw*s)/2,b=Math.pow(Math.abs(i-mid),1.5)*bk;
 maxHW=Math.max(maxHW,halfW);maxExt=Math.max(maxExt,b+halfH);maxTop=Math.max(maxTop,halfH-b)}
 const margin=compact?10:24;
-/* v1.04: мало карт — расходятся с зазором; много — веер, но не слипаются */
+/* v1.05: первые 2 взятки веер сжат до 82%; шаг никогда не больше fit — карты не выходят за экран */
 const avail=Math.max(40,W-2*margin-2*maxHW),fit=avail/Math.max(1,n-1);
-const step=n>1?clamp(fit,hw*.52,hw*1.14):0;
+const openC=(G.trickNo<=2&&n>=10)?.82:1;
+const step=n>1?Math.min(fit,clamp(fit*openC,hw*.5,hw*1.14)):0;
 const handW=(n-1)*step+2*maxHW,handL=W/2-handW/2;
 const yBase=H-(compact?10:14)-SAFEB-maxExt-CH,handTop=yBase-maxTop;
 const p0w=pw(0),p0h=ph(0),youLeft=handL-p0w-16>=6;
 const youX=youLeft?handL-12-p0w/2:margin+p0w/2,youY=youLeft?yBase:H-SAFEB-p0h/2-6;
-const hintH=compact?48:54,tableBottomMax=handTop-hintH,topUsed=ph(2)+12;
+const hintH=compact?42:48,tableBottomMax=handTop-hintH,topUsed=ph(2)+12;
 const availH=Math.max(118,tableBottomMax-topUsed),tw=Math.min(W*(compact?.965:.92),1180);
 const th=Math.max(118,Math.min(availH*.98,tw*(compact?.8:.56),560));
 const cy=Math.max(topUsed+th/2,topUsed+availH/2-th*.25),cx=W/2;
@@ -600,8 +602,9 @@ await wait(520);P[MY_ID].hand.forEach(c=>c.el.style.setProperty('--fd','0ms'));c
 async function passPhase(){const dir=DIRS[(G.hand-1)%4];setPhase('pass');const tgt=dir.k;
 const picks=P.map(p=>p.id===MY_ID?null:(isBot(p.id)?aiPass(p):null));
 G.needPass=true;G.sel.clear();
-$('passInfo').innerHTML=`Выберите <b>3 карты</b> · ${dir.l} (${tgt===MY_ID?'вам':(P[(MY_ID+dir.k)%4]||{}).name||GEN[tgt]})`;
-$('passBtn').textContent='Передать '+dir.a;$('passCnt').textContent='0/3';$('passCnt').classList.remove('ok');$('passBtn').disabled=true;$('passBar').classList.add('show');scene.classList.add('passing');layout();
+$('passInfo').innerHTML=`<b>3 карты</b> · ${dir.l} → ${tgt===MY_ID?'вам':(P[(MY_ID+dir.k)%4]||{}).name||GEN[tgt]}`;
+$('passBtn').textContent=dir.a;$('passBtn').setAttribute('aria-label','Передать '+dir.l);
+$('passCnt').textContent='0/3';$('passCnt').classList.remove('ok');$('passBtn').disabled=true;$('passBar').classList.add('show');scene.classList.add('passing');layout();
 P[MY_ID].hand.forEach(c=>c.el.classList.add('canpick'));status('Выберите 3 карты для обмена');pub();
 const remote=P.filter(p=>p.id!==MY_ID&&!isBot(p.id)).map(p=>waitRemote(p.id,'pass',75000).then(a=>{picks[p.id]=(a&&a.cards&&a.cards.length===3)?a.cards.map(id=>deck[id]).filter(Boolean):aiPass(p);if(picks[p.id].length!==3)picks[p.id]=aiPass(p)}));
 await new Promise((res,rej)=>{G.pendP={res,rej}});G.pendP=null;
@@ -693,7 +696,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalEl.classList.c
 const RULES=`<h2>Правила «Червей»</h2><div class="mbody"><div class="rules">
 <h3>Цель</h3><p>Набрать <b>меньше всех</b> очков. Партия идёт, пока кто-то не наберёт <b>100+</b>. В итогах игроки выстроены по занятым местам. При ничьбе за первое место победа засчитывается вам.</p>
 <h3>Штрафные очки</h3><ul><li>Каждая карта <span class="r">♥ червей</span> — <b>+1</b></li><li><span class="r">Дама пик (Д♠)</span> — <b>+13</b></li><li>Остальные карты — 0. Всего в раздаче 26 очков.</li></ul>
-<h3>Обмен перед раздачей</h3><p>Выберите 3 карты и передайте соседу; вы тоже получаете 3 карты.</p><div class="cyc"><span>1-я ← налево</span><span>2-я → направо</span><span>3-я ↔ напротив</span><span>4-я ∅ без обмена</span></div>
+<h3>Обмен перед раздачей</h3><p>Выберите 3 карты и передайте соседу; вы тоже получаете 3 карты. Кнопка со стрелкой показывает направление передачи.</p><div class="cyc"><span>1-я ← налево</span><span>2-я → направо</span><span>3-я ↔ напротив</span><span>4-я ∅ без обмена</span></div>
 <h3>Розыгрыш</h3><ul><li>Первую взятку начинает держатель <b>2♣</b> — именно этой картой.</li><li>Ходят по часовой стрелке, <b>обязательно следуя масти захода</b>. Нет масти — сбрасывайте любую.</li><li>На <b>первую взятку</b> нельзя класть ♥ и Д♠ (кроме случая, когда на руке только штрафные карты).</li><li>Взятку берёт старшая карта масти захода; козырей нет. Победитель ходит следующим.</li><li>Заход с ♥ — только после <b>вскрытия червей</b> (кто-то сбросил ♥ без масти). Д♠ червы не вскрывает. Остались одни ♥ — заходите ими сразу.</li></ul>
 <h3>🌙 Луна</h3><p>Собрали <b>все 13♥ и Д♠</b> — вы получаете <b>0</b>, каждому сопернику <b>+26</b>. Промах на одну карту — и вам останется до 25 очков.</p>
 <h3>👥 Онлайн</h3><p>Комната на <b>4 места</b>: создатель — хост, он же раздаёт. Свободные места занимают боты (Трус, Балбес, Бывалый). Друг входит по коду или QR-коду. Как только хост нажимает «Начать», партия стартует у всех одновременно. Если игрок замешкался больше минуты или пропала связь — за него сходит бот.</p>
@@ -810,7 +813,7 @@ async function createRoom(){
  if(joinAbort){modeBusy(false);hideWait();return}
  const code=genCode(),data={game:'chervy',host:'p0',createdAt:Date.now(),status:'waiting',round:1,
   seats:{p0:{uid:myUid,name:myName,at:Date.now(),bot:false}},state:null,priv:null};
- showWait('Создаём комнату <b>'+code+'</b>…'.replace(/<[^>]+>/g,''),'Записываем в базу');
+ showWait('Создаём комнату '+code+'…','Записываем в базу');
  const ref=await writeRoom(code,data);
  if(joinAbort){modeBusy(false);hideWait();return}
  if(!ref){modeBusy(false);netFail('Комната не создана: '+netErrText()+'. Повтори или играй с ботами.',createRoom);return}
@@ -851,7 +854,6 @@ async function joinRoom(code){
 function applySeats(){if(!roomData)return;const m=seatsMap();for(let i=0;i<4;i++){const k=SEATS[i],s=m[k];const p=P[i];if(!p)continue;
 if(s&&s.uid&&!s.bot){p.bot=false;p.name=(k===mySeat?(myName||s.name||'Вы'):(s.name||'Игрок'));p.live=presenceFresh(k)}else{p.bot=true;p.name=(i===MY_ID?'Вы':META[i].name);p.live=true}}
 relabelSeats();P.forEach(updPlate)}
-/* v1.04: партия стартует у всех сразу — лобби закрывается по статусу, а не по клику */
 function enterOnlinePlay(r){if(modalBox.querySelector('.lobby')||modalEl.classList.contains('show'))closeModal(true);
 $('overlay').classList.add('off');topVisible(true);setTopMode();
 if(!r||!r.state){status('Хост раздаёт карты…',true);showWait('Хост раздаёт карты…','Партия началась. Ждём первую раздачу.')}else hideWait()}
@@ -876,7 +878,7 @@ if(r.status==='waiting'){topVisible(false);hideWait();if(!modalEl.classList.cont
 enterOnlinePlay(r);
 if(isHost()){processActs(r);checkRematch(r)}
 const st=r.state;if(!st)return;
-if(!isHost())applyNet(st,r)})}
+if(!isHost())applyNet(st,r)});startWD()}
 function startWD(){if(wdTimer)clearInterval(wdTimer);wdTimer=setInterval(()=>{if(!onlineMode||!roomData||roomData.status!=='playing'||!isHost())return;
 const st=roomData.state;if(!st||st.result)return;
 if(st.needPlay>=0&&Date.now()-(st.turnAt||0)>65000){const key=st.needPlay+'|play';if(NET.waiters[key]){const r=NET.waiters[key];delete NET.waiters[key];r(null)}}
@@ -911,7 +913,7 @@ G.trick=[];(st.trick||[]).forEach(e=>{const c=deck[e.c];if(!c)return;c.zone='tri
 let pi=0;for(let i=0;i<4;i++){if(i===MY_ID)continue;const need=st.counts[i]||0;for(let k=0;k<need&&pi<pool.length;k++,pi++){const c=pool[pi];c.owner=i;c.zone='hand';c.el.className='card down';P[i].hand.push(c)}}
 sortHand(P[MY_ID]);P.forEach(updPlate);relabelSeats();markLeading();chips();layout();
 $('deck').classList.toggle('off',st.phase!=='deal');
-if(st.phase==='pass'&&NET.needPass&&!NET.sentPass){$('passInfo').innerHTML='Выберите <b>3 карты</b> для обмена';$('passCnt').textContent=G.sel.size+'/3';$('passCnt').classList.toggle('ok',G.sel.size===3);$('passBtn').disabled=G.sel.size!==3;$('passBar').classList.add('show');scene.classList.add('passing');P[MY_ID].hand.forEach(c=>c.el.classList.add('canpick'));status('Выберите 3 карты для обмена')}
+if(st.phase==='pass'&&NET.needPass&&!NET.sentPass){$('passInfo').innerHTML='<b>3 карты</b> · обмен';$('passBtn').textContent='↔';$('passBtn').setAttribute('aria-label','Передать карты');$('passCnt').textContent=G.sel.size+'/3';$('passCnt').classList.toggle('ok',G.sel.size===3);$('passBtn').disabled=G.sel.size!==3;$('passBar').classList.add('show');scene.classList.add('passing');P[MY_ID].hand.forEach(c=>c.el.classList.add('canpick'));status('Выберите 3 карты для обмена')}
 else{$('passBar').classList.remove('show');scene.classList.remove('passing');P[MY_ID].hand.forEach(c=>c.el.classList.remove('canpick'));if(st.phase!=='pass')NET.sentPass=false}
 setActive(st.phase==='play'?st.turn:-1);
 if(myTurnPlay()){markLegal();const t=G.trick;status(!t.length?(G.trickNo===1?'Вы начинаете: ходите 2♣':'Ваш ход — перетащите карту на сукно'):(P[MY_ID].hand.some(c=>c.s===t[0].c.s)?'Ваш ход: масть '+SC[t[0].c.s]:'Нет масти — сбросьте любую карту'))}
