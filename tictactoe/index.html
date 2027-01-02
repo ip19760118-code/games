@@ -107,6 +107,10 @@ body{min-height:100vh;background:radial-gradient(ellipse at center,var(--bg2),va
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
 .overlay.show{display:flex}
 #endOverlay{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+/* v2.6: QR и подтверждение всегда поверх окна итогов */
+#qrOverlay{z-index:240}
+#confirmOverlay{z-index:260}
+#confirmOverlay .cardbox{border-color:var(--winB);box-shadow:0 24px 70px rgba(0,0,0,.78),0 0 0 1px var(--win)}
 .cardbox{background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:22px;max-width:420px;width:100%;text-align:center;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5);max-height:88vh;overflow-y:auto;color:var(--text);scrollbar-width:thin;scrollbar-color:var(--accent) rgba(0,0,0,.35)}
 .cardbox::-webkit-scrollbar{width:9px}
 .cardbox::-webkit-scrollbar-track{background:rgba(0,0,0,.35);border-radius:9px}
@@ -231,21 +235,21 @@ body{min-height:100vh;background:radial-gradient(ellipse at center,var(--bg2),va
 <div class="bbox" id="bbox"><div class="board" id="board"></div><div class="strike" id="strike"></div></div>
 <div class="status" id="statusEl">Выбери режим</div>
 <div class="actions"><button class="btn primary" id="newBtn" style="display:none">🔄 Новая партия</button><button class="btn" id="menuBtn" style="display:none">🏠 Меню</button><button class="btn icon" id="shareLinkBtn" aria-label="Отправить ссылку на игру" title="Отправить ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button></div>
-<div class="ver" id="verTag">v2.5</div>
+<div class="ver" id="verTag">v2.6</div>
 </div>
 <canvas id="fx" class="fxlayer"></canvas>
 <div class="fieldViewBar" id="fieldViewBar"><span class="title">👁 Финал партии</span><button class="btn" id="closeFieldView">Закрыть</button></div>
-<div class="overlay" id="modeOverlay"><div class="cardbox"><div class="mhdr"><button class="hbtn" id="modeHubBtn">← В меню игр</button></div><h2>❌⭕ Крестики-нолики <span style="font-size:12px;opacity:.6;font-family:monospace" id="verTag2">v2.5</span></h2><div class="sub">Классика 3×3: три в ряд по горизонтали, вертикали или диагонали</div><div class="seg" id="sideSeg"><b data-s="x" class="on">❌ Крестики</b><b data-s="o">⭕ Нолики</b></div><div class="mode-choice"><button class="mode-btn" id="modeAi"><div class="icon">🤖</div><div><b>Против компьютера</b><small>Сложность в ⚙️ Настройках</small></div></button><button class="mode-btn" id="modeHot"><div class="icon">👥</div><div><b>Вдвоём на устройстве</b><small>Передавай телефон по очереди</small></div></button><button class="mode-btn primary" id="modeHost"><div class="icon">🌐</div><div><b>Создать комнату</b><small>Онлайн: по коду или QR-скану</small></div></button><button class="mode-btn" id="modeJoin"><div class="icon">🎯</div><div><b>Зайти по коду</b><small>Комната уже создана</small></div></button></div><div class="code-input" id="joinBox" style="display:none"><input id="joinInput" maxlength="6" placeholder="ABC123" autocomplete="off" spellcheck="false"></div><div class="btns" id="joinActions" style="display:none"><button class="btn" id="joinCancel">Отмена</button><button class="btn primary" id="joinGo">Войти</button></div><div class="netmsg" id="netMsg"></div><div class="btns" id="netRetryRow" style="display:none"><button class="btn primary" id="netRetry">↻ Повторить</button></div></div></div>
+<div class="overlay" id="modeOverlay"><div class="cardbox"><div class="mhdr"><button class="hbtn" id="modeHubBtn">← В меню игр</button></div><h2>❌⭕ Крестики-нолики <span style="font-size:12px;opacity:.6;font-family:monospace" id="verTag2">v2.6</span></h2><div class="sub">Классика 3×3: три в ряд по горизонтали, вертикали или диагонали</div><div class="seg" id="sideSeg"><b data-s="x" class="on">❌ Крестики</b><b data-s="o">⭕ Нолики</b></div><div class="mode-choice"><button class="mode-btn" id="modeAi"><div class="icon">🤖</div><div><b>Против компьютера</b><small>Сложность в ⚙️ Настройках</small></div></button><button class="mode-btn" id="modeHot"><div class="icon">👥</div><div><b>Вдвоём на устройстве</b><small>Передавай телефон по очереди</small></div></button><button class="mode-btn primary" id="modeHost"><div class="icon">🌐</div><div><b>Создать комнату</b><small>Онлайн: по коду или QR-скану</small></div></button><button class="mode-btn" id="modeJoin"><div class="icon">🎯</div><div><b>Зайти по коду</b><small>Комната уже создана</small></div></button></div><div class="code-input" id="joinBox" style="display:none"><input id="joinInput" maxlength="6" placeholder="ABC123" autocomplete="off" spellcheck="false"></div><div class="btns" id="joinActions" style="display:none"><button class="btn" id="joinCancel">Отмена</button><button class="btn primary" id="joinGo">Войти</button></div><div class="netmsg" id="netMsg"></div><div class="btns" id="netRetryRow" style="display:none"><button class="btn primary" id="netRetry">↻ Повторить</button></div></div></div>
 <div class="overlay" id="qrOverlay"><div class="cardbox"><h2>📱 QR-код комнаты</h2><div class="sub">Соперник наводит камеру — откроется игра и вход в комнату. Выбор «приложение или браузер» покажет система — страница второй раз не спрашивает.</div><div class="qrbox" id="qrBox"></div><div class="qrcode-text" id="qrCodeText"></div><div class="btns"><button class="btn" id="qrCopy">📋 Скопировать код</button><button class="btn primary" id="qrClose">Закрыть</button></div></div></div>
-<div class="overlay" id="confirmOverlay"><div class="cardbox"><h2 id="confirmTitle">❓ Подтверждение</h2><div class="sub" id="confirmMsg"></div><div class="btns"><button class="btn" id="confirmNo">Отмена</button><button class="btn primary" id="confirmYes">Да</button></div></div></div>
 <div class="overlay" id="endOverlay"><div class="endStack"><div class="skeleBar" id="skeleBar"></div><div class="cardbox"><h2 id="endTitle">🏁</h2><div class="sub" id="endSub"></div><div class="btns" id="endBtns"></div></div></div></div>
 <div class="overlay" id="statsOverlay"><div class="cardbox"><h2>📊 Статистика</h2><div class="stat-row"><span>Партий сыграно</span><b id="stT">0</b></div><div class="stat-row"><span>Побед</span><b id="stW">0</b></div><div class="stat-row"><span>Поражений</span><b id="stL">0</b></div><div class="stat-row"><span>Ничьих</span><b id="stD">0</b></div><div class="stat-row"><span>Процент побед</span><b id="stPct">—</b></div><div class="stat-row"><span>Серия побед / рекорд</span><b id="stSt">0 / 0</b></div><div class="stat-row"><span>ИИ: побед</span><b id="stAi">0</b></div><div class="stat-row"><span>Онлайн: побед</span><b id="stOn">0</b></div><div class="stat-row"><span>Hot-seat: побед</span><b id="stHot">0</b></div><div class="btns"><button class="btn" id="stReset">Сбросить</button><button class="btn primary" id="stClose">Закрыть</button></div></div></div>
-<div class="overlay" id="setOverlay"><div class="cardbox"><h2>⚙️ Настройки</h2><div class="selrow">Сложность ИИ<select id="aiSel"><option value="easy">Лёгкая (случайные ходы)</option><option value="medium">Средняя (минимакс + случайности)</option><option value="hard">Сложная (оптимальный минимакс)</option></select></div><div class="selrow">Первый ход<select id="firstSel"><option value="x">Крестики ходят первыми</option><option value="o">Нолики ходят первыми</option></select></div><div class="selrow">Тема оформления<select id="skinSel"><option value="classic">Классика (тёмно-синяя)</option><option value="emerald">Изумруд</option><option value="sunset">Закат</option><option value="mono">Монохром</option><option value="light">Светлая</option></select></div><div class="selrow">Громкость · <span id="volV">70%</span><input type="range" id="volSlider" min="0" max="100" value="70"></div><div class="selrow">Финальные эффекты<label class="chkrow"><input type="checkbox" id="fxChk"> Салют и фанфары при победе, скелетики-шаманы при поражении</label></div><div class="btns"><button class="btn primary" id="setClose">Готово</button></div><div style="font-size:11px;opacity:.7;line-height:1.45;margin-top:8px;text-align:left">• Лёгкий ИИ иногда делает случайные ходы — даёт шансы новичкам.<br>• Сложный ИИ не проигрывает: при правильной игре с обеих сторон всегда ничья.<br>• В онлайн и hot-seat сложность не применяется.<br>• 🔊 в шапке глушит весь звук одним нажатием; 🔇 — звук выключен.</div></div></div>
-<div class="overlay" id="rulesOverlay"><div class="cardbox" style="text-align:left"><h2 style="text-align:center">📖 Правила</h2><div class="sub">• Поле 3×3. Два игрока ходят по очереди, ставя ❌ и ⭕ в пустые клетки.<br>• Первый ход всегда за ❌ (если не выбрана настройка «Нолики первыми»).<br>• <b>Победа:</b> собрать три своих знака в ряд — линия подсвечивается и перечёркивается полосой, гремит салют и фанфары.<br>• <b>Поражение:</b> на окне поражения танцуют три объёмных скелетика (буги, присядка, повороты, боком); крайние меньше и разведены, средний — шаман с маской и посохом; каждый начинает программу со своего момента.<br>• <b>Ничья:</b> все 9 клеток заполнены, линии нет.<br>• <b>Онлайн:</b> создай комнату → 📤 Пригласить или 📱 QR → «▶ Начать». Вход по коду и QR идёт сразу в комнату с крутящимся кольцом ожидания; вопрос «приложение или браузер» задаёт только система при открытии ссылки. У каждого 30 секунд на ход; при таймауте ход передаётся.<br>• <b>Связь:</b> полоски в шторке комнаты показывают качество соединения и задержку в миллисекундах; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место — второй записи не появляется.<br>• После партии жми «🔄 Реванш» — при согласии обоих новая партия начнётся автоматически.<br>• «👁 Посмотреть поле» показывает финал с подсветкой и полосой без отмотки ходов.<br>• «🏠 Меню» под полем возвращает к выбору режима; «🚪 Выйти» в шторке освобождает место в комнате.<br>• Эффекты финала отключаются в ⚙️, звук — кнопкой 🔊 в шапке.</div><div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
+<div class="overlay" id="setOverlay"><div class="cardbox"><h2>⚙️ Настройки</h2><div class="selrow">Сложность ИИ<select id="aiSel"><option value="easy">Лёгкая (случайные ходы)</option><option value="medium">Средняя (минимакс + случайности)</option><option value="hard">Сложная (оптимальный минимакс)</option></select></div><div class="selrow">Первый ход<select id="firstSel"><option value="x">Крестики ходят первыми</option><option value="o">Нолики ходят первыми</option></select></div><div class="selrow">Тема оформления<select id="skinSel"><option value="classic">Классика (тёмно-синяя)</option><option value="emerald">Изумруд</option><option value="sunset">Закат</option><option value="mono">Монохром</option><option value="light">Светлая</option></select></div><div class="selrow">Громкость · <span id="volV">70%</span><input type="range" id="volSlider" min="0" max="100" value="70"></div><div class="selrow">Финальные эффекты<label class="chkrow"><input type="checkbox" id="fxChk"> Салют и фанфары при победе, скелетики-шаманы при поражении</label></div><div class="btns"><button class="btn primary" id="setClose">Готово</button></div><div style="font-size:11px;opacity:.7;line-height:1.45;margin-top:8px;text-align:left">• Лёгкий ИИ иногда делает случайные ходы — даёт шансы новичкам.<br>• Сложный ИИ не проигрывает: при правильной игре с обеих сторон всегда ничья.<br>• В онлайн и hot-seat сложность не применяется.<br>• Кнопка «Звук» в шапке глушит всё сразу и показывает состояние.</div></div></div>
+<div class="overlay" id="rulesOverlay"><div class="cardbox" style="text-align:left"><h2 style="text-align:center">📖 Правила</h2><div class="sub">• Поле 3×3. Два игрока ходят по очереди, ставя ❌ и ⭕ в пустые клетки.<br>• Первый ход всегда за ❌ (если не выбрана настройка «Нолики первыми»).<br>• <b>Победа:</b> собрать три своих знака в ряд — линия подсвечивается и перечёркивается полосой, гремит салют и фанфары.<br>• <b>Поражение:</b> на окне поражения танцуют три объёмных скелетика (буги, присядка, повороты, боком); крайние меньше и разведены, средний — шаман с маской и посохом; каждый начинает программу со своего момента.<br>• <b>Ничья:</b> все 9 клеток заполнены, линии нет.<br>• <b>Онлайн:</b> создай комнату → 📤 Пригласить или 📱 QR → «▶ Начать». Вход по коду и QR идёт сразу в комнату с крутящимся кольцом ожидания; вопрос «приложение или браузер» задаёт только система при открытии ссылки. У каждого 30 секунд на ход; при таймауте ход передаётся.<br>• <b>Связь:</b> полоски в шторке комнаты показывают качество соединения и задержку в миллисекундах; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место — второй записи не появляется.<br>• После партии жми «🔄 Реванш» — при согласии обоих новая партия начнётся автоматически.<br>• «👁 Посмотреть поле» показывает финал с подсветкой и полосой без отмотки ходов.<br>• Окна подтверждения и QR всегда открываются поверх окна итогов — кнопки «🏠 Меню», «🚪 Выйти», «📱 QR комнаты» и «Сбросить» работают и после окончания партии.<br>• «🏠 Меню» под полем возвращает к выбору режима; «🚪 Выйти» в шторке освобождает место в комнате.<br>• Эффекты финала отключаются в ⚙️, звук — кнопкой в шапке.</div><div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
+<div class="overlay" id="confirmOverlay"><div class="cardbox"><h2 id="confirmTitle">❓ Подтверждение</h2><div class="sub" id="confirmMsg"></div><div class="btns"><button class="btn" id="confirmNo">Отмена</button><button class="btn primary" id="confirmYes">Да</button></div></div></div>
 <div id="waitVeil"><div class="big"></div><div class="wt" id="waitTitle">Подключение…</div><div class="ws" id="waitSub"></div><button class="btn danger" id="waitCancel">✕ Отмена</button></div>
 <script>
-/* BUILD 2.5 — шапка: прямоугольная «В меню игр» без стрелки, четыре квадратные иконки, равные промежутки */
-const VER='2.5',HEARTBEAT_INTERVAL=5000,HEARTBEAT_TTL=15000,TURN_TIMEOUT=30000;
+/* BUILD 2.6 — окна подтверждения и QR поверх окна итогов: кнопки после партии снова работают */
+const VER='2.6',HEARTBEAT_INTERVAL=5000,HEARTBEAT_TTL=15000,TURN_TIMEOUT=30000;
 const LN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const $=id=>document.getElementById(id);
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
@@ -258,7 +262,8 @@ let joinAbort=false,netRetryFn=null,connRef=null,netPing=0,netConnected=true;
 function stopFx(){fxStop();skeleStop()}
 function goToHub(){Platform.haptic('light');stopFx();if(onlineMode)leaveRoom();Platform.goToHub();}
 function trackEvent(n,p){p=p||{};p.platform=Platform.name;try{typeof gtag==='function'&&gtag('event',n,p);}catch(e){}}
-function askConfirm(msg,title){return new Promise(res=>{confirmResolver=res;$('confirmMsg').textContent=msg;$('confirmTitle').textContent=title||'❓ Подтверждение';$('confirmOverlay').classList.add('show');});}
+/* v2.6: подтверждение поверх всех окон, автофокус, зависший запрос разрешается */
+function askConfirm(msg,title){return new Promise(res=>{if(confirmResolver){const old=confirmResolver;confirmResolver=null;old(false)}confirmResolver=res;$('confirmMsg').textContent=msg;$('confirmTitle').textContent=title||'❓ Подтверждение';$('confirmOverlay').classList.add('show');const y=$('confirmYes');if(y)try{y.focus({preventScroll:true})}catch(e){}});}
 function resolveConfirm(v){const r=confirmResolver;confirmResolver=null;$('confirmOverlay').classList.remove('show');if(r)r(!!v);}
 function fallbackCopy(t){try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');ta.remove();}catch(e){}}
 function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t));return;}}catch(e){}fallbackCopy(t);}
@@ -297,7 +302,7 @@ const FB_SETS=[
 ['https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-app.js','https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-auth.js','https://cdn.jsdelivr.net/npm/firebase@8.10.1/firebase-database.js']];
 const FB_CFG={apiKey:"AIzaSyAE_64LRvG7ac6Y3fvqXDV5bzHUOD4Liz4",authDomain:"tg-games-69c06.firebaseapp.com",databaseURL:"https://tg-games-69c06-default-rtdb.firebaseio.com",projectId:"tg-games-69c06",storageBucket:"tg-games-69c06.firebasestorage.app",messagingSenderId:"797878618357",appId:"1:797878618357:web:7a1b91ff76fe4ea85c9dbc"};
 function withTimeout(p,ms){return new Promise((res,rej)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;rej(new Error('timeout'))}},ms);Promise.resolve(p).then(v=>{if(!done){done=true;clearTimeout(t);res(v)}},e=>{if(!done){done=true;clearTimeout(t);rej(e)}})})}
-function loadScriptTag(src,ms){return new Promise(function(resolve){var s=document.createElement('script'),done=false;var fin=function(v){if(done)return;done=true;resolve(v)};s.src=src;s.async=true;s.onload=function(){fin(true)};s.onerror=function(){fin(false)};setTimeout(function(){fin(false)},ms||12000);document.head.appendChild(s)})}
+function loadScriptTag(src,ms){return new Promise(function(res){var s=document.createElement('script'),done=false;var fin=function(v){if(done)return;done=true;res(v)};s.src=src;s.async=true;s.onload=function(){fin(true)};s.onerror=function(){fin(false)};setTimeout(function(){fin(false)},ms||12000);document.head.appendChild(s)})}
 function ensureFirebase(){if(fbDb)return Promise.resolve(true);if(fbLoading)return fbLoading;
 fbLoading=(async function(){
 for(var i=0;i<FB_SETS.length;i++){var setF=FB_SETS[i];
@@ -538,7 +543,7 @@ return n;
 function genRoomCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=L[Math.floor(Math.random()*L.length)];return s;}
 function inviteLink(c){return 'https://ip19760118-code.github.io/games/tictactoe/?game=tictactoe&room='+encodeURIComponent(c||'');}
 function intentJoinUrl(code){const https=inviteLink(code)+'&web=1';return 'intent://ip19760118-code.github.io/games/tictactoe/?game=tictactoe&room='+encodeURIComponent(code)+'&plat=android#Intent;scheme=https;package=ru.ip19760118.igrovojcentr;S.browser_fallback_url='+encodeURIComponent(https)+';end';}
-function openInApp(){if(!roomCode){setStatus('Сначала создай комнату',true);return}sClick();location.href=intentJoinUrl(roomCode);}
+function openInApp(){if(!roomCode){setStatus('Сначала создай комнату',true);return;}sClick();location.href=intentJoinUrl(roomCode);}
 function ensureQrLib(){if(window.qrcode)return Promise.resolve(true);if(qrLibLoading)return qrLibLoading;qrLibLoading=loadScriptTag('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',10000).then(()=>!!window.qrcode).catch(()=>{qrLibLoading=null;return false;});return qrLibLoading;}
 function showQr(){
 if(!roomCode){setStatus('Сначала создай комнату',true);return;}
@@ -588,7 +593,7 @@ attempt=attempt||1;joinAbort=false;netMsg('');
 showWait('Создаём комнату',attempt>1?('Попытка '+attempt+' из 3 · загружаем модуль'):'Загружаем сетевой модуль');
 if(!(await ensureFirebase())){hideWait();if(joinAbort){showMode();return}
 if(attempt<3){showWait('Создаём комнату','Модуль не загрузился · повтор '+(attempt+1)+'/3');await sleep(1000);return createRoom(attempt+1)}
-netFail('Сетевой модуль не загрузился. Проверьте сеть или отключите блокировщик — и нажмите «Повторить».',function(){createRoom()});return}
+netFail('Сетевой модуль не загрузился. Проверь сеть или отключи блокировщик — и нажми «Повторить».',()=>createRoom());return}
 showWait('Создаём комнату','Подключаемся к базе');await ensureAuth();myName=await getUserNameAsync();
 if(joinAbort){hideWait();showMode();return}
 await waitConnected(6000);
@@ -599,7 +604,7 @@ const st=newState(set.first);
 await withTimeout(roomRef.set({game:'tictactoe',host:mySide,createdAt:Date.now(),round:1,status:'waiting',players:{w:{name:myName,uid:myUid,did:DEV_ID,at:Date.now()}},presence:{},rematch:{},state:st}),18000);
 }catch(e){hideWait();if(joinAbort){roomRef=null;showMode();return}
 if(attempt<3){showWait('Создаём комнату','База не ответила · повтор '+(attempt+1)+'/3');await sleep(900);return createRoom(attempt+1)}
-roomRef=null;netFail('Комната не создана: база не ответила. Нажмите «Повторить».',function(){createRoom()});return}
+roomRef=null;netFail('Комната не создана: база не ответила. Нажми «Повторить».',()=>createRoom());return}
 hideWait();onlineMode=true;hotseatMode=false;prevRoomStatus='waiting';pbSig=opSig=raSig=lbSig='';
 $('roomBar').style.display='block';$('roomCode').textContent=roomCode;hideMode();
 stopFx();buildBoard();expandCurtain();
@@ -613,7 +618,7 @@ joinAbort=false;netMsg('');
 showWait('Комната '+code,attempt>1?('Попытка '+attempt+' из 3 · загружаем модуль'):'Загружаем сетевой модуль');
 if(!(await ensureFirebase())){hideWait();if(joinAbort){showMode();return}
 if(attempt<3){showWait('Комната '+code,'Модуль не загрузился · повтор '+(attempt+1)+'/3');await sleep(1000);return joinRoom(code,attempt+1)}
-netFail('Сетевой модуль не загрузился. Проверьте сеть или отключите блокировщик — и нажмите «Повторить».',function(){joinRoom(code)});return}
+netFail('Сетевой модуль не загрузился. Проверь сеть или отключи блокировщик — и нажми «Повторить».',()=>joinRoom(code));return}
 showWait('Комната '+code,'Подключаемся к базе');await ensureAuth();myName=await getUserNameAsync();
 if(joinAbort){hideWait();showMode();return}
 await waitConnected(8000);
@@ -624,18 +629,18 @@ let snap=null,readErr=null;
 try{snap=await withTimeout(roomRef.once('value'),18000)}catch(e){readErr=e}
 if(joinAbort){hideWait();roomRef=null;showMode();return}
 if(readErr){hideWait();if(attempt<3){showWait('Комната '+code,'Связь медлит · повтор '+(attempt+1)+'/3');await sleep(900);return joinRoom(code,attempt+1)}
-roomRef=null;netFail('База не ответила. Нажмите «Повторить» — соединение поднимется.',function(){joinRoom(code)});return}
-if(!snap||!snap.exists()){hideWait();roomRef=null;netFail('Комната '+code+' не найдена или уже закрыта.',function(){joinRoom(code)});return}
+roomRef=null;netFail('База не ответила. Нажми «Повторить» — соединение поднимется.',()=>joinRoom(code));return}
+if(!snap||!snap.exists()){hideWait();roomRef=null;netFail('Комната '+code+' не найдена или уже закрыта.',()=>joinRoom(code));return}
 const r=snap.val();
-if(r.game!=='tictactoe'){hideWait();roomRef=null;netFail('Это комната другой игры.',function(){joinRoom(code)});return}
+if(r.game!=='tictactoe'){hideWait();roomRef=null;netFail('Это комната другой игры.',()=>joinRoom(code));return}
 const pl=r.players||{};let side=null;
 for(const k of['w','b']){if(seatIsMine(pl[k])){side=k;break}}
 showWait('Комната '+code,side?'Возвращаемся на ваше место':'Занимаем место');
 if(side){try{await withTimeout(roomRef.child('players/'+side).set({name:myName,uid:myUid,did:DEV_ID,at:Date.now()}),12000)}catch(e){side=null}}
 if(!side){
-if(r.status==='playing'){hideWait();roomRef=null;netFail('Игра уже началась, свободного места нет.',function(){joinRoom(code)});return}
+if(r.status==='playing'){hideWait();roomRef=null;netFail('Игра уже началась, свободного места нет.',()=>joinRoom(code));return}
 for(const k of['b','w']){const p=pl[k];if(!p||!p.uid||seatIsMine(p)){if(await claimSide(k)){side=k;break}}}
-if(!side){hideWait();roomRef=null;netFail('Комната заполнена (2/2).',function(){joinRoom(code)});return}
+if(!side){hideWait();roomRef=null;netFail('Комната заполнена (2/2).',()=>joinRoom(code));return}
 }
 if(joinAbort){hideWait();roomRef=null;showMode();return}
 mySide=side;myRound=r.round||1;
@@ -703,7 +708,7 @@ function toGameMenu(){
 if(onlineMode)leaveRoom();
 stopFx();
 G=null;lastEndInfo=null;hotseatMode=false;pendingMove=false;
-$('strike').style.display='none';$('endOverlay').classList.remove('show');
+$('strike').style.display='none';$('endOverlay').classList.remove('show');$('qrOverlay').classList.remove('show');
 buildBoard();renderAll();showMode();updatePulse();
 }
 function shareInvite(){unlockAudio();Platform.share(inviteLink(roomCode),'❌⭕ Крестики-нолики онлайн! Комната '+roomCode,{brand:true,title:'Крестики-нолики — партия '+roomCode,copiedToast:'Ссылка-приглашение скопирована'});trackEvent('game_share',{game_name:'tictactoe',share_type:'room'});}
