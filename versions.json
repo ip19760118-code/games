@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T09:51:46.535Z",
+ "generatedAt": "2027-01-02T10:17:11.515Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.73",
@@ -106,7 +106,7 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "b276c0ff0b2ec05e339905c39a1612e253e2055f753e329780a9f580e089772d",
+    "sha256": "1f53b652899b7d1376b6f02a83a289e504fe84e4bfcebe6bdf4b68da3fdac003",
     "size": 1787
    }
   ]
@@ -125,7 +125,7 @@
    ]
   },
   "seabattle": {
-   "version": "4.39",
+   "version": "4.40",
    "online": true,
    "addedAt": "2026-10-01",
    "files": [
@@ -176,8 +176,8 @@
     },
     {
      "path": "seabattle/index.html",
-     "sha256": "e8899ba2a45bca5242b52fa74354e2a0c9a8ad7dd1932ebe74d522d11a894e2b",
-     "size": 97776
+     "sha256": "0a9fc2021391e953cfde44d88de85e95de08c2a9b0044424a30e59b72f8940d8",
+     "size": 100163
     }
    ]
   },
