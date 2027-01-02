@@ -41,6 +41,17 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 .pill i{width:8px;height:8px;border-radius:50%;background:#ffd166}
 .pill b{font-size:11px;color:#ffd166}
 .pill.g2{border-color:#7cffc4}.pill.g2 i{background:#7cffc4}.pill.g2 b{color:#7cffc4}
+.pacc{width:100%;border:1px solid rgba(124,255,196,.28);border-radius:12px;background:rgba(124,255,196,.05);overflow:hidden}
+.pacc-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:none;border:0;color:var(--accent);font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:.3px;cursor:pointer}
+.pacc-head:active{transform:scale(.99)}
+.pacc-head.pulse{animation:pulseB 1.1s infinite}
+.pacc-chev{font-size:13px;transition:transform .2s;flex:none}
+.pacc.open .pacc-chev{transform:rotate(180deg)}
+.pacc-body{display:none;flex-direction:column;gap:8px;padding:0 10px 10px}
+.pacc.open .pacc-body{display:flex}
+.pacc-btns{display:flex;gap:6px;flex-wrap:wrap}
+.pacc-btns .btn{flex:1 1 auto}
+.pacc-hint{font-size:11.5px;opacity:.78;text-align:center;line-height:1.45}
 .sig{display:inline-flex;align-items:flex-end;gap:2px;height:14px;flex:none;vertical-align:-2px}
 .sig i{width:3.5px;border-radius:1px;background:rgba(238,242,246,.16)}
 .sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:7px}.sig i:nth-child(3){height:10px}.sig i:nth-child(4){height:14px}
@@ -152,7 +163,7 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 @keyframes wsp{to{transform:rotate(360deg)}}
 #waitVeil .wt{font-size:clamp(17px,4vw,23px);font-weight:800;color:var(--accent)}
 #waitVeil .ws{font-size:12.5px;opacity:.8;max-width:340px;line-height:1.5}
-/* ===== ландшафт смартфона: одна строка, шторка поверх, поля по высоте ===== */
+/* ===== ландшафт смартфона и Android-приложения: одна строка, шторка поверх, поля по высоте ===== */
 body.land .header{min-height:38px;margin-bottom:4px}
 body.land .header .title{font-size:14px;max-width:calc(100% - 240px)}
 body.land #landCtrls{display:flex}
@@ -173,7 +184,6 @@ body.land .labcol{height:calc(var(--cell)*.55)}
 body.land .lab{font-size:calc(var(--cell)*.36)}
 body.land .labrow{width:calc(var(--cell)*.5)}
 body.land .bflex{flex-direction:row;align-items:flex-start;gap:5px}
-/* v4.36: легенда — столбик по высоте поля, равные промежутки, верх/низ у кромок */
 body.land .legend{order:2;flex-direction:column;flex-wrap:nowrap;justify-content:space-between;align-items:center;height:var(--fs);min-height:0;margin:calc(var(--cell)*.55 + 1px) 0 0;padding:0;gap:0}
 body.land .legend .li{flex-direction:column;gap:1px}
 body.land .legend .li .shipIco{position:relative;width:calc(var(--cell)*.66);height:calc(var(--cell)*1.5);display:block}
@@ -204,6 +214,8 @@ body{padding:2px;padding-top:calc(2px + env(safe-area-inset-top));padding-bottom
 .ver{margin-top:3px}
 .btn{font-size:11px;padding:6px 11px}
 .btn.icon{padding:6px 9px}
+.pacc-head{font-size:12px;padding:8px 10px}
+.pacc-hint{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){#waitVeil .big{animation-duration:1.4s}}
 </style></head><body>
@@ -218,8 +230,15 @@ body{padding:2px;padding-top:calc(2px + env(safe-area-inset-top));padding-bottom
 <div id="landRoomLine"></div>
 <div class="statsline" id="statsLine"></div>
 <div class="players" id="rbPlayers" style="display:none"></div>
+<div class="pacc open" id="placeAcc">
+<button class="pacc-head" id="placeAccHead" aria-expanded="true"><span>🚢 Расстановка кораблей</span><span class="pacc-chev">▾</span></button>
+<div class="pacc-body">
+<div class="pacc-btns"><button class="btn" id="rotBtn">⟲ Повернуть</button><button class="btn" id="autoBtn">🎲 Авто</button><button class="btn" id="clearBtn">🧹 Сброс</button></div>
+<div class="pacc-hint">Нажмите сброс и расставьте корабли как Вам нужно</div>
+</div>
+</div>
 <div class="btns" id="barBtns">
-<button class="btn" id="hubBtn">В меню игр</button><button class="btn" id="rotBtn">⟲ Повернуть</button><button class="btn" id="autoBtn">🎲 Авто</button><button class="btn" id="clearBtn">🧹 Сброс</button><button class="btn primary" id="startBtn" disabled>⚔️ В бой!</button><button class="btn" id="fitBtn">🔲 Вписать в экран</button><button class="btn" id="newBtn">🔄 Новая</button><button class="btn danger" id="giveBtn">🏳️ Сдаться</button><button class="btn" id="setBtn">⚙️ Настройки</button><button class="btn" id="rulesBtn">📖 Описание</button><button class="btn primary" id="inviteBtn" style="display:none">📨 Пригласить</button><button class="btn" id="qrBtn" style="display:none">📱 QR</button><button class="btn" id="copyBtn" style="display:none">📋 Код</button><button class="btn" id="appBtn" style="display:none">📱 В приложении</button><button class="btn" id="menuBtn">🏠 В меню игры</button><button class="btn icon" id="shareLinkBtn" aria-label="Скинуть ссылку на игру" title="Скинуть ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button>
+<button class="btn" id="hubBtn">В меню игр</button><button class="btn primary" id="startBtn" disabled>⚔️ В бой!</button><button class="btn" id="fitBtn">🔲 Вписать в экран</button><button class="btn" id="newBtn">🔄 Новая</button><button class="btn danger" id="giveBtn">🏳️ Сдаться</button><button class="btn" id="setBtn">⚙️ Настройки</button><button class="btn" id="rulesBtn">📖 Описание</button><button class="btn primary" id="inviteBtn" style="display:none">📨 Пригласить</button><button class="btn" id="qrBtn" style="display:none">📱 QR</button><button class="btn" id="copyBtn" style="display:none">📋 Код</button><button class="btn" id="appBtn" style="display:none">📱 В приложении</button><button class="btn" id="menuBtn">🏠 В меню игры</button><button class="btn icon" id="shareLinkBtn" aria-label="Скинуть ссылку на игру" title="Скинуть ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button>
 </div>
 </div>
 </div>
@@ -238,7 +257,7 @@ body{padding:2px;padding-top:calc(2px + env(safe-area-inset-top));padding-bottom
 </div></div>
 </div></div>
 <div class="status" id="statusEl">Выбери режим игры</div>
-<div class="ver" id="verTag">v4.36</div>
+<div class="ver" id="verTag">v4.37</div>
 </div>
 <div class="fieldViewBar" id="fieldViewBar"><span class="title">👁 Просмотр поля противника</span><button class="btn" id="closeFieldView">Закрыть</button></div>
 <div class="overlay" id="modeOverlay"><div class="cardbox"><h2>🚢 Морской бой</h2><div class="sub">Выбери режим игры</div>
@@ -264,18 +283,18 @@ body{padding:2px;padding-top:calc(2px + env(safe-area-inset-top));padding-bottom
 <div class="stat-row"><span>% побед</span><b id="stPct">0%</b></div>
 <div class="stat-row"><span>Серия / рекорд</span><b id="stStreak">0 / 0</b></div>
 <div class="btns"><button class="btn" id="stReset">Сброс</button><button class="btn primary" id="setClose">Готово</button></div>
-<div class="note">Флот расставляется автоматически. Можно переиграть расстановку кнопкой «🎲 Авто» или вручную. Реванш: оба жмут «🔄 Реванш» — поле очищается, новая партия в той же комнате. Имя игрока берётся из настроек приложения (⚙️ в меню игр).</div></div></div>
+<div class="note">Флот расставляется автоматически. Переиграть — шторка «🚢 Расстановка кораблей»: «🧹 Сброс», затем ставьте корабли вручную (первое нажатие — превью, второе — подтверждение), «⟲ Повернуть» меняет ориентацию. Реванш: оба жмут «🔄 Реванш» — поле очищается, новая партия в той же комнате. Имя игрока берётся из настроек приложения (⚙️ в меню игр).</div></div></div>
 <div class="overlay" id="endOverlay"><div class="cardbox"><h2 id="endTitle"></h2><div class="note" id="endSub" style="text-align:center"></div><div class="btns" id="endBtns"></div></div></div>
 <div class="overlay" id="rulesOverlay"><div class="cardbox"><h2>📖 Правила</h2>
-<div class="note">• Поле 10×10, цифры 1–10 сверху, буквы А–К слева.<br>• Флот 1×4,2×3,3×2,4×1; не касаются углами.<br>• Флот расставляется автоматически; переиграть — 🎲 Авто или вручную.<br>• Онлайн: создай комнату → 📨 Пригласить или 📱 QR → оба жмут «⚔️ В бой!». Вход по коду и QR идёт сразу в комнату с кольцом ожидания; вопрос «приложение или браузер» задаёт только система. Перейти в приложение — кнопка «📱 В приложении» в шторке.<br>• Связь: полоски в шторке показывают качество соединения и задержку; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место.<br>• Попадание = доп. ход; промах = всплеск; убитый = метки по всем клеткам.<br>• После игры: 🔄 Реванш; 👁 Посмотреть поле; 📤 Отправить результат.<br>• «В меню игр» и «🏠 В меню игры» — в шторке. Подсказка закреплена внизу и видна всегда, даже при прокрутке.<br>• На телефоне горизонтально: шапка в одну строку, ⛶ вписывает поля в высоту экрана, флот противника — столбиком справа от его поля (равные промежутки, однопалубный не поворачивается), ↔ возвращает во всю ширину. Размер полей не «прыгает» при прокрутке и показе панелей браузера.</div>
+<div class="note">• Поле 10×10, цифры 1–10 сверху, буквы А–К слева.<br>• Флот 1×4,2×3,3×2,4×1; не касаются углами.<br>• Флот расставляется автоматически. Ручная расстановка — вложенная шторка «🚢 Расстановка кораблей» inside выпадающей шторки: «🧹 Сброс», затем ставьте корабли как Вам нужно; «⟲ Повернуть» — ориентация, «🎲 Авто» — случайная расстановка.<br>• Онлайн: создай комнату → 📨 Пригласить или 📱 QR → оба жмут «⚔️ В бой!». Вход по коду и QR идёт сразу в комнату с кольцом ожидания; вопрос «приложение или браузер» задаёт только система. Перейти в приложение — кнопка «📱 В приложении» в шторке.<br>• Связь: полоски в шторке показывают качество соединения и задержку; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место.<br>• Попадание = доп. ход; промах = всплеск; убитый = метки по всем клеткам.<br>• После игры: 🔄 Реванш; 👁 Посмотреть поле; 📤 Отправить результат.<br>• «В меню игр» и «🏠 В меню игры» — в шторке. Подсказка закреплена внизу и видна всегда.<br>• На телефоне горизонтально (браузер и Android-приложение): шапка в одну строку, ⛶ вписывает поля в высоту экрана, флот противника — столбиком справа (равные промежутки, однопалубный не поворачивается), ↔ возвращает во всю ширину. В портрете «Вписать в экран» подгоняет оба поля под видимую область без пустоты; размер полей не «прыгает» при прокрутке.</div>
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
 <div id="waitVeil"><div class="big"></div><div class="wt" id="waitTitle">Подключение…</div><div class="ws" id="waitSub"></div><button class="btn danger" id="waitCancel">✕ Отмена</button></div>
 <script>
 var FB={apiKey:"AIzaSyAE_64LRvG7ac6Y3fvqXDV5bzHUOD4Liz4",authDomain:"tg-games-69c06.firebaseapp.com",databaseURL:"https://tg-games-69c06-default-rtdb.firebaseio.com",projectId:"tg-games-69c06",storageBucket:"tg-games-69c06.firebasestorage.app",messagingSenderId:"797878618357",appId:"1:797878618357:web:7a1b91ff76fe4ea85c9dbc"};
-var VER='4.36',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
+var VER='4.37',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
 var fieldViewMode=false,qrLibLoading=null,exitAction=null,MYNAME='';
 var HEARTBEAT_INTERVAL=5000,HEARTBEAT_TTL=15000,heartbeatTimer=null;
-var myRound=0;
+var myRound=0,lastLayMode='',lastAccPhase='';
 var netPing=0,netConnected=true,connUn=null,joinAbort=false,netRetryFn=null;
 var BODY=document.body;
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
@@ -336,16 +355,18 @@ function say(t){if(!set.voice)return;try{if(!window.speechSynthesis)return;speec
 function toast(t){var e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('show');if(toastT)clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('show')},2500)}
 function setStatus(t){var e=$('statusEl');if(e){e.innerHTML=t;e.style.color=''}}
 function fmt(t){var m=t/60|0,s=t%60;return(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
-/* ---------- v4.36: стабильный размер экрана (100svh) — поля не «дышат» при скролле ---------- */
+/* ---------- стабильный размер экрана (100svh) ---------- */
 var VP={w:0,h:0,o:''};
 function viewport(){var w=innerWidth,h=innerHeight,o=w>h?'l':'p';
 if(o!==VP.o||Math.abs(w-VP.w)>2){VP.o=o;VP.w=w;var p=$('vhProbe'),ph=p?p.offsetHeight:0;VP.h=(ph>60?ph:h)}
 return VP}
-function isPhoneLand(){var t=('ontouchstart' in window)||navigator.maxTouchPoints>0,c=false;try{c=matchMedia('(pointer:coarse)').matches}catch(e){}return (t||c)&&innerWidth>innerHeight&&innerHeight<560}
+function isPhoneLand(){var app=false;try{app=Platform.name==='android'}catch(e){}
+var t=('ontouchstart' in window)||navigator.maxTouchPoints>0,c=false;try{c=matchMedia('(pointer:coarse)').matches}catch(e){}
+return (app||t||c)&&innerWidth>innerHeight&&innerHeight<560}
 var SVG_FIT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
 var SVG_WIDE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>';
 function fitUI(){var b=$('fitBtn');if(b)b.textContent=FIT?'⛶ Во всю ширину':'🔲 Вписать в экран';var b2=$('fitBtn2');if(b2){b2.innerHTML=FIT?SVG_FIT:SVG_WIDE;var t=FIT?'Во всю ширину':'Вписать в экран';b2.title=t;b2.setAttribute('aria-label',t);b2.setAttribute('aria-pressed',FIT?'true':'false')}}
-function toggleFit(){FIT=!FIT;fitUI();rescale();Platform.haptic('light')}
+function toggleFit(){FIT=!FIT;if(FIT){$('mainBar').classList.remove('expanded');updateFold()}fitUI();rescale();Platform.haptic('light')}
 function applyOrient(){var l=isPhoneLand();var was=BODY.classList.contains('land');BODY.classList.toggle('land',l);if(l&&!was){$('mainBar').classList.remove('expanded')}fitUI();updateFold();rescale()}
 /* ---------- полный экран в браузере на телефоне ---------- */
 var fsAuto=false,fsBlock=false,fsTapArmed=false,fsLastLand=null;
@@ -394,16 +415,26 @@ function shipAt(b,r,c){for(var i=0;i<b.ships.length;i++)if(cells(b.ships[i]).ind
 function canPlace(b,r,c,l,h){for(var k=0;k<l;k++){var rr=h?r:r+k,cc=h?c+k:c;if(rr<0||rr>9||cc<0||cc>9)return false;for(var dr=-1;dr<2;dr++)for(var dc=-1;dc<2;dc++){var nr=rr+dr,nc=cc+dc;if(nr>=0&&nr<10&&nc>=0&&nc<10&&shipAt(b,nr,nc))return false}}return true}
 function place(b,r,c,l,h){if(!canPlace(b,r,c,l,h))return false;b.ships.push({r:r,c:c,len:l,hor:h,hits:0,dead:false});return true}
 function rndFleet(b){b.ships=[];for(var i=0;i<FLEET.length;i++){var l=FLEET[i],ok=false,g=0;while(!ok&&g++<400)ok=place(b,Math.random()*10|0,Math.random()*10|0,l,Math.random()<.5)}}
-function layout(){var v=viewport(),vw=v.w,vh=v.h,land=BODY.classList.contains('land'),cell;
-if(land){var hdr=$('hdr'),st=$('statusEl');var chrome=(hdr?hdr.offsetHeight:38)+(st?st.offsetHeight:20)+26;
-cell=FIT?Math.floor((vh-chrome-8)/11.2):Math.floor((vw-30)/22.6);
-cell=Math.max(14,Math.min(46,cell))}
-else{var wc=Math.floor((vw-42)/10);
-if(FIT){var h2=$('hdr'),b2=$('mainBar'),s2=$('statusEl');
-var chrome2=(h2?h2.offsetHeight:30)+(b2?b2.offsetHeight:36)+(s2?s2.offsetHeight:34)+54;
-cell=Math.min(wc,Math.floor((vh-chrome2-76)/22.2))}else cell=wc;
-cell=Math.max(14,Math.min(34,cell))}
-CELL=cell;document.documentElement.style.setProperty('--cell',CELL+'px')}
+/* ---------- v4.37: точный фит — клетка от измеренной высоты, поля заполняют видимую область ---------- */
+function layout(){
+var v=viewport(),vw=v.w,vh=v.h,land=BODY.classList.contains('land'),mode=land?'l':'p';
+var wrap=$('wrap'),sheet=$('sheet');if(!wrap||!sheet)return;
+var bs=getComputedStyle(document.body);
+var outer=(parseFloat(bs.paddingTop)||0)+(parseFloat(bs.paddingBottom)||0);
+var coef=land?11.17:20;
+function solve(K){
+var chrome=outer+wrap.offsetHeight-sheet.offsetHeight;
+var cH=Math.floor((vh-chrome-K-2)/coef);
+var cW=land?Math.floor((vw-46)/21.8):Math.floor((vw-42)/10);
+var c=FIT?Math.min(cH,cW):cW;
+return Math.max(14,Math.min(land?46:40,c));
+}
+var K=(mode===lastLayMode)?(sheet.offsetHeight-coef*CELL):(land?14:112);
+var c1=solve(K);CELL=c1;document.documentElement.style.setProperty('--cell',CELL+'px');
+var K2=sheet.offsetHeight-coef*CELL;
+if(Math.abs(K2-K)>.5){var c2=solve(K2);if(c2!==CELL){CELL=c2;document.documentElement.style.setProperty('--cell',CELL+'px')}}
+lastLayMode=mode;
+}
 function alignPaper(){var sh=$('sheet'),f=$('myField');if(!sh||!f)return;var a=sh.getBoundingClientRect(),b=f.getBoundingClientRect();var x=(b.left+f.clientLeft-a.left)%CELL;var y=(b.top+f.clientTop-a.top)%CELL;sh.style.backgroundPosition=x+'px '+y+'px'}
 function rescale(){layout();resetRendered();renderAll();alignPaper()}
 function stopT(){if(G&&G.timer){clearInterval(G.timer);G.timer=null}}
@@ -456,20 +487,29 @@ $('copyBtn').style.display=full?'none':'';
 $('appBtn').style.display=inAppShell()?'none':'';
 }else{ht.innerHTML='🧰 Инструменты';if(lr)lr.style.display='none';$('rbPlayers').style.display='none';$('inviteBtn').style.display='none';$('qrBtn').style.display='none';$('copyBtn').style.display='none';$('appBtn').style.display='none'}
 refreshStart();updateStats();updateFold();updateConnUI()}
-function clearPulse(){['startBtn','inviteBtn','qrBtn','copyBtn','autoBtn','clearBtn'].forEach(function(id){var el=$(id);if(el)el.classList.remove('pulse');})}
+function clearPulse(){['startBtn','inviteBtn','qrBtn','copyBtn','autoBtn','clearBtn','placeAccHead'].forEach(function(id){var el=$(id);if(el)el.classList.remove('pulse');})}
 function refreshStart(){var b=$('startBtn');if(!G||!b)return;var pl=G.phase=='place';
-$('rotBtn').style.display=pl?'':'none';$('autoBtn').style.display=pl?'':'none';$('clearBtn').style.display=pl?'':'none';
+var acc=$('placeAcc');
+if(acc){acc.style.display=pl?'':'none';
+if(pl&&lastAccPhase!=='place')acc.classList.add('open');
+var head=$('placeAccHead');
+var needFleet=pl&&G.qi<G.queue.length;
+if(head){head.classList.toggle('pulse',needFleet);head.setAttribute('aria-expanded',acc.classList.contains('open')?'true':'false')}
+var dis=!!(G.online&&NET.room&&(!NET.room.guest||NET.room[NET.role+'Ready']));
+['rotBtn','autoBtn','clearBtn'].forEach(function(id){var bb=$(id);if(bb)bb.disabled=dis});
+}
+lastAccPhase=G.phase;
 clearPulse();
 if(G.online){var d=NET.room;
 if(!d||d.state!='placing'){b.style.display='none';return}
 b.style.display='';
 if(!d.guest){b.disabled=true;b.textContent='⏳ Ждём соперника…';var inv=$('inviteBtn');if(inv&&inv.style.display!=='none')inv.classList.add('pulse');var q=$('qrBtn');if(q&&q.style.display!=='none')q.classList.add('pulse');}
-else if(G.qi<G.queue.length){b.disabled=true;b.textContent='🚢 Расставь флот';$('autoBtn').classList.add('pulse');}
+else if(G.qi<G.queue.length){b.disabled=true;b.textContent='🚢 Расставь флот';$('autoBtn').classList.add('pulse');var hd=$('placeAccHead');if(hd)hd.classList.add('pulse');}
 else if(d[NET.role+'Ready']){b.disabled=true;b.textContent='⏳ Ожидание соперника';}
 else{b.disabled=false;b.textContent='⚔️ В бой!';b.classList.add('pulse');}
 }else{b.style.display='';b.textContent='⚔️ В бой!';
 if(pl&&G.qi>=G.queue.length){b.disabled=false;b.classList.add('pulse')}
-else{b.disabled=!pl;b.classList.remove('pulse');if(pl)$('autoBtn').classList.add('pulse');}}
+else{b.disabled=!pl;b.classList.remove('pulse');if(pl){$('autoBtn').classList.add('pulse');var hd2=$('placeAccHead');if(hd2)hd2.classList.add('pulse');}}}
 updateFold()}
 function renderLegend(){var el=$('enLegend');if(!el||!G)return;el.innerHTML='';
 var src=G.online?G.oppView.ships:G.en.ships;
@@ -725,6 +765,7 @@ $('enField').addEventListener('pointerleave',function(){$('enHover').style.displ
 $('barHead').onclick=function(){$('mainBar').classList.toggle('expanded');updateFold();Platform.haptic('light')};
 $('foldBtn2').onclick=function(e){e.stopPropagation();$('mainBar').classList.toggle('expanded');updateFold();Platform.haptic('light')};
 $('fitBtn2').onclick=function(e){e.stopPropagation();toggleFit()};
+$('placeAccHead').onclick=function(){var a=$('placeAcc');a.classList.toggle('open');this.setAttribute('aria-expanded',a.classList.contains('open')?'true':'false');Platform.haptic('light')};
 document.addEventListener('pointerdown',function(e){if(!BODY.classList.contains('land'))return;var bar=$('mainBar');if(!bar.classList.contains('expanded'))return;var t=e.target;if(bar.contains(t)||t.closest('#foldBtn2')||t.closest('#fitBtn2'))return;bar.classList.remove('expanded');updateFold()},{passive:true});
 $('rotBtn').onclick=function(){if(G&&G.phase=='place'){G.hor=!G.hor;clearPreview();sPlace();setStatus('Ориентация: '+(G.hor?'горизонтально':'вертикально'))}};
 $('autoBtn').onclick=function(){aud();autoPlace()};
@@ -741,7 +782,7 @@ $('copyBtn').onclick=function(){aud();copyCode()};
 $('appBtn').onclick=function(){openInApp()};
 $('shareLinkBtn').onclick=function(){aud();shareGameLink()};
 $('menuBtn').onclick=function(){aud();if(G&&G.online){askExit('Покинуть комнату и вернуться в меню игры?',function(){netLeave()})}else if(G&&G.phase=='battle'&&!G.over){askExit('Прервать партию и вернуться в меню игры?',function(){newGame();showMode('menu')})}else{newGame();showMode('menu')}};
-$('modeAI').onclick=function(){aud();netMsgClear();if(G&&G.online)NET.reset();newGame();hideMode()};
+$('modeAI').onclick=function(){aud();netMsgClear();if(G&&G.online)NET.reset();newGame();hideMode();setStatus('Флот готов — жми «⚔️ В бой!»')};
 $('modeCreate').onclick=function(){aud();netMsgClear();netCreate()};
 $('modeJoin').onclick=function(){aud();netMsgClear();showMode('join');$('joinInput').focus()};
 $('modeShare').onclick=function(){aud();shareGameLink()};
@@ -763,7 +804,6 @@ $('stReset').onclick=function(){ST={games:0,wins:0,streak:0,bestStreak:0};saveST
 $('rulesClose').onclick=function(){$('rulesOverlay').classList.remove('show')};
 $('hubBtn').onclick=function(){goToHub()};
 $('closeFieldView').onclick=function(){closeFieldView()};
-/* v4.36: пересчёт только при реальной смене ширины/ориентации — панели браузера не влияют */
 var lastVW=0,lastVH=0;
 function onVP(){var v=viewport();if(v.w===lastVW&&v.h===lastVH)return;lastVW=v.w;lastVH=v.h;applyOrient()}
 window.addEventListener('resize',onVP);
