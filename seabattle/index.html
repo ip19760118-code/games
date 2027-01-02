@@ -2,7 +2,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../icon-32.png">
 <script>window.addEventListener('error',function(e){var m=(e&&e.message)||'';if(/Script error/i.test(m))return;var s=document.getElementById('statusEl');if(s){s.textContent='⚠️ '+m;s.style.color='#ff8f8f';setTimeout(function(){var q=document.getElementById('statusEl');if(q)q.style.color=''},4000)}});window.addEventListener('unhandledrejection',function(e){try{e.preventDefault()}catch(err){}});</script>
 <script src="../js/platform.js"></script>
-<script src="../js/snd.js"></script>
+<script>if(/^https?:$/.test(location.protocol)){var __snd=document.createElement('script');__snd.src='../js/snd.js';document.head.appendChild(__snd)}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZD8QE6XKTR"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZD8QE6XKTR',{page_title:document.title,page_path:'/games/seabattle/',page_location:'https://ip19760118-code.github.io/games/seabattle/',transport_type:'beacon',send_page_view:true,debug_mode:(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})()});</script>
 <script>/*ga-patch1*/(function(){var g=window.gtag;if(typeof g!=="function")return;var D=(function(){try{return new URL(location.href).searchParams.get('ga_debug')==='1'}catch(e){return false}})();window.gtag=function(){var a=[].slice.call(arguments);if(a[0]==="event"){var p=a[2]=a[2]||{};if(!p.transport_type)p.transport_type="beacon";if(D)p.debug_mode=true}return g.apply(window,a)}})();</script>
@@ -258,7 +258,7 @@ body{padding:2px;padding-top:calc(2px + env(safe-area-inset-top));padding-bottom
 </div></div>
 </div></div>
 <div class="status" id="statusEl">Выбери режим игры</div>
-<div class="ver" id="verTag">v4.40</div>
+<div class="ver" id="verTag">v4.41</div>
 </div>
 <div class="fieldViewBar" id="fieldViewBar"><span class="title">👁 Просмотр поля противника</span><button class="btn" id="closeFieldView">Закрыть</button></div>
 <div class="overlay" id="modeOverlay"><div class="cardbox"><h2>🚢 Морской бой</h2><div class="sub">Выбери режим игры</div>
@@ -284,7 +284,7 @@ body{padding:2px;padding-top:calc(2px + env(safe-area-inset-top));padding-bottom
 <div class="stat-row"><span>% побед</span><b id="stPct">0%</b></div>
 <div class="stat-row"><span>Серия / рекорд</span><b id="stStreak">0 / 0</b></div>
 <div class="btns"><button class="btn" id="stReset">Сброс</button><button class="btn primary" id="setClose">Готово</button></div>
-<div class="note">Флот расставляется автоматически, шторка «🚢 Расстановка кораблей» закрыта. Хотите вручную — откройте её, нажмите «🧹 Сброс»: первый тап ставит контур места установки (без картинки корабля), перетащите контур пальцем или мышью — он тянется за вами, «⟲ Повернуть» поворачивает его на месте. Короткий повторный тап по контуру закрепляет корабль — только тогда появляется картинка — и очередь переходит к следующему. После установки всех кораблей в авто или ручном режиме двойной короткий тап по любому кораблю активирует его перемещение. В онлайне расстановка доступна и пока соперник не подключился; «⚔️ В бой!» фиксирует флот. Реванш: оба жмут «🔄 Реванш». Имя игрока берётся из настроек приложения (⚙️ в меню игр).</div></div></div>
+<div class="note">Флот расставляется автоматически, шторка «🚢 Расстановка кораблей» закрыта. Хотите вручную — откройте её, нажмите «🧹 Сброс»: первый тап ставит контур места установки (без картинки корабля), перетащите контур пальцем или мышью — он тянется за вами, «⟲ Повернуть» поворачивает его на месте. Короткий повторный тап по контуру закрепляет корабль — только тогда появляется картинка — и очередь переходит к следующему. После установки всех кораблей в авто или ручном режиме двойной короткий тап по любому кораблю активирует его перемещение. В онлайне расстановка доступна и пока соперник не подключился; «⚔️ В бой!» фиксирует флот. Звук: в браузере — mp3 через snd.js, в приложении и офлайн — синтез WebAudio и системный голос. Реванш: оба жмут «🔄 Реванш». Имя игрока берётся из настроек приложения (⚙️ в меню игр).</div></div></div>
 <div class="overlay" id="endOverlay"><div class="cardbox"><h2 id="endTitle"></h2><div class="note" id="endSub" style="text-align:center"></div><div class="btns" id="endBtns"></div></div></div>
 <div class="overlay" id="rulesOverlay"><div class="cardbox"><h2>📖 Правила</h2>
 <div class="note">• Поле 10×10, цифры 1–10 сверху, буквы А–К слева.<br>• Флот 1×4,2×3,3×2,4×1; не касаются углами.<br>• Флот расставлен автоматически, шторка «🚢 Расстановка кораблей» закрыта. Ручная расстановка: откройте шторку → «🧹 Сброс» → первый тап ставит <b>контур места установки</b> (зелёные клетки — можно, красные — занято), картинка корабля пока не показывается. Перетащите контур — он тянется за пальцем/мышью и привязывается к клеткам при отпускании; тап по другой клетке переносит контур туда; «⟲ Повернуть» поворачивает контур на месте. <b>Короткий повторный тап по контуру закрепляет корабль</b> — появляется картинка, очередь переходит к следующему. «🎲 Авто» — новая случайная расстановка.<br>• Онлайн: создай комнату → 📨 Пригласить или 📱 QR. Свой флот можно расставлять сразу, не дожидаясь соперника; кнопки расстановки блокируются только после «⚔️ В бой!» (флот зафиксирован). Оба готовы — бой начинается. Вход по коду и QR идёт сразу в комнату с кольцом ожидания; вопрос «приложение или браузер» задаёт только система. Перейти в приложение — кнопка «📱 В приложении» в шторке.<br>• Связь: полоски в шторке показывают качество соединения и задержку; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место.<br>• Попадание = доп. ход; промах = всплеск; убитый = метки по всем клеткам.<br>• После игры: 🔄 Реванш; 👁 Посмотреть поле; 📤 Отправить результат.<br>• «В меню игр» и «🏠 В меню игры» — в шторке. Подсказка закреплена внизу и видна всегда.<br>• На телефоне горизонтально (браузер и Android-приложение): шапка в одну строку, ⛶ вписывает поля в высоту экрана, флот противника — столбиком справа (равные промежутки, однопалубный не поворачивается), ↔ возвращает во всю ширину. В портрете «Вписать в экран» подгоняет оба поля под видимую область; размер полей не «прыгает» при прокрутке.<br>После установки всех кораблей в авто или ручном режиме Вы можете активировать перемещение любого, двойным коротким тапом.</div>
@@ -292,7 +292,7 @@ body{padding:2px;padding-top:calc(2px + env(safe-area-inset-top));padding-bottom
 <div id="waitVeil"><div class="big"></div><div class="wt" id="waitTitle">Подключение…</div><div class="ws" id="waitSub"></div><button class="btn danger" id="waitCancel">✕ Отмена</button></div>
 <script>
 var FB={apiKey:"AIzaSyAE_64LRvG7ac6Y3fvqXDV5bzHUOD4Liz4",authDomain:"tg-games-69c06.firebaseapp.com",databaseURL:"https://tg-games-69c06-default-rtdb.firebaseio.com",projectId:"tg-games-69c06",storageBucket:"tg-games-69c06.firebasestorage.app",messagingSenderId:"797878618357",appId:"1:797878618357:web:7a1b91ff76fe4ea85c9dbc"};
-var VER='4.40',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
+var VER='4.41',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
 var fieldViewMode=false,qrLibLoading=null,exitAction=null,MYNAME='';
 var HEARTBEAT_INTERVAL=5000,HEARTBEAT_TTL=15000,heartbeatTimer=null;
 var myRound=0,lastLayMode='';
@@ -682,7 +682,7 @@ NET.room=d;NET.conn=true;G.online=true;refreshBar();
 var oppOn=isPresenceFresh(d.presence&&d.presence[otherRole()]);
 if(d.state=='placing'){G.phase='place';
 if(d.hostReady&&d.guestReady&&NET.role=='host'){NET.patch({state:'battle',turn:'host'})}
-setStatus(NET.role=='host'&&!d.guest?('Ждём соперника · код '+NET.code+' · 📨 или 📱 QR'):((d.hostReady&&d.guestReady)?'Оба готовы — старт!':(moving?'Закрепи переносимый корабль':(G.qi<G.queue.length?'Расставь флот (или 🎲 Авто) и жми «⚔️ В бой!»':'Жми «⚔️ В бой!»')))}
+setStatus(NET.role=='host'&&!d.guest?('Ждём соперника · код '+NET.code+' · 📨 или 📱 QR'):((d.hostReady&&d.guestReady)?'Оба готовы — старт!':(moving?'Закрепи переносимый корабль':(G.qi<G.queue.length?'Расставь флот (или 🎲 Авто) и жми «⚔️ В бой!»':'Жми «⚔️ В бой!»'))))}
 else if(d.state=='battle'){if(G.phase!='battle'){G.phase='battle';moving=null;startT();V('v_battle','В бой!');
 $('mainBar').classList.remove('expanded');updateFold();}
 setStatus(ourTurn()?'ТВОЙ ХОД — стреляй по полю соперника':'Ход соперника…'+(oppOn?'':' · ⚠️ соперник офлайн'))}
@@ -764,7 +764,7 @@ function placeLocked(){return !!(G&&G.online&&NET.room&&(NET.room.state!='placin
 function curLen(){return moving?moving.len:(G.queue[G.qi]||0)}
 function allPlaced(){return !!G&&G.phase=='place'&&G.qi>=G.queue.length&&!moving}
 function shipKey(s){return s.r+','+s.c+','+s.len+','+(s.hor?1:0)}
-/* v4.40: двойной короткий тап по готовому кораблю — поднять в контур переноса */
+/* двойной короткий тап по готовому кораблю — поднять в контур переноса */
 function tryMoveShip(r,c){if(!allPlaced()||placeLocked())return false;var idx=-1;
 for(var i=0;i<G.my.ships.length;i++){if(cells(G.my.ships[i]).indexOf(r*10+c)>=0){idx=i;break}}
 if(idx<0)return false;
@@ -795,7 +795,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function giveUp(){if(!G||G.over)return;if(G.online&&NET.room){NET.patch({state:'over',winner:otherRole()});end(false)}else end(false)}
 function bind(){
 /* pointer-логика расстановки: контур тянется за пальцем/мышью; короткий тап закрепляет;
-   v4.40: двойной короткий тап по готовому кораблю (после полной расстановки) — перенос */
+   двойной короткий тап по готовому кораблю (после полной расстановки) — перенос */
 $('myField').addEventListener('pointerdown',function(e){
 if(!G||G.phase!='place'||placeLocked())return;
 if(!moving&&G.qi>=G.queue.length){var p0=cellFrom($('myField'),e);if(!p0)return;
