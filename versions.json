@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T12:27:38.479Z",
+ "generatedAt": "2027-01-02T12:41:03.852Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.73",
@@ -106,7 +106,7 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "76daa75b3c1cbd6d9f399c4f6ad9fcd3bc4a2087cf4b4abd26bc9eeffb0b04de",
+    "sha256": "aa5dbb8a6d8e87cc2d1a823ab6e92547eeebed4ec8ffe069474bdea61cb52cc6",
     "size": 1787
    }
   ]
@@ -182,7 +182,7 @@
    ]
   },
   "durak": {
-   "version": "3.43",
+   "version": "3.44",
    "online": true,
    "addedAt": "2026-10-01",
    "files": [
@@ -213,8 +213,8 @@
     },
     {
      "path": "durak/index.html",
-     "sha256": "dc4121bf162ce633940a1bf6b92416222175f05ce161d3167f2aa487bf579688",
-     "size": 120319
+     "sha256": "8780fd1733c18eee51034db1b8345b34fc381f66a16e28661f14b66f14ddef5f",
+     "size": 122680
     }
    ]
   },
