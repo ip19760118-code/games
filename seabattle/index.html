@@ -22,16 +22,37 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 .hbtn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--text);border-radius:24px;padding:5px 10px;font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap}
 .bar{background:rgba(0,0,0,.25);border-radius:12px;margin-bottom:6px;overflow:hidden}
 .bar-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;font-size:13px;font-weight:700;color:var(--accent);min-height:42px}
+.bar-head .hr{display:flex;align-items:center;gap:8px;flex:none}
 .fold{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;background:rgba(124,255,196,.14);border:1px solid rgba(124,255,196,.45);color:var(--accent);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.3px;transition:transform .1s}
 .bar-head:active .fold{transform:scale(.94)}
 .bar-body{padding:2px 10px 10px;display:none;flex-wrap:wrap;gap:6px;justify-content:center}
 .bar.expanded .bar-body{display:flex}
 .statsline{width:100%;text-align:center;font-size:11px;color:var(--text);opacity:.85;margin-bottom:4px}
-.players{width:100%;text-align:left;font-size:12px;line-height:1.7;color:var(--text)}
+.players{width:100%;text-align:left;font-size:12px;line-height:1.9;color:var(--text)}
 .pill{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #ffd166;border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .pill i{width:8px;height:8px;border-radius:50%;background:#ffd166}
 .pill b{font-size:11px;color:#ffd166}
 .pill.g2{border-color:#7cffc4}.pill.g2 i{background:#7cffc4}.pill.g2 b{color:#7cffc4}
+.sig{display:inline-flex;align-items:flex-end;gap:2px;height:14px;flex:none;vertical-align:-2px}
+.sig i{width:3.5px;border-radius:1px;background:rgba(238,242,246,.16)}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:7px}.sig i:nth-child(3){height:10px}.sig i:nth-child(4){height:14px}
+.sig.q4 i.on{background:var(--accent);box-shadow:0 0 4px rgba(124,255,196,.55)}
+.sig.q3 i.on{background:#33d6ff;box-shadow:0 0 4px rgba(51,214,255,.5)}
+.sig.q2 i.on{background:#ffd166;box-shadow:0 0 4px rgba(255,209,102,.5)}
+.sig.q1 i.on{background:#ff8f8f;box-shadow:0 0 4px rgba(255,143,143,.5)}
+.sig.q0 i{background:rgba(255,143,143,.28)}
+.sig.mini{height:11px;gap:1.5px}.sig.mini i{width:3px}
+.sig.mini i:nth-child(1){height:3px}.sig.mini i:nth-child(2){height:6px}.sig.mini i:nth-child(3){height:8px}.sig.mini i:nth-child(4){height:11px}
+.connRow{display:none;align-items:center;gap:9px;width:100%;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--text)}
+.connRow.on{display:flex}
+.connRow b{color:var(--accent)}
+.connRow .ms{margin-left:auto;font-family:monospace;font-size:11px;font-weight:700;opacity:.75}
+.connRow.q4{border-color:rgba(124,255,196,.45)}
+.connRow.q3{border-color:rgba(51,214,255,.4)}.connRow.q3 b{color:#33d6ff}
+.connRow.q2{border-color:rgba(255,209,102,.45)}.connRow.q2 b{color:#ffd166}
+.connRow.q1,.connRow.q0{border-color:rgba(255,143,143,.5)}.connRow.q1 b,.connRow.q0 b{color:#ff8f8f}
+.warnRow{display:none;align-items:center;gap:8px;width:100%;background:rgba(193,18,31,.18);border:1px solid rgba(255,143,143,.5);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600;color:#ffb9b9}
+.warnRow.on{display:flex}
 .sheet{position:relative;border-radius:6px;padding:10px;background-color:#fbfaf6;background-image:linear-gradient(rgba(110,150,215,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(110,150,215,.16) 1px,transparent 1px);background-size:var(--cell) var(--cell);box-shadow:0 4px 16px rgba(0,0,0,.35);overflow:hidden}
 .boards{display:flex;gap:var(--cell) calc(var(--cell)*.5);justify-content:center;flex-wrap:wrap}
 .bwrap{display:flex;flex-direction:column;align-items:center}
@@ -82,7 +103,10 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 .ver{text-align:center;font-size:9px;opacity:.4;margin-top:5px;font-family:monospace;letter-spacing:1px}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);z-index:100;display:none;align-items:center;justify-content:center;padding:12px}
 .overlay.show{display:flex}
-.cardbox{background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;max-width:400px;width:100%;text-align:center;max-height:85vh;overflow-y:auto;color:var(--text)}
+.cardbox{background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;max-width:400px;width:100%;text-align:center;max-height:85vh;overflow-y:auto;color:var(--text);scrollbar-width:thin;scrollbar-color:var(--accent) rgba(0,0,0,.35)}
+.cardbox::-webkit-scrollbar{width:9px}
+.cardbox::-webkit-scrollbar-track{background:rgba(0,0,0,.35);border-radius:9px}
+.cardbox::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7cffc4,#33d6ff);border-radius:9px;border:2px solid rgba(0,0,0,.3)}
 .cardbox h2{font-size:20px;margin-bottom:5px}
 .cardbox .sub{font-size:12px;opacity:.7;margin-bottom:10px}
 .mgrid{display:flex;flex-direction:column;gap:8px}
@@ -101,6 +125,9 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 .stat-row{display:flex;justify-content:space-between;padding:4px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
 .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .note{font-size:11px;opacity:.7;line-height:1.4;margin-top:6px;text-align:left}
+.netmsg{display:none;margin-top:10px;font-size:12px;line-height:1.45;border-radius:12px;padding:9px 12px;text-align:left;word-break:break-word}
+.netmsg.on{display:block}
+.netmsg.err{color:#ffb9b9;background:rgba(193,18,31,.18);border:1px solid rgba(255,143,143,.5)}
 .qrbox{display:flex;justify-content:center;margin:10px 0}
 .qrbox img{width:min(70vw,250px);height:auto;image-rendering:pixelated;background:#fff;padding:8px;border-radius:12px}
 .qrcode-text{font-family:monospace;font-size:18px;letter-spacing:3px;color:var(--accent);margin:6px 0}
@@ -109,17 +136,26 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 .fieldViewBar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:200;background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none;align-items:center;gap:12px}
 .fieldViewBar.show{display:flex}
 .fieldViewBar .title{font-size:13px;font-weight:700;color:var(--accent)}
+#waitVeil{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(6,9,12,.9);backdrop-filter:blur(6px);padding:24px;text-align:center;color:var(--text)}
+#waitVeil.on{display:flex}
+#waitVeil .big{width:58px;height:58px;border:4px solid rgba(124,255,196,.2);border-top-color:var(--accent);border-radius:50%;animation:wsp .8s linear infinite}
+@keyframes wsp{to{transform:rotate(360deg)}}
+#waitVeil .wt{font-size:clamp(17px,4vw,23px);font-weight:800;color:var(--accent)}
+#waitVeil .ws{font-size:12.5px;opacity:.8;max-width:340px;line-height:1.5}
 @media (max-width:600px){.boards{flex-direction:column}.title{font-size:14px}.btn{font-size:11px;padding:6px 11px}.btn.icon{padding:6px 9px}.lab{font-size:calc(var(--cell)*.34)}}
+@media (prefers-reduced-motion:reduce){#waitVeil .big{animation-duration:1.4s}}
 </style></head><body>
 <div class="wrap" id="wrap">
 <div class="header"><button class="hbtn" id="hubBtn">← В меню игр</button><div class="title">🚢 МОРСКОЙ БОЙ</div><button class="hbtn" id="modeBtn">👥 Режим</button></div>
 <div class="bar expanded" id="mainBar">
-<div class="bar-head" id="barHead"><span id="barHeadTxt">🧰 Инструменты</span><span class="fold" id="barFold">▴ Свернуть</span></div>
+<div class="bar-head" id="barHead"><span id="barHeadTxt">🧰 Инструменты</span><span class="hr"><span id="connMini"></span><span class="fold" id="barFold">▴ Свернуть</span></span></div>
 <div class="bar-body">
+<div class="connRow" id="connLine"></div>
+<div class="warnRow" id="oppWarn">⚠️ Соперник не отвечает — ход может зависнуть</div>
 <div class="statsline" id="statsLine"></div>
 <div class="players" id="rbPlayers" style="display:none"></div>
 <div class="btns" id="barBtns">
-<button class="btn" id="rotBtn">⟲ Повернуть</button><button class="btn" id="autoBtn">🎲 Авто</button><button class="btn" id="clearBtn">🧹 Сброс</button><button class="btn primary" id="startBtn" disabled>⚔️ В бой!</button><button class="btn" id="fitBtn">🔲 Вписать в экран</button><button class="btn" id="newBtn">🔄 Новая</button><button class="btn danger" id="giveBtn">🏳️ Сдаться</button><button class="btn" id="setBtn">⚙️ Настройки</button><button class="btn" id="rulesBtn">📖 Описание</button><button class="btn primary" id="inviteBtn" style="display:none">📨 Пригласить</button><button class="btn" id="qrBtn" style="display:none">📱 QR</button><button class="btn" id="copyBtn" style="display:none">📋 Код</button><button class="btn" id="menuBtn">🏠 В меню игры</button><button class="btn danger" id="leaveBtn" style="display:none">🚪 Выйти</button><button class="btn icon" id="shareLinkBtn" aria-label="Скинуть ссылку на игру" title="Скинуть ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button>
+<button class="btn" id="rotBtn">⟲ Повернуть</button><button class="btn" id="autoBtn">🎲 Авто</button><button class="btn" id="clearBtn">🧹 Сброс</button><button class="btn primary" id="startBtn" disabled>⚔️ В бой!</button><button class="btn" id="fitBtn">🔲 Вписать в экран</button><button class="btn" id="newBtn">🔄 Новая</button><button class="btn danger" id="giveBtn">🏳️ Сдаться</button><button class="btn" id="setBtn">⚙️ Настройки</button><button class="btn" id="rulesBtn">📖 Описание</button><button class="btn primary" id="inviteBtn" style="display:none">📨 Пригласить</button><button class="btn" id="qrBtn" style="display:none">📱 QR</button><button class="btn" id="copyBtn" style="display:none">📋 Код</button><button class="btn" id="appBtn" style="display:none">📱 В приложении</button><button class="btn" id="menuBtn">🏠 В меню игры</button><button class="btn danger" id="leaveBtn" style="display:none">🚪 Выйти</button><button class="btn icon" id="shareLinkBtn" aria-label="Скинуть ссылку на игру" title="Скинуть ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button>
 </div>
 </div>
 </div>
@@ -135,7 +171,7 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 </div></div>
 </div></div>
 <div class="status" id="statusEl">Выбери режим игры</div>
-<div class="ver" id="verTag">v4.31</div>
+<div class="ver" id="verTag">v4.33</div>
 </div>
 <div class="fieldViewBar" id="fieldViewBar"><span class="title">👁 Просмотр поля противника</span><button class="btn" id="closeFieldView">Закрыть</button></div>
 <div class="overlay" id="modeOverlay"><div class="cardbox"><h2>🚢 Морской бой</h2><div class="sub">Выбери режим игры</div>
@@ -145,10 +181,11 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 <button class="mcard" id="modeJoin"><span class="ic">🎯</span><span><b>Зайти по коду</b><small>Уже есть код комнаты</small></span></button>
 </div>
 <div id="joinBox" style="display:none"><div class="jrow"><input id="joinInput" maxlength="6" placeholder="КОД"/><button class="btn primary" id="joinGo">Войти</button></div></div>
-<div class="btns"><button class="btn" id="modeShare">📤 Скинуть ссылку на игру</button><button class="btn" id="modeCancel">Отмена</button></div>
+<div class="netmsg" id="netMsg"></div>
+<div class="btns" id="netRetryRow" style="display:none"><button class="btn primary" id="netRetry">↻ Повторить</button></div>
+<div class="btns"><button class="btn" id="modeShare">📤 Скинуть ссылку на игру</button><button class="btn" id="modeHubBtn">← В меню игр</button></div>
 </div></div>
-<div class="overlay" id="qrOverlay"><div class="cardbox"><h2>📱 QR-код комнаты</h2><div class="sub">Соперник наводит камеру — открывается игра и вход в комнату.</div><div class="qrbox" id="qrBox"></div><div class="qrcode-text" id="qrCodeText"></div><div class="btns"><button class="btn" id="qrCopy">📋 Скопировать код</button><button class="btn primary" id="qrClose">Закрыть</button></div></div></div>
-<div class="overlay" id="joinChoiceOverlay"><div class="cardbox"><h2>🎮 Как играть?</h2><div class="sub">Комната <span id="jcCode" style="color:var(--accent);font-family:monospace"></span>. Выбери, где открыть партию.</div><div class="btns"><button class="btn primary" id="jcApp">📱 В приложении</button><button class="btn" id="jcBrowser">🌐 В браузере</button></div></div></div>
+<div class="overlay" id="qrOverlay"><div class="cardbox"><h2>📱 QR-код комнаты</h2><div class="sub">Соперник наводит камеру — откроется игра и вход в комнату. Выбор «приложение или браузер» покажет система — страница второй раз не спрашивает.</div><div class="qrbox" id="qrBox"></div><div class="qrcode-text" id="qrCodeText"></div><div class="btns"><button class="btn" id="qrCopy">📋 Скопировать код</button><button class="btn primary" id="qrClose">Закрыть</button></div></div></div>
 <div class="overlay" id="exitOverlay"><div class="cardbox"><h2>🚪 Выход</h2><div class="note" id="exitSub" style="text-align:center"></div><div class="btns"><button class="btn" id="exitNo">Отмена</button><button class="btn primary" id="exitYes">Подтвердить</button></div></div></div>
 <div class="overlay" id="setOverlay"><div class="cardbox"><h2>⚙️ Настройки</h2>
 <div class="selrow">Сложность ИИ<select id="diffSel"><option value="easy">Новичок · наугад</option><option value="medium">Средний · добивает</option><option value="hard">Сложный · по линиям</option></select></div>
@@ -163,22 +200,31 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 <div class="note">Флот расставляется автоматически. Можно переиграть расстановку кнопкой «🎲 Авто» или вручную. Реванш: оба жмут «🔄 Реванш» — поле очищается, новая партия в той же комнате. Имя игрока берётся из настроек приложения (⚙️ в меню игр).</div></div></div>
 <div class="overlay" id="endOverlay"><div class="cardbox"><h2 id="endTitle"></h2><div class="note" id="endSub" style="text-align:center"></div><div class="btns" id="endBtns"></div></div></div>
 <div class="overlay" id="rulesOverlay"><div class="cardbox"><h2>📖 Правила</h2>
-<div class="note">• Поле 10×10, цифры 1–10 сверху, буквы А–К слева.<br>• Флот 1×4,2×3,3×2,4×1; не касаются углами.<br>• Флот расставляется автоматически; переиграть — 🎲 Авто или вручную.<br>• Онлайн: создай комнату → 📨 Пригласить или 📱 QR → оба жмут «⚔️ В бой!».<br>• Попадание = доп. ход; промах = всплеск; убитый = метки по всем клеткам.<br>• После игры: 🔄 Реванш — новая партия с тем же соперником; 👁 Посмотреть поле; 📤 Отправить результат.<br>• 🏠 В меню игры — вернуться к выбору режима; ← В меню игр — в хаб.</div>
+<div class="note">• Поле 10×10, цифры 1–10 сверху, буквы А–К слева.<br>• Флот 1×4,2×3,3×2,4×1; не касаются углами.<br>• Флот расставляется автоматически; переиграть — 🎲 Авто или вручную.<br>• Онлайн: создай комнату → 📨 Пригласить или 📱 QR → оба жмут «⚔️ В бой!». Вход по коду и QR идёт сразу в комнату с крутящимся кольцом ожидания; вопрос «приложение или браузер» задаёт только система при открытии ссылки. Перейти в приложение можно кнопкой «📱 В приложении» в шторке.<br>• Связь: полоски в шторке показывают качество соединения и задержку в миллисекундах; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место — второй записи не появляется.<br>• Попадание = доп. ход; промах = всплеск; убитый = метки по всем клеткам.<br>• После игры: 🔄 Реванш — новая партия с тем же соперником; 👁 Посмотреть поле; 📤 Отправить результат.<br>• 🏠 В меню игры — вернуться к выбору режима; ← В меню игр — в хаб.</div>
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
+<div id="waitVeil"><div class="big"></div><div class="wt" id="waitTitle">Подключение…</div><div class="ws" id="waitSub"></div><button class="btn danger" id="waitCancel">✕ Отмена</button></div>
 <script>
 var FB={apiKey:"AIzaSyAE_64LRvG7ac6Y3fvqXDV5bzHUOD4Liz4",authDomain:"tg-games-69c06.firebaseapp.com",databaseURL:"https://tg-games-69c06-default-rtdb.firebaseio.com",projectId:"tg-games-69c06",storageBucket:"tg-games-69c06.firebasestorage.app",messagingSenderId:"797878618357",appId:"1:797878618357:web:7a1b91ff76fe4ea85c9dbc"};
-var VER='4.32',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
-var fieldViewMode=false,qrLibLoading=null,pendingJoinCode=null,exitAction=null,MYNAME='';
+var VER='4.33',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
+var fieldViewMode=false,qrLibLoading=null,exitAction=null,MYNAME='';
 var HEARTBEAT_INTERVAL=5000,HEARTBEAT_TTL=15000,heartbeatTimer=null;
 var myRound=0;
-
+var netPing=0,netConnected=true,connUn=null,joinAbort=false,netRetryFn=null;
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function withTimeout(p,ms){return new Promise(function(res,rej){var done=false;var t=setTimeout(function(){if(!done){done=true;rej(new Error('timeout'))}},ms);Promise.resolve(p).then(function(v){if(!done){done=true;clearTimeout(t);res(v)}},function(e){if(!done){done=true;clearTimeout(t);rej(e)}})})}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var DEV_ID=(function(){var v=lsGet('sb_did','');if(!v||v.length<8){v='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);lsSet('sb_did',v)}return v})();
+function inAppShell(){try{if(Platform&&(Platform.name==='pc'||Platform.name==='android'))return true}catch(e){}return !!window.AppBridge}
 function backHandler(){
-  if(fieldViewMode){closeFieldView();return;}
-  var a=['qrOverlay','joinChoiceOverlay','exitOverlay','setOverlay','rulesOverlay','endOverlay','modeOverlay'];
-  for(var i=0;i<a.length;i++){var e=$(a[i]);if(e&&e.classList.contains('show')){e.classList.remove('show');return;}}
-  if(NET.conn){askExit('Покинуть комнату? Соперник увидит, что ты вышел.',function(){netLeave()});return;}
-  if(G&&G.phase=='battle'&&!G.over){askExit('Прервать партию и вернуться в меню игры?',function(){newGame();showMode('menu')});return;}
-  goToHub();
+if($('waitVeil').classList.contains('on')){cancelJoin();return;}
+if(fieldViewMode){closeFieldView();return;}
+var a=['qrOverlay','exitOverlay','setOverlay','rulesOverlay','endOverlay'];
+for(var i=0;i<a.length;i++){var e=$(a[i]);if(e&&e.classList.contains('show')){e.classList.remove('show');return;}}
+if($('modeOverlay').classList.contains('show')){goToHub();return;}
+if(NET.conn){askExit('Покинуть комнату? Соперник увидит, что ты вышел.',function(){netLeave()});return;}
+if(G&&G.phase=='battle'&&!G.over){askExit('Прервать партию и вернуться в меню игры?',function(){newGame();showMode('menu')});return;}
+goToHub();
 }
 Platform.init({bg:'#101418',back:backHandler});
 function goToHub(){Platform.haptic('light');clearPreview();if(G&&G.online)NET.reset();Platform.goToHub();}
@@ -188,25 +234,22 @@ var G=null,AC=null,MASTER=null,toastT=null,set=null,ST=null,preview=null;
 var renderedShots={my:new Array(100).fill(0),en:new Array(100).fill(0)};
 var FNS={},NET={code:null,role:null,room:null,conn:false,lastPend:0,lastRes:0,L:[]};
 function $(i){return document.getElementById(i)}
-function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
-function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function saveSet(){lsSet('sb_set',JSON.stringify(set))}
 function saveST(){lsSet('sb_stats',JSON.stringify(ST))}
 function dName(){return set.diff=='easy'?'Новичок':set.diff=='hard'?'Сложный':'Средний'}
-/* v4.31: имя из настроек оболочки (Android — JSON-строка, PC — Promise) */
 async function resolveMyName(){
-  try{
-    if((Platform.name==='pc'||Platform.name==='android')&&window.AppBridge&&AppBridge.getProfile){
-      var p=AppBridge.getProfile();
-      if(p&&typeof p.then==='function')p=await p;
-      if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}
-      if(p&&p.name){MYNAME=String(p.name).slice(0,24);lsSet('sb_name',MYNAME);return MYNAME}
-    }
-  }catch(e){}
-  try{var u=Platform.user();if(u&&u.name&&u.name!=='Гость'){MYNAME=String(u.name).slice(0,24);lsSet('sb_name',MYNAME);return MYNAME}}catch(e){}
-  var n=lsGet('sb_name','');
-  if(!n){n='Игрок'+Math.floor(Math.random()*900+100);lsSet('sb_name',n)}
-  MYNAME=n;return n;
+try{
+if((Platform.name==='pc'||Platform.name==='android')&&window.AppBridge&&AppBridge.getProfile){
+var p=AppBridge.getProfile();
+if(p&&typeof p.then==='function')p=await p;
+if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}
+if(p&&p.name){MYNAME=String(p.name).slice(0,24);lsSet('sb_name',MYNAME);return MYNAME}
+}
+}catch(e){}
+try{var u=Platform.user();if(u&&u.name&&u.name!=='Гость'){MYNAME=String(u.name).slice(0,24);lsSet('sb_name',MYNAME);return MYNAME}}catch(e){}
+var n=lsGet('sb_name','');
+if(!n){n='Игрок'+Math.floor(Math.random()*900+100);lsSet('sb_name',n)}
+MYNAME=n;return n;
 }
 function aud(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.gain.value=set.vol;MASTER.connect(AC.destination)}catch(e){}}if(AC&&AC.resume)AC.resume();if(MASTER)MASTER.gain.value=set.vol}
 function tn(f0,f1,d,tp,v){if(!AC)return;var o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=tp;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(MASTER);o.start(n);o.stop(n+d)}
@@ -224,6 +267,15 @@ function say(t){if(!set.voice)return;try{if(!window.speechSynthesis)return;speec
 function toast(t){var e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('show');if(toastT)clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('show')},2500)}
 function setStatus(t){var e=$('statusEl');if(e){e.innerHTML=t;e.style.color=''}}
 function fmt(t){var m=t/60|0,s=t%60;return(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+/* ---------- кольцо ожидания и сетевые сообщения ---------- */
+function showWait(title,sub){$('waitTitle').textContent=title||'Подключение…';$('waitSub').textContent=sub||'';$('waitVeil').classList.add('on')}
+function hideWait(){$('waitVeil').classList.remove('on')}
+function cancelJoin(){joinAbort=true;hideWait();
+if(NET.code&&FNS.ref){try{if(NET.role==='guest')FNS.set(FNS.ref(FNS.db,'rooms/'+NET.code+'/guest'),null);else if(NET.role==='host')FNS.set(FNS.ref(FNS.db,'rooms/'+NET.code),null)}catch(e){}}
+if(NET.conn)NET.reset();
+NET.code=null;NET.role=null;myRound=0;if(G)G.online=false;refreshBar();showMode('menu')}
+function netMsgClear(){var e=$('netMsg');if(e){e.className='netmsg';e.innerHTML=''}var r=$('netRetryRow');if(r)r.style.display='none';netRetryFn=null}
+function netFail(msg,retry){hideWait();netRetryFn=retry||null;var e=$('netMsg');if(e){e.className='netmsg on err';e.innerHTML='⚠️ '+esc(msg)}var r=$('netRetryRow');if(r)r.style.display=netRetryFn?'flex':'none';toast(msg)}
 function eBoard(){return{ships:[],shots:new Array(100).fill(0)}}
 function cells(sh){var o=[];for(var k=0;k<sh.len;k++)o.push(sh.hor?sh.r*10+sh.c+k:(sh.r+k)*10+sh.c);return o}
 function shipAt(b,r,c){for(var i=0;i<b.ships.length;i++)if(cells(b.ships[i]).indexOf(r*10+c)>=0)return b.ships[i];return null}
@@ -231,12 +283,12 @@ function canPlace(b,r,c,l,h){for(var k=0;k<l;k++){var rr=h?r:r+k,cc=h?c+k:c;if(r
 function place(b,r,c,l,h){if(!canPlace(b,r,c,l,h))return false;b.ships.push({r:r,c:c,len:l,hor:h,hits:0,dead:false});return true}
 function rndFleet(b){b.ships=[];for(var i=0;i<FLEET.length;i++){var l=FLEET[i],ok=false,g=0;while(!ok&&g++<400)ok=place(b,Math.random()*10|0,Math.random()*10|0,l,Math.random()<.5)}}
 function layout(){var vw=innerWidth,vh=innerHeight;var wide=vw>=700;
- var perBoard=wide?(Math.min(vw,1000)-80)/2:(vw-52);
- var cellW=Math.floor((perBoard-30)/10);
- var stacked=wide?1:2;
- var cellH=FIT?Math.floor((vh-150)/(stacked*11.8)):999;
- CELL=Math.max(14,Math.min(FIT?34:40,Math.min(cellW,cellH)));
- document.documentElement.style.setProperty('--cell',CELL+'px')}
+var perBoard=wide?(Math.min(vw,1000)-80)/2:(vw-52);
+var cellW=Math.floor((perBoard-30)/10);
+var stacked=wide?1:2;
+var cellH=FIT?Math.floor((vh-150)/(stacked*11.8)):999;
+CELL=Math.max(14,Math.min(FIT?34:40,Math.min(cellW,cellH)));
+document.documentElement.style.setProperty('--cell',CELL+'px')}
 function alignPaper(){var sh=$('sheet'),f=$('myField');if(!sh||!f)return;var a=sh.getBoundingClientRect(),b=f.getBoundingClientRect();var x=(b.left+f.clientLeft-a.left)%CELL;var y=(b.top+f.clientTop-a.top)%CELL;sh.style.backgroundPosition=x+'px '+y+'px'}
 function rescale(){layout();resetRendered();renderAll();alignPaper()}
 function stopT(){if(G&&G.timer){clearInterval(G.timer);G.timer=null}}
@@ -244,65 +296,89 @@ function startT(){if(!G||G.timer)return;G.timer=setInterval(function(){G.time++;
 function buildLabels(){var sides=['my','en'];for(var s=0;s<2;s++){var p=sides[s];var t=$(p+'Top'),l=$(p+'Left');if(!t||!l)continue;t.innerHTML='';l.innerHTML='';for(var i=0;i<10;i++){var a=document.createElement('span');a.className='lab';a.textContent=i+1;t.appendChild(a);var cc=document.createElement('span');cc.className='lab';cc.textContent=LETTERS[i];l.appendChild(cc)}}}
 function updateStats(){if(!G)return;var acc=G.shotsFired?Math.round(G.hits/G.shotsFired*100):0;$('statsLine').textContent='⏱ '+fmt(G.time)+' · Выстрелы: '+G.shotsFired+' · Точность: '+acc+'% · '+(G.online?'онлайн':dName())}
 function isPresenceFresh(p){return !!(p&&p.at&&(Date.now()-p.at)<HEARTBEAT_TTL)}
-function startHeartbeat(){stopHeartbeat();if(!NET.conn||!NET.code||!NET.role)return;var beat=function(){try{var me=meInfo();var u={};u['presence/'+NET.role]={name:me.name,uid:me.id,at:Date.now()};NET.patch(u);}catch(e){console.warn('[SB] beat failed:',e)}};beat();heartbeatTimer=setInterval(beat,HEARTBEAT_INTERVAL);}
+/* ---------- индикатор качества связи ---------- */
+function rttLevel(ms){return ms<150?4:ms<350?3:ms<700?2:ms<1500?1:0}
+function connInfo(){if(!NET.conn)return null;if(!netConnected)return{lvl:0,txt:'нет связи',ms:0};
+if(!netPing)return{lvl:3,txt:'проверка…',ms:0};
+var lvl=rttLevel(netPing);return{lvl:lvl,txt:['обрыв','слабая','средняя','хорошая','отличная'][lvl],ms:Math.round(netPing)}}
+function barsHtml(lvl,mini){var h='<span class="sig'+(mini?' mini':'')+' q'+lvl+'" title="Качество связи">';for(var i=1;i<=4;i++)h+='<i class="'+(i<=lvl?'on':'')+'"></i>';return h+'</span>'}
+function playerLevel(role){var p=NET.room&&NET.room.presence&&NET.room.presence[role];
+if(!p||!p.at||Date.now()-p.at>=HEARTBEAT_TTL)return 0;return p.rtt>0?rttLevel(p.rtt):3}
+function connRowHtml(c){return barsHtml(c.lvl)+'<span>Связь: <b>'+c.txt+'</b></span><span class="ms">'+(c.ms?c.ms+' мс':'—')+'</span>'}
+function updateConnUI(){var c=connInfo(),mini=$('connMini');if(mini)mini.innerHTML=c?barsHtml(c.lvl,true):'';
+var row=$('connLine');if(row){if(c){row.className='connRow on q'+c.lvl;row.innerHTML=connRowHtml(c)}else{row.className='connRow';row.innerHTML=''}}
+var w=$('oppWarn');if(w){var d=NET.room,other=NET.role==='host'?'guest':'host';
+var stale=!!(NET.conn&&d&&d.guest&&!isPresenceFresh(d.presence&&d.presence[other]));
+w.classList.toggle('on',stale)}}
+function bindConn(){if(connUn||!FNS.ref)return;try{connUn=FNS.on(FNS.ref(FNS.db,'.info/connected'),function(s){netConnected=!!s.val();updateConnUI()})}catch(e){connUn=null}}
+function waitConnected(ms){bindConn();if(netConnected)return Promise.resolve(true);
+return new Promise(function(res){if(!FNS.ref)return res(false);var done=false,un=null,tm=0;
+function fin(v){if(done)return;done=true;clearTimeout(tm);try{if(un)un()}catch(e){}res(v)}
+try{un=FNS.on(FNS.ref(FNS.db,'.info/connected'),function(s){if(s.val()===true){netConnected=true;updateConnUI();fin(true)}})}catch(e){return res(false)}
+tm=setTimeout(function(){fin(false)},ms||8000)})}
+function startHeartbeat(){stopHeartbeat();if(!NET.conn||!NET.code||!NET.role)return;var beat=function(){if(!NET.conn||!NET.code||!NET.role)return;var t0=performance.now(),me=meInfo(),u={};u['presence/'+NET.role]={name:me.name,uid:me.id,did:DEV_ID,at:Date.now(),rtt:Math.round(netPing)||0};
+try{FNS.upd(NET.roomRef(),u).then(function(){var d=performance.now()-t0;netPing=netPing?netPing*.6+d*.4:d;netConnected=true;updateConnUI()}).catch(function(){netConnected=false;updateConnUI()})}catch(e){console.warn('[SB] beat failed:',e)}};beat();heartbeatTimer=setInterval(beat,HEARTBEAT_INTERVAL);}
 function stopHeartbeat(){if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null;}}
 function removePresence(){if(!NET.conn||!NET.code||!NET.role)return;try{var u={};u['presence/'+NET.role]=null;NET.patch(u);}catch(e){}}
-/* v4.31: авто-освобождение места при обрыве/закрытии вкладки */
 function setPresenceHooks(){
-  if(!NET.conn||!NET.code||!NET.role||!FNS.od)return;
-  try{FNS.od(FNS.ref(FNS.db,'rooms/'+NET.code+'/presence/'+NET.role)).remove()}catch(e){}
-  if(NET.role==='guest'){try{FNS.od(FNS.ref(FNS.db,'rooms/'+NET.code+'/guest')).remove()}catch(e){}}
+if(!NET.conn||!NET.code||!NET.role||!FNS.od)return;
+try{FNS.od(FNS.ref(FNS.db,'rooms/'+NET.code+'/presence/'+NET.role)).remove()}catch(e){}
+if(NET.role==='guest'){try{FNS.od(FNS.ref(FNS.db,'rooms/'+NET.code+'/guest')).remove()}catch(e){}}
 }
-function updateRoomBar(){var d=NET.room;if(!d)return 1;var hOn=isPresenceFresh(d.presence&&d.presence.host),gOn=isPresenceFresh(d.presence&&d.presence.guest);var onl=(hOn?1:0)+(gOn?1:0);var h='';if(d.host)h+='👤 '+((d.host&&d.host.name)||'Игрок 1')+' · хост '+(hOn?'🟢 онлайн':' офлайн')+'<br>';if(d.guest)h+='👤 '+((d.guest&&d.guest.name)||'Игрок 2')+' · гость '+(gOn?'🟢 онлайн':' офлайн')+'<br>';if(!d.guest)h+='<i>Ожидание соперника… отправь 📨 приглашение или покажи 📱 QR.</i>';$('rbPlayers').innerHTML=h;return onl}
+function updateRoomBar(){var d=NET.room;if(!d)return 1;var hOn=isPresenceFresh(d.presence&&d.presence.host),gOn=isPresenceFresh(d.presence&&d.presence.guest);var onl=(hOn?1:0)+(gOn?1:0);var h='';
+if(d.host)h+=barsHtml(playerLevel('host'),true)+' 👤 '+esc((d.host&&d.host.name)||'Игрок 1')+' · хост '+(hOn?'🟢 онлайн':'⚪ офлайн')+'<br>';
+if(d.guest)h+=barsHtml(playerLevel('guest'),true)+' 👤 '+esc((d.guest&&d.guest.name)||'Игрок 2')+' · гость '+(gOn?'🟢 онлайн':'⚪ офлайн')+'<br>';
+if(!d.guest)h+='<i>Ожидание соперника… отправь 📨 приглашение или покажи 📱 QR.</i>';$('rbPlayers').innerHTML=h;return onl}
 function updateFold(){var f=$('barFold');if(!f)return;f.textContent=$('mainBar').classList.contains('expanded')?'▴ Свернуть':'▾ Развернуть'}
 function refreshBar(){var on=G&&G.online;var ht=$('barHeadTxt');
- if(on){var onl=updateRoomBar();ht.innerHTML='👥 Комната <b>'+(NET.code||'------')+'</b><span class="pill'+(onl>=2?' g2':'')+'"><i></i><b>'+onl+'</b></span>';
-  $('rbPlayers').style.display='';
-  var full=!!(NET.room&&NET.room.guest);
-  $('inviteBtn').style.display=full?'none':'';
-  $('qrBtn').style.display=full?'none':'';
-  $('copyBtn').style.display=full?'none':'';
-  $('leaveBtn').style.display='';
- }else{ht.innerHTML='🧰 Инструменты';$('rbPlayers').style.display='none';$('inviteBtn').style.display='none';$('qrBtn').style.display='none';$('copyBtn').style.display='none';$('leaveBtn').style.display='none'}
- refreshStart();updateStats();updateFold()}
+if(on){var onl=updateRoomBar();ht.innerHTML='👥 Комната <b>'+(NET.code||'------')+'</b><span class="pill'+(onl>=2?' g2':'')+'"><i></i><b>'+onl+'</b></span>';
+$('rbPlayers').style.display='';
+var full=!!(NET.room&&NET.room.guest);
+$('inviteBtn').style.display=full?'none':'';
+$('qrBtn').style.display=full?'none':'';
+$('copyBtn').style.display=full?'none':'';
+$('appBtn').style.display=inAppShell()?'none':'';
+$('leaveBtn').style.display='';
+}else{ht.innerHTML='🧰 Инструменты';$('rbPlayers').style.display='none';$('inviteBtn').style.display='none';$('qrBtn').style.display='none';$('copyBtn').style.display='none';$('appBtn').style.display='none';$('leaveBtn').style.display='none'}
+refreshStart();updateStats();updateFold();updateConnUI()}
 function clearPulse(){['startBtn','inviteBtn','qrBtn','copyBtn','autoBtn','clearBtn'].forEach(function(id){var el=$(id);if(el)el.classList.remove('pulse');})}
 function refreshStart(){var b=$('startBtn');if(!G||!b)return;var pl=G.phase=='place';
- $('rotBtn').style.display=pl?'':'none';$('autoBtn').style.display=pl?'':'none';$('clearBtn').style.display=pl?'':'none';
- clearPulse();
- if(G.online){var d=NET.room;
-  if(!d||d.state!='placing'){b.style.display='none';return}
-  b.style.display='';
-  if(!d.guest){b.disabled=true;b.textContent='⏳ Ждём соперника…';var inv=$('inviteBtn');if(inv&&inv.style.display!=='none')inv.classList.add('pulse');var q=$('qrBtn');if(q&&q.style.display!=='none')q.classList.add('pulse');}
-  else if(G.qi<G.queue.length){b.disabled=true;b.textContent='🚢 Расставь флот';$('autoBtn').classList.add('pulse');}
-  else if(d[NET.role+'Ready']){b.disabled=true;b.textContent='⏳ Ожидание соперника';}
-  else{b.disabled=false;b.textContent='⚔️ В бой!';b.classList.add('pulse');}
- }else{b.style.display='';b.textContent='⚔️ В бой!';
-  if(pl&&G.qi>=G.queue.length){b.disabled=false;b.classList.add('pulse')}
-  else{b.disabled=!pl;b.classList.remove('pulse');if(pl)$('autoBtn').classList.add('pulse');}}
- updateFold()}
+$('rotBtn').style.display=pl?'':'none';$('autoBtn').style.display=pl?'':'none';$('clearBtn').style.display=pl?'':'none';
+clearPulse();
+if(G.online){var d=NET.room;
+if(!d||d.state!='placing'){b.style.display='none';return}
+b.style.display='';
+if(!d.guest){b.disabled=true;b.textContent='⏳ Ждём соперника…';var inv=$('inviteBtn');if(inv&&inv.style.display!=='none')inv.classList.add('pulse');var q=$('qrBtn');if(q&&q.style.display!=='none')q.classList.add('pulse');}
+else if(G.qi<G.queue.length){b.disabled=true;b.textContent='🚢 Расставь флот';$('autoBtn').classList.add('pulse');}
+else if(d[NET.role+'Ready']){b.disabled=true;b.textContent='⏳ Ожидание соперника';}
+else{b.disabled=false;b.textContent='⚔️ В бой!';b.classList.add('pulse');}
+}else{b.style.display='';b.textContent='⚔️ В бой!';
+if(pl&&G.qi>=G.queue.length){b.disabled=false;b.classList.add('pulse')}
+else{b.disabled=!pl;b.classList.remove('pulse');if(pl)$('autoBtn').classList.add('pulse');}}
+updateFold()}
 function renderLegend(){var el=$('enLegend');if(!el||!G)return;el.innerHTML='';
- var src=G.online?G.oppView.ships:G.en.ships;
- var totals={};FLEET.forEach(function(l){totals[l]=(totals[l]||0)+1});
- var sunk={};src.forEach(function(s){if(s.dead)sunk[s.len]=(sunk[s.len]||0)+1});
- [4,3,2,1].forEach(function(l){var tot=totals[l]||0,sk=sunk[l]||0,al=tot-sk;
-  var d=document.createElement('span');d.className='li'+(al<=0?' sunk':'');
-  var im=document.createElement('img');im.alt='';im.src=IMG+'ship'+l+'.png';im.onerror=function(){im.style.display='none'};d.appendChild(im);
-  var b=document.createElement('b');b.textContent=al;d.appendChild(b);
-  el.appendChild(d)})}
+var src=G.online?G.oppView.ships:G.en.ships;
+var totals={};FLEET.forEach(function(l){totals[l]=(totals[l]||0)+1});
+var sunk={};src.forEach(function(s){if(s.dead)sunk[s.len]=(sunk[s.len]||0)+1});
+[4,3,2,1].forEach(function(l){var tot=totals[l]||0,sk=sunk[l]||0,al=tot-sk;
+var d=document.createElement('span');d.className='li'+(al<=0?' sunk':'');
+var im=document.createElement('img');im.alt='';im.src=IMG+'ship'+l+'.png';im.onerror=function(){im.style.display='none'};d.appendChild(im);
+var b=document.createElement('b');b.textContent=al;d.appendChild(b);
+el.appendChild(d)})}
 function imgEl(src,fb){var im=document.createElement('img');im.alt='';im.src=IMG+src;im.onerror=function(){if(im.parentNode)im.parentNode.removeChild(im);if(fb)fb()};return im}
 function addShip(layer,sh,isPreview){var d=document.createElement('div');d.className='ship'+(isPreview?' preview':'');var L=sh.len*CELL;if(sh.len==1){d.style.left=sh.c*CELL+'px';d.style.top=sh.r*CELL+'px';d.style.width=CELL+'px';d.style.height=CELL+'px'}else if(sh.hor){d.style.left=sh.c*CELL+'px';d.style.top=sh.r*CELL+'px';d.style.width=L+'px';d.style.height=CELL+'px'}else{d.style.left=(sh.c*CELL-(L-CELL)/2)+'px';d.style.top=(sh.r*CELL+(L-CELL)/2)+'px';d.style.width=L+'px';d.style.height=CELL+'px';d.style.transform='rotate(90deg)'}d.appendChild(imgEl('ship'+sh.len+'.png',function(){if(!isPreview)d.classList.add('fb')}));layer.appendChild(d)}
 function addMark(layer,i,kind){var r=i/10|0,c=i%10,d=document.createElement('div');d.className='mark '+(kind=='miss'?'miss':(kind=='my'?'strike':'hit'));var sz=kind=='miss'?CELL*.78:CELL*.92;d.style.left=(c*CELL+(CELL-sz)/2)+'px';d.style.top=(r*CELL+(CELL-sz)/2)+'px';d.style.width=sz+'px';d.style.height=sz+'px';d.appendChild(imgEl(kind=='miss'?'miss.png':(kind=='my'?'cross_blue.png':'hit.png'),function(){d.classList.add('fb')}));layer.appendChild(d)}
 function addBoom(layer,i,big){if(!layer)return;var r=i/10|0,c=i%10,d=document.createElement('div');d.className='fx';var sz=CELL*(big?2.2:1.6);d.style.left=(c*CELL+CELL/2-sz/2)+'px';d.style.top=(r*CELL+CELL/2-sz/2)+'px';d.style.width=sz+'px';d.style.height=sz+'px';d.appendChild(imgEl('boom.png',function(){d.classList.add('fb')}));layer.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},1000)}
 function clearPreview(){preview=null;var pv=$('myPreview');if(pv)pv.innerHTML=''}
 function resetRendered(){renderedShots.my.fill(0);renderedShots.en.fill(0);
- var a=$('myMarks'),b=$('enMarks');if(a)a.innerHTML='';if(b)b.innerHTML='';
- var s1=$('myShips'),s2=$('enShips');if(s1)s1.dataset.ver='';if(s2)s2.dataset.ver='';
- var pv=$('myPreview');if(pv)pv.innerHTML='';preview=null}
+var a=$('myMarks'),b=$('enMarks');if(a)a.innerHTML='';if(b)b.innerHTML='';
+var s1=$('myShips'),s2=$('enShips');if(s1)s1.dataset.ver='';if(s2)s2.dataset.ver='';
+var pv=$('myPreview');if(pv)pv.innerHTML='';preview=null}
 function renderBoard(side){var b=(side=='my')?G.my:(G.online?G.oppView:G.en);var sl=$(side+'Ships'),ml=$(side+'Marks');if(!sl||!b)return;
- var ver;if(side=='my'){ver=String(G.myShipsVer||0)}else{var dead=0;b.ships.forEach(function(s){if(s.dead)dead++});ver=String(dead)}
- if(sl.dataset.ver!==ver){sl.innerHTML='';b.ships.forEach(function(sh){if(side=='my'||sh.dead)addShip(sl,sh,false)});sl.dataset.ver=ver}
- var rs=renderedShots[side];
- for(var k=0;k<100;k++){var v=b.shots[k];if(v!==rs[k]){rs[k]=v;if(v==1)addMark(ml,k,'miss');else if(v==2)addMark(ml,k,side=='my'?'my':'en')}}}
+var ver;if(side=='my'){ver=String(G.myShipsVer||0)}else{var dead=0;b.ships.forEach(function(s){if(s.dead)dead++});ver=String(dead)}
+if(sl.dataset.ver!==ver){sl.innerHTML='';b.ships.forEach(function(sh){if(side=='my'||sh.dead)addShip(sl,sh,false)});sl.dataset.ver=ver}
+var rs=renderedShots[side];
+for(var k=0;k<100;k++){var v=b.shots[k];if(v!==rs[k]){rs[k]=v;if(v==1)addMark(ml,k,'miss');else if(v==2)addMark(ml,k,side=='my'?'my':'en')}}}
 function renderAll(){if(!G)return;renderBoard('my');renderBoard('en');renderLegend();updateStats();refreshStart()}
 function shot(b,r,c){var i=r*10+c;if(b.shots[i])return null;var sh=shipAt(b,r,c);if(sh){b.shots[i]=2;sh.hits++;if(sh.hits>=sh.len){sh.dead=true;cells(sh).forEach(function(x){b.shots[x]=2});return'dead'}return'hit'}b.shots[i]=1;return'miss'}
 function allDead(b){return b.ships.length&&b.ships.every(function(s){return s.dead})}
@@ -311,174 +387,205 @@ function aiPick(){var a=G.ai;while(a.queue.length){var c=a.queue.shift();if(!G.m
 function aiAround(i){var r=i/10|0,c=i%10;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(v){var nr=r+v[0],nc=c+v[1];if(nr<0||nr>9||nc<0||nc>9)return;var ni=nr*10+nc;if(!G.my.shots[ni])G.ai.queue.push(ni)})}
 function aiTurn(){if(!G||G.over||G.online||G.phase!='battle')return;var i=aiPick(),r=i/10|0,c=i%10;sShot();var res=shot(G.my,r,c);if(res=='miss')sSplash();if(res=='hit'){sHit();addBoom($('myFx'),i,false);aiAround(i);Platform.haptic('error')}if(res=='dead'){sBoom();addBoom($('myFx'),i,true);Platform.haptic('error');V('v_sunk','Твой корабль потоплен')}renderAll();if(allDead(G.my)){end(false);return}if(res!='miss')setTimeout(aiTurn,650);else{G.turn='player';setStatus('Твой ход: стреляй по полю противника.')}}
 function loadScriptTag(src){return new Promise(function(res){var s=document.createElement('script');s.src=src;s.onload=function(){res(true)};s.onerror=function(){res(false)};document.head.appendChild(s)})}
-async function loadFb(){if(FNS.ref)return;var a=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');var d=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');var au=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');var app=a.initializeApp(FB);FNS.db=d.getDatabase(app);FNS.ref=d.ref;FNS.on=d.onValue;FNS.set=d.set;FNS.get=d.get;FNS.upd=d.update;FNS.od=d.onDisconnect;FNS.auth=au.getAuth(app);FNS.signIn=au.signInAnonymously}
-NET.ensure=async function(){if(!FB.apiKey){alert('🔥 Firebase не настроен.');throw new Error('no-fb')}await loadFb();if(!FNS.auth.currentUser){try{await FNS.signIn(FNS.auth)}catch(e){console.warn('signIn failed',e)}}};
+/* ---------- Firebase: таймауты, параллельная загрузка, резервный набор ---------- */
+var FB_SETS=[
+['https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js','https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'],
+['https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js','https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js','https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js']];
+function impT(u,ms){return Promise.race([import(u),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},ms||12000)})])}
+async function loadFb(){if(FNS.ref)return;var last=null;
+for(var i=0;i<FB_SETS.length;i++){var ST2=FB_SETS[i];
+try{var a=await impT(ST2[0],12000);var rest=await Promise.all([impT(ST2[1],12000),impT(ST2[2],12000)]);var d=rest[0],au=rest[1];
+var app=(a.getApps&&a.getApps().length)?a.getApp():a.initializeApp(FB);
+FNS.db=d.getDatabase(app);FNS.ref=d.ref;FNS.on=d.onValue;FNS.set=d.set;FNS.get=d.get;FNS.upd=d.update;FNS.od=d.onDisconnect;FNS.auth=au.getAuth(app);FNS.signIn=au.signInAnonymously;bindConn();return}catch(e){last=e}}
+throw last||new Error('fb-load')}
+NET.ensure=async function(){await loadFb();if(FNS.auth&&!FNS.auth.currentUser){try{await withTimeout(FNS.signIn(FNS.auth),9000)}catch(e){console.warn('signIn failed',e)}}};
 NET.roomRef=function(){return FNS.ref(FNS.db,'rooms/'+NET.code)};
 NET.patch=function(o){try{FNS.upd(NET.roomRef(),o)}catch(e){console.warn('[SB] patch failed:',e);}};
 NET.attach=function(path,cb){var r=FNS.ref(FNS.db,path);var un=FNS.on(r,cb);NET.L.push(un);return un};
 NET.detach=function(){NET.L.forEach(function(u){try{u()}catch(e){}});NET.L=[]};
-NET.reset=function(){stopHeartbeat();removePresence();NET.detach();NET.conn=false;NET.room=null;NET.lastPend=0;NET.lastRes=0;};
+NET.reset=function(){stopHeartbeat();removePresence();NET.detach();try{if(connUn)connUn()}catch(e){}connUn=null;netPing=0;NET.conn=false;NET.room=null;NET.lastPend=0;NET.lastRes=0;updateConnUI()};
 function genCode(){var s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';for(var i=0;i<6;i++)o+=s[Math.random()*s.length|0];return o}
 function ourTurn(){return NET.room&&NET.room.turn===NET.role}
 function otherRole(){return NET.role==='host'?'guest':'host'}
-function meInfo(){var id='anon';try{if(FNS.auth&&FNS.auth.currentUser)id=FNS.auth.currentUser.uid}catch(e){}
- return{id:id,name:MYNAME||lsGet('sb_name','')||'Игрок'};}
+function meInfo(){var id=DEV_ID;try{if(FNS.auth&&FNS.auth.currentUser)id=FNS.auth.currentUser.uid}catch(e){}
+return{id:id,did:DEV_ID,name:MYNAME||lsGet('sb_name','')||'Игрок'};}
 function resetPlacing(){G.online=true;G.phase='place';G.my=eBoard();G.myShipsVer=(G.myShipsVer||0)+1;G.qi=0;G.oppView=eBoard();G.en=eBoard();G.over=false;G.won=false;G.shotsFired=0;G.hits=0;G.time=0;G.turn='player';stopT();resetRendered();buildLabels();
- while(G.qi<G.queue.length){var l=G.queue[G.qi],ok=false,g=0;while(!ok&&g++<400)ok=place(G.my,Math.random()*10|0,Math.random()*10|0,l,Math.random()<.5);if(!ok)break;G.qi++}
- G.myShipsVer++;
- renderAll();alignPaper();}
-async function netCreate(){
- try{await NET.ensure()}catch(e){return}
- await resolveMyName();
- NET.reset();NET.code=genCode();NET.role='host';myRound=1;
- var me=meInfo();
- try{await FNS.set(NET.roomRef(),{game:'seabattle',createdAt:Date.now(),round:1,host:me,guest:null,state:'placing',hostReady:false,guestReady:false,turn:'host',pending:null,resolve:null,winner:null,rematch:{host:false,guest:false},presence:{}});}
- catch(e){console.error('[netCreate] set failed:',e);toast('Ошибка создания: '+e.message);return;}
- NET.conn=true;NET.attach('rooms/'+NET.code,function(s){onRoom(s.val())});setPresenceHooks();startHeartbeat();
- resetPlacing();hideMode();refreshBar();setStatus('Комната '+NET.code+' · флот готов — жми «⚔️ В бой!»');trk('net_create',{role:'host'});}
-async function netJoin(code){
- code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
- if(code.length<4){toast('Введи код комнаты');return}
- try{await NET.ensure()}catch(e){return}
- await resolveMyName();
- NET.reset();
- var s=await FNS.get(FNS.ref(FNS.db,'rooms/'+code));
- if(!s.exists()){toast('Комната не найдена: '+code);return}
- var d=s.val();
- if(d.game&&d.game!=='seabattle'){toast('Это комната другой игры');return}
- if(d.guest&&d.guest.id&&d.guest.id!==meInfo().id){toast('Комната уже занята');return}
- NET.code=code;NET.role='guest';myRound=d.round||1;
- var me=meInfo();
- try{await FNS.set(FNS.ref(FNS.db,'rooms/'+code+'/guest'),me);}
- catch(e){console.error('[netJoin] set failed:',e);toast('Ошибка входа: '+e.message);return;}
- NET.conn=true;NET.attach('rooms/'+code,function(sn){onRoom(sn.val())});setPresenceHooks();startHeartbeat();
- resetPlacing();hideMode();refreshBar();setStatus('Комната '+code+' · флот готов — жми «⚔️ В бой!»');trk('net_join',{role:'guest'});}
+while(G.qi<G.queue.length){var l=G.queue[G.qi],ok=false,g=0;while(!ok&&g++<400)ok=place(G.my,Math.random()*10|0,Math.random()*10|0,l,Math.random()<.5);if(!ok)break;G.qi++}
+G.myShipsVer++;
+renderAll();alignPaper();}
+async function netCreate(attempt){
+attempt=attempt||1;joinAbort=false;netMsgClear();
+showWait('Создаём комнату',attempt>1?('Попытка '+attempt+' из 3 · загружаем модуль'):'Загружаем сетевой модуль');
+try{await NET.ensure()}catch(e){hideWait();if(joinAbort){showMode('menu');return}
+if(attempt<3){showWait('Создаём комнату','Модуль не загрузился · повтор '+(attempt+1)+'/3');await sleep(1000);return netCreate(attempt+1)}
+netFail('Сетевой модуль не загрузился. Проверь сеть или отключи блокировщик — и нажми «Повторить».',function(){netCreate()});showMode('menu');return}
+if(joinAbort){hideWait();showMode('menu');return}
+showWait('Создаём комнату','Подключаемся к базе');
+await resolveMyName();await waitConnected(6000);
+if(joinAbort){hideWait();showMode('menu');return}
+NET.reset();NET.code=genCode();NET.role='host';myRound=1;
+var me=meInfo();
+showWait('Комната '+NET.code,'Записываем в базу');
+try{await withTimeout(FNS.set(NET.roomRef(),{game:'seabattle',createdAt:Date.now(),round:1,host:me,guest:null,state:'placing',hostReady:false,guestReady:false,turn:'host',pending:null,resolve:null,winner:null,rematch:{host:false,guest:false},presence:{}}),18000)}
+catch(e){hideWait();if(joinAbort){NET.code=null;NET.role=null;showMode('menu');return}
+if(attempt<3){showWait('Создаём комнату','База не ответила · повтор '+(attempt+1)+'/3');await sleep(900);return netCreate(attempt+1)}
+NET.code=null;NET.role=null;netFail('Комната не создана: база не ответила. Нажми «Повторить».',function(){netCreate()});showMode('menu');return}
+if(joinAbort){try{FNS.set(NET.roomRef(),null)}catch(e){}NET.code=null;NET.role=null;hideWait();showMode('menu');return}
+NET.conn=true;NET.attach('rooms/'+NET.code,function(s){onRoom(s.val())});setPresenceHooks();startHeartbeat();bindConn();
+hideWait();resetPlacing();hideMode();refreshBar();setStatus('Комната '+NET.code+' · флот готов — жми «⚔️ В бой!»');trk('net_create',{role:'host'});}
+async function netJoin(code,attempt){
+code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');attempt=attempt||1;
+if(code.length<4){netFail('Введи код комнаты (6 символов).');showMode('join');return}
+joinAbort=false;netMsgClear();
+showWait('Комната '+code,attempt>1?('Попытка '+attempt+' из 3 · загружаем модуль'):'Загружаем сетевой модуль');
+try{await NET.ensure()}catch(e){hideWait();if(joinAbort){showMode('menu');return}
+if(attempt<3){showWait('Комната '+code,'Модуль не загрузился · повтор '+(attempt+1)+'/3');await sleep(1000);return netJoin(code,attempt+1)}
+netFail('Сетевой модуль не загрузился. Проверь сеть или отключи блокировщик — и нажми «Повторить».',function(){netJoin(code)});showMode('menu');return}
+if(joinAbort){hideWait();showMode('menu');return}
+showWait('Комната '+code,'Подключаемся к базе');
+await resolveMyName();await waitConnected(8000);
+if(joinAbort){hideWait();showMode('menu');return}
+NET.reset();
+showWait('Комната '+code,'Ищем комнату в базе');
+var s=null,readErr=null;
+try{s=await withTimeout(FNS.get(FNS.ref(FNS.db,'rooms/'+code)),18000)}catch(e){readErr=e}
+if(joinAbort){hideWait();showMode('menu');return}
+if(readErr){hideWait();if(attempt<3){showWait('Комната '+code,'Связь медлит · повтор '+(attempt+1)+'/3');await sleep(900);return netJoin(code,attempt+1)}
+netFail('База не ответила. Нажми «Повторить» — соединение поднимется.',function(){netJoin(code)});showMode('menu');return}
+if(!s.exists()){hideWait();netFail('Комната '+code+' не найдена или уже закрыта.');showMode('menu');return}
+var d=s.val();
+if(d.game&&d.game!=='seabattle'){hideWait();netFail('Это комната другой игры.');showMode('menu');return}
+var me=meInfo();
+var mine=d.guest&&d.guest.id&&(d.guest.id===me.id||d.guest.did===DEV_ID);
+if(d.guest&&d.guest.id&&!mine){hideWait();netFail('Комната уже занята (2/2).');showMode('menu');return}
+showWait('Комната '+code,mine?'Возвращаемся на ваше место':'Занимаем место');
+NET.code=code;NET.role='guest';myRound=d.round||1;
+try{await withTimeout(FNS.set(FNS.ref(FNS.db,'rooms/'+code+'/guest'),me),12000)}
+catch(e){hideWait();if(joinAbort){NET.code=null;NET.role=null;showMode('menu');return}
+if(attempt<3){showWait('Комната '+code,'База не ответила · повтор '+(attempt+1)+'/3');await sleep(900);return netJoin(code,attempt+1)}
+NET.code=null;NET.role=null;netFail('Не удалось занять место: база не ответила. Нажми «Повторить».',function(){netJoin(code)});showMode('menu');return}
+if(joinAbort){try{FNS.set(FNS.ref(FNS.db,'rooms/'+code+'/guest'),null)}catch(e){}NET.code=null;NET.role=null;myRound=0;hideWait();showMode('menu');return}
+NET.conn=true;NET.attach('rooms/'+code,function(sn){onRoom(sn.val())});setPresenceHooks();startHeartbeat();bindConn();
+hideWait();resetPlacing();hideMode();refreshBar();setStatus('Комната '+code+' · флот готов — жми «⚔️ В бой!»');trk('net_join',{role:'guest'});}
 function netReady(){if(!NET.room)return;if(G.qi<G.queue.length){toast('Сначала расставь флот');return;}var o={};o[NET.role+'Ready']=true;NET.patch(o);setStatus('Ты готов · ожидание соперника…')}
 function netFire(r,c){if(!ourTurn())return;if(NET.room.pending)return;NET.patch({pending:{by:NET.role,r:r,c:c,at:Date.now()}});setStatus('Выстрел отправлен…')}
-/* v4.31: выход освобождает место (гость) / закрывает комнату (хост) */
 function netLeave(){
- var code=NET.code,role=NET.role,conn=NET.conn;
- if(conn&&code&&FNS.ref){
-   try{FNS.od(FNS.ref(FNS.db,'rooms/'+code+'/presence/'+role)).cancel()}catch(e){}
-   if(role==='guest'){try{FNS.od(FNS.ref(FNS.db,'rooms/'+code+'/guest')).cancel()}catch(e){}
-     try{FNS.set(FNS.ref(FNS.db,'rooms/'+code+'/guest'),null)}catch(e){}}
-   else{try{FNS.set(FNS.ref(FNS.db,'rooms/'+code),null)}catch(e){}}
- }
- NET.reset();resetRendered();if(G)G.online=false;myRound=0;newGame();showMode('menu');
+var code=NET.code,role=NET.role,conn=NET.conn;
+if(conn&&code&&FNS.ref){
+try{FNS.od(FNS.ref(FNS.db,'rooms/'+code+'/presence/'+role)).cancel()}catch(e){}
+if(role==='guest'){try{FNS.od(FNS.ref(FNS.db,'rooms/'+code+'/guest')).cancel()}catch(e){}
+try{FNS.set(FNS.ref(FNS.db,'rooms/'+code+'/guest'),null)}catch(e){}}
+else{try{FNS.set(FNS.ref(FNS.db,'rooms/'+code),null)}catch(e){}}
+}
+NET.reset();resetRendered();if(G)G.online=false;myRound=0;newGame();showMode('menu');
 }
 function applyPending(d){if(!(d.pending&&d.pending.by!==NET.role&&d.pending.at!==NET.lastPend))return;NET.lastPend=d.pending.at;
- var sh=shipAt(G.my,d.pending.r,d.pending.c);
- var res=shot(G.my,d.pending.r,d.pending.c);var win=false,cs=null;
- if(res=='dead'&&sh){cs={r:sh.r,c:sh.c,len:sh.len,hor:sh.hor};win=allDead(G.my)}
- if(res=='miss')sSplash();
- if(res=='hit'){sHit();addBoom($('myFx'),d.pending.r*10+d.pending.c,false);Platform.haptic('error')}
- if(res=='dead'){sBoom();addBoom($('myFx'),d.pending.r*10+d.pending.c,true);Platform.haptic('error');V('v_sunk',win?'Твой флот потоплен':'Корабль потоплен')}
- var nt=win?d.pending.by:(res=='miss'?NET.role:d.pending.by);
- NET.patch({pending:null,resolve:{by:d.pending.by,r:d.pending.r,c:d.pending.c,res:res,cells:cs,win:win,at:Date.now()},turn:nt,state:win?'over':d.state,winner:win?d.pending.by:null});
- renderAll()}
+var sh=shipAt(G.my,d.pending.r,d.pending.c);
+var res=shot(G.my,d.pending.r,d.pending.c);var win=false,cs=null;
+if(res=='dead'&&sh){cs={r:sh.r,c:sh.c,len:sh.len,hor:sh.hor};win=allDead(G.my)}
+if(res=='miss')sSplash();
+if(res=='hit'){sHit();addBoom($('myFx'),d.pending.r*10+d.pending.c,false);Platform.haptic('error')}
+if(res=='dead'){sBoom();addBoom($('myFx'),d.pending.r*10+d.pending.c,true);Platform.haptic('error');V('v_sunk',win?'Твой флот потоплен':'Корабль потоплен')}
+var nt=win?d.pending.by:(res=='miss'?NET.role:d.pending.by);
+NET.patch({pending:null,resolve:{by:d.pending.by,r:d.pending.r,c:d.pending.c,res:res,cells:cs,win:win,at:Date.now()},turn:nt,state:win?'over':d.state,winner:win?d.pending.by:null});
+renderAll()}
 function applyResolve(d){if(!(d.resolve&&d.resolve.by===NET.role&&d.resolve.at!==NET.lastRes))return;NET.lastRes=d.resolve.at;var i=d.resolve.r*10+d.resolve.c;
- G.shotsFired++;
- if(d.resolve.res!='miss')G.hits++;
- if(d.resolve.res=='miss'){G.oppView.shots[i]=1;sSplash()}
- else{G.oppView.shots[i]=2;
-  if(d.resolve.cells){var sh=d.resolve.cells,dup=false;G.oppView.ships.forEach(function(s){if(s.r===sh.r&&s.c===sh.c&&s.len===sh.len)dup=true});
-   if(!dup){G.oppView.ships.push({r:sh.r,c:sh.c,len:sh.len,hor:sh.hor,hits:sh.len,dead:true});cells(sh).forEach(function(x){G.oppView.shots[x]=2})}}
-  if(d.resolve.res=='hit'){sHit();addBoom($('enFx'),i,false)}
-  if(d.resolve.res=='dead'){sBoom();addBoom($('enFx'),i,true);Platform.haptic('success');V('v_sunk','Корабль потоплен')}}
- renderAll();if(d.resolve.win)end(true)}
+G.shotsFired++;
+if(d.resolve.res!='miss')G.hits++;
+if(d.resolve.res=='miss'){G.oppView.shots[i]=1;sSplash()}
+else{G.oppView.shots[i]=2;
+if(d.resolve.cells){var sh=d.resolve.cells,dup=false;G.oppView.ships.forEach(function(s){if(s.r===sh.r&&s.c===sh.c&&s.len===sh.len)dup=true});
+if(!dup){G.oppView.ships.push({r:sh.r,c:sh.c,len:sh.len,hor:sh.hor,hits:sh.len,dead:true});cells(sh).forEach(function(x){G.oppView.shots[x]=2})}}
+if(d.resolve.res=='hit'){sHit();addBoom($('enFx'),i,false)}
+if(d.resolve.res=='dead'){sBoom();addBoom($('enFx'),i,true);Platform.haptic('success');V('v_sunk','Корабль потоплен')}}
+renderAll();if(d.resolve.win)end(true)}
 function onRoom(d){
- if(!d){if(NET.conn){toast('Комната закрыта');NET.reset();resetRendered();if(G)G.online=false;myRound=0;newGame();showMode('menu')}return}
- NET.room=d;NET.conn=true;G.online=true;refreshBar();
- var oppOn=isPresenceFresh(d.presence&&d.presence[otherRole()]);
- if(d.state=='placing'){G.phase='place';
-  if(d.hostReady&&d.guestReady&&NET.role=='host'){NET.patch({state:'battle',turn:'host'})}
-  setStatus(NET.role=='host'&&!d.guest?('Ждём соперника · код '+NET.code+' · 📨 или 📱 QR'):((d.hostReady&&d.guestReady)?'Оба готовы — старт!':(G.qi<G.queue.length?'Расставь флот (или 🎲 Авто) и жми «⚔️ В бой!»':'Жми «⚔️ В бой!»')))}
- else if(d.state=='battle'){if(G.phase!='battle'){G.phase='battle';startT();V('v_battle','В бой!');
-  $('mainBar').classList.remove('expanded');updateFold();}
-  setStatus(ourTurn()?'ТВОЙ ХОД — стреляй по полю соперника':'Ход соперника…'+(oppOn?'':' · ⚠️ соперник офлайн'))}
- else if(d.state=='over'){
-  stopT();if(!G.over)end(d.winner===NET.role);
-  var rm=d.rematch||{};
-  if(rm.host&&rm.guest){
-    var newRound=(d.round||1)+1;
-    if(myRound!==newRound&&NET.role=='host'){
-      NET.patch({state:'placing',round:newRound,hostReady:false,guestReady:false,turn:'host',pending:null,resolve:null,winner:null,rematch:{host:false,guest:false}});
-    }
-  }
- }
- var rr=d.round||1;
- if(rr!==myRound){
-  myRound=rr;
-  resetPlacing();
-  fieldViewMode=false;$('fieldViewBar').classList.remove('show');
-  $('endOverlay').classList.remove('show');
-  $('mainBar').classList.add('expanded');updateFold();
-  refreshBar();
-  setStatus('🔄 Реванш! Флот расставлен — жми «⚔️ В бой!»');
-  trk('net_rematch',{role:NET.role});
- }
- if(d.pending&&d.pending.by!==NET.role)applyPending(d);
- if(d.resolve&&d.resolve.by===NET.role)applyResolve(d);
- renderAll()}
+if(!d){if(NET.conn){toast('Комната закрыта');NET.reset();resetRendered();if(G)G.online=false;myRound=0;newGame();showMode('menu')}return}
+NET.room=d;NET.conn=true;G.online=true;refreshBar();
+var oppOn=isPresenceFresh(d.presence&&d.presence[otherRole()]);
+if(d.state=='placing'){G.phase='place';
+if(d.hostReady&&d.guestReady&&NET.role=='host'){NET.patch({state:'battle',turn:'host'})}
+setStatus(NET.role=='host'&&!d.guest?('Ждём соперника · код '+NET.code+' · 📨 или 📱 QR'):((d.hostReady&&d.guestReady)?'Оба готовы — старт!':(G.qi<G.queue.length?'Расставь флот (или 🎲 Авто) и жми «⚔️ В бой!»':'Жми «⚔️ В бой!»')))}
+else if(d.state=='battle'){if(G.phase!='battle'){G.phase='battle';startT();V('v_battle','В бой!');
+$('mainBar').classList.remove('expanded');updateFold();}
+setStatus(ourTurn()?'ТВОЙ ХОД — стреляй по полю соперника':'Ход соперника…'+(oppOn?'':' · ⚠️ соперник офлайн'))}
+else if(d.state=='over'){
+stopT();if(!G.over)end(d.winner===NET.role);
+var rm=d.rematch||{};
+if(rm.host&&rm.guest){
+var newRound=(d.round||1)+1;
+if(myRound!==newRound&&NET.role=='host'){
+NET.patch({state:'placing',round:newRound,hostReady:false,guestReady:false,turn:'host',pending:null,resolve:null,winner:null,rematch:{host:false,guest:false}});
+}
+}
+}
+var rr=d.round||1;
+if(rr!==myRound){
+myRound=rr;
+resetPlacing();
+fieldViewMode=false;$('fieldViewBar').classList.remove('show');
+$('endOverlay').classList.remove('show');
+$('mainBar').classList.add('expanded');updateFold();
+refreshBar();
+setStatus('🔄 Реванш! Флот расставлен — жми «⚔️ В бой!»');
+trk('net_rematch',{role:NET.role});
+}
+if(d.pending&&d.pending.by!==NET.role)applyPending(d);
+if(d.resolve&&d.resolve.by===NET.role)applyResolve(d);
+renderAll();updateConnUI()}
 function end(w){if(G.over)return;G.over=true;G.won=w;stopT();if(w){sWin();Platform.haptic('success');V('v_win','Победа!')}else{sLose();Platform.haptic('error');V('v_lose','Поражение')}ST.games++;if(w){ST.wins++;ST.streak++;if(ST.streak>ST.bestStreak)ST.bestStreak=ST.streak}else ST.streak=0;saveST();trk('game_end',{game_name:'seabattle',win:w?1:0,time:G.time,shots:G.shotsFired,acc:G.shotsFired?Math.round(G.hits/G.shotsFired*100):0,online:G.online?1:0,difficulty:set.diff});showEnd(w)}
-/* v4.31: инвайт/QR = прямая ссылка на игру с game+room */
 function inviteLink(c){return 'https://ip19760118-code.github.io/games/seabattle/?game=seabattle&room='+encodeURIComponent(c)}
-function intentJoinUrl(code){var https=inviteLink(code);return 'intent://ip19760118-code.github.io/games/seabattle/?game=seabattle&room='+encodeURIComponent(code)+'&plat=android#Intent;scheme=https;package=ru.ip19760118.igrovojcentr;S.browser_fallback_url='+encodeURIComponent(https)+';end'}
+function intentJoinUrl(code){var https=inviteLink(code)+'&web=1';return 'intent://ip19760118-code.github.io/games/seabattle/?game=seabattle&room='+encodeURIComponent(code)+'&plat=android#Intent;scheme=https;package=ru.ip19760118.igrovojcentr;S.browser_fallback_url='+encodeURIComponent(https)+';end'}
+function openInApp(){if(!NET.code){toast('Сначала создай комнату');return}aud();location.href=intentJoinUrl(NET.code)}
 function invite(){if(!NET.code){toast('Сначала создай комнату');return}
- Platform.share(inviteLink(NET.code),'🚢 Морской бой! Комната '+NET.code+'. Сыграем?',{brand:true,title:'Морской бой — дуэль '+NET.code,copiedToast:'Ссылка-приглашение скопирована'});
- trk('game_share',{game_name:'seabattle',share_type:'room'});}
+Platform.share(inviteLink(NET.code),'🚢 Морской бой! Комната '+NET.code+'. Сыграем?',{brand:true,title:'Морской бой — дуэль '+NET.code,copiedToast:'Ссылка-приглашение скопирована'});
+trk('game_share',{game_name:'seabattle',share_type:'room'});}
 function shareGameLink(){
- Platform.shareGame('seabattle','🚢 Морской бой — классика на клетчатой бумаге: против компьютера (3 уровня) или онлайн-дуэль с другом по коду и QR!',{title:'Морской бой — играй сейчас',copiedToast:'Ссылка на игру скопирована — отправь другу!'});
- trk('game_share',{game_name:'seabattle',share_type:'link'});}
+Platform.shareGame('seabattle','🚢 Морской бой — классика на клетчатой бумаге: против компьютера (3 уровня) или онлайн-дуэль с другом по коду и QR!',{title:'Морской бой — играй сейчас',copiedToast:'Ссылка на игру скопирована — отправь другу!'});
+trk('game_share',{game_name:'seabattle',share_type:'link'});}
 function shareResult(){
- var acc=G.shotsFired?Math.round(G.hits/G.shotsFired*100):0;
- var txt='🚢 Морской бой: '+(G.won?'ПОБЕДА':'поражение')+' в '+(G.online?'онлайн-дуэли':'партии против компьютера ('+dName()+')')+'. Время '+fmt(G.time)+', выстрелов '+G.shotsFired+', точность '+acc+'%. Сможешь лучше?';
- Platform.shareGame('seabattle',txt,{title:'Морской бой — результат боя',copiedToast:'Результат скопирован — отправь другу!'});
- trk('game_share',{game_name:'seabattle',share_type:'result',win:G.won?1:0});}
+var acc=G.shotsFired?Math.round(G.hits/G.shotsFired*100):0;
+var txt='🚢 Морской бой: '+(G.won?'ПОБЕДА':'поражение')+' в '+(G.online?'онлайн-дуэли':'партии против компьютера ('+dName()+')')+'. Время '+fmt(G.time)+', выстрелов '+G.shotsFired+', точность '+acc+'%. Сможешь лучше?';
+Platform.shareGame('seabattle',txt,{title:'Морской бой — результат боя',copiedToast:'Результат скопирован — отправь другу!'});
+trk('game_share',{game_name:'seabattle',share_type:'result',win:G.won?1:0});}
 function copyCode(){if(!NET.code)return;try{navigator.clipboard.writeText(NET.code).catch(function(){});toast('Код '+NET.code+' скопирован')}catch(e){toast('Код: '+NET.code)}}
-/* v4.31: QR комнаты */
 function ensureQrLib(){if(window.qrcode)return Promise.resolve(true);if(qrLibLoading)return qrLibLoading;qrLibLoading=loadScriptTag('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js').then(function(){return !!window.qrcode}).catch(function(){qrLibLoading=null;return false});return qrLibLoading}
 function showQr(){
- if(!NET.code){toast('Сначала создай комнату');return}
- $('qrCodeText').textContent=NET.code;$('qrBox').innerHTML='<div class="sub">Генерация…</div>';$('qrOverlay').classList.add('show');
- ensureQrLib().then(function(ok){
-  if(!ok){$('qrBox').innerHTML='<div class="sub">QR недоступен (нет сети). Используй код ниже.</div>';return}
-  try{var qr=window.qrcode(0,'M');qr.addData(inviteLink(NET.code));qr.make();$('qrBox').innerHTML=qr.createImgTag(4,8)}catch(e){$('qrBox').innerHTML='<div class="sub">Ошибка генерации QR.</div>'}
- });}
-function maybeJoinChoice(code){
- if(Platform.name==='pc'||Platform.name==='android'){netJoin(code);return}
- if(/Android/i.test(navigator.userAgent||'')){pendingJoinCode=code;$('jcCode').textContent=code;$('joinChoiceOverlay').classList.add('show');return}
- netJoin(code);}
-/* v4.31: свой оверлей подтверждения (confirm() в WebView глушится) */
+if(!NET.code){toast('Сначала создай комнату');return}
+$('qrCodeText').textContent=NET.code;$('qrBox').innerHTML='<div class="sub">Генерация…</div>';$('qrOverlay').classList.add('show');
+ensureQrLib().then(function(ok){
+if(!ok){$('qrBox').innerHTML='<div class="sub">QR недоступен (нет сети). Используй код ниже.</div>';return}
+try{var qr=window.qrcode(0,'M');qr.addData(inviteLink(NET.code));qr.make();$('qrBox').innerHTML=qr.createImgTag(4,8)}catch(e){$('qrBox').innerHTML='<div class="sub">Ошибка генерации QR.</div>'}
+});}
 function askExit(text,fn){exitAction=fn;$('exitSub').textContent=text;$('exitOverlay').classList.add('show')}
 function ebtn(t,f,p,pulse){var b=document.createElement('button');b.className='btn'+(p?' primary':'')+(pulse?' pulse':'');b.textContent=t;b.onclick=f;$('endBtns').appendChild(b)}
 function showEnd(w){var ov=$('endOverlay'),acc=G.shotsFired?Math.round(G.hits/G.shotsFired*100):0;$('endTitle').textContent=w?'🏆 Победа!':'💥 Флот потоплен';$('endSub').innerHTML='Время: <b>'+fmt(G.time)+'</b> · Выстрелы: <b>'+G.shotsFired+'</b> · Точность: <b>'+acc+'%</b><br>Режим: '+(G.online?'онлайн‑дуэль':'ИИ ('+dName()+')');$('endBtns').innerHTML='';
- if(G.online){ebtn('🔄 Реванш',function(){requestRematch()},true,true)}
- else{ebtn('🔄 Сыграть ещё',function(){ov.classList.remove('show');newGame();showMode('menu')},true,true)}
- ebtn('📤 Отправить результат',shareResult,false,false);
- ebtn('👁 Посмотреть поле',function(){showFieldView()},false,false);
- ebtn('🏠 В меню игры',function(){ov.classList.remove('show');if(G.online){askExit('Покинуть комнату и вернуться в меню игры?',function(){netLeave()})}else{newGame();showMode('menu')}},false,false);
- ebtn('← В меню игр',function(){ov.classList.remove('show');goToHub()},false,false);
- ov.classList.add('show')}
+if(G.online){ebtn('🔄 Реванш',function(){requestRematch()},true,true)}
+else{ebtn('🔄 Сыграть ещё',function(){ov.classList.remove('show');newGame();showMode('menu')},true,true)}
+ebtn('📤 Отправить результат',shareResult,false,false);
+ebtn('👁 Посмотреть поле',function(){showFieldView()},false,false);
+ebtn('🏠 В меню игры',function(){ov.classList.remove('show');if(G.online){askExit('Покинуть комнату и вернуться в меню игры?',function(){netLeave()})}else{newGame();showMode('menu')}},false,false);
+ebtn('← В меню игр',function(){ov.classList.remove('show');goToHub()},false,false);
+ov.classList.add('show')}
 function requestRematch(){
- if(!NET.room)return;
- var o={};o['rematch/'+NET.role]=true;NET.patch(o);
- $('endOverlay').classList.remove('show');
- setStatus('🔄 Ожидание соперника для реванша…');
- var rm=NET.room.rematch||{},other=otherRole();
- if(rm[other]&&NET.role=='host'){
-   var newRound=(NET.room.round||1)+1;
-   if(myRound!==newRound)NET.patch({state:'placing',round:newRound,hostReady:false,guestReady:false,turn:'host',pending:null,resolve:null,winner:null,rematch:{host:false,guest:false}});
- }
+if(!NET.room)return;
+var o={};o['rematch/'+NET.role]=true;NET.patch(o);
+$('endOverlay').classList.remove('show');
+setStatus('🔄 Ожидание соперника для реванша…');
+var rm=NET.room.rematch||{},other=otherRole();
+if(rm[other]&&NET.role=='host'){
+var newRound=(NET.room.round||1)+1;
+if(myRound!==newRound)NET.patch({state:'placing',round:newRound,hostReady:false,guestReady:false,turn:'host',pending:null,resolve:null,winner:null,rematch:{host:false,guest:false}});
+}
 }
 function showFieldView(){$('endOverlay').classList.remove('show');fieldViewMode=true;$('fieldViewBar').classList.add('show');
- if(G.online){G.en.ships.forEach(function(sh){var dup=false;G.oppView.ships.forEach(function(s){if(s.r===sh.r&&s.c===sh.c&&s.len===sh.len)dup=true});if(!dup){G.oppView.ships.push({r:sh.r,c:sh.c,len:sh.len,hor:sh.hor,hits:sh.len,dead:true});cells(sh).forEach(function(x){G.oppView.shots[x]=2})}})}
- else{G.en.ships.forEach(function(sh){if(!sh.dead){sh.dead=true;cells(sh).forEach(function(x){G.en.shots[x]=2})}})}
- renderAll()}
+if(G.online){G.en.ships.forEach(function(sh){var dup=false;G.oppView.ships.forEach(function(s){if(s.r===sh.r&&s.c===sh.c&&s.len===sh.len)dup=true});if(!dup){G.oppView.ships.push({r:sh.r,c:sh.c,len:sh.len,hor:sh.hor,hits:sh.len,dead:true});cells(sh).forEach(function(x){G.oppView.shots[x]=2})}})}
+else{G.en.ships.forEach(function(sh){if(!sh.dead){sh.dead=true;cells(sh).forEach(function(x){G.en.shots[x]=2})}})}
+renderAll()}
 function closeFieldView(){fieldViewMode=false;$('fieldViewBar').classList.remove('show');if(G.over){showEnd(G.won)}}
 function tryPlace(r,c){if(!G||G.phase!='place')return;if(G.online&&NET.room&&(!NET.room.guest||NET.room.state!='placing'||NET.room[NET.role+'Ready']))return;if(G.qi>=G.queue.length)return;var l=G.queue[G.qi];
- if(preview&&preview.r===r&&preview.c===c){if(place(G.my,r,c,l,preview.hor)){preview=null;$('myPreview').innerHTML='';G.qi++;G.myShipsVer++;sPlace();renderAll();setStatus(G.qi>=G.queue.length?'Флот готов — жми «⚔️ В бой!»':'Корабль поставлен · осталось: '+(G.queue.length-G.qi))}else{tn(150,90,.1,'sawtooth',.1);Platform.haptic('error');clearPreview();setStatus('Здесь нельзя — выбери другое место')}return}
- clearPreview();preview={r:r,c:c,len:l,hor:G.hor};addShip($('myPreview'),preview,true);sPlace();setStatus(canPlace(G.my,r,c,l,G.hor)?'Нажми ещё раз, чтобы подтвердить':'Место занято — нажми ещё раз, чтобы убрать')}
+if(preview&&preview.r===r&&preview.c===c){if(place(G.my,r,c,l,preview.hor)){preview=null;$('myPreview').innerHTML='';G.qi++;G.myShipsVer++;sPlace();renderAll();setStatus(G.qi>=G.queue.length?'Флот готов — жми «⚔️ В бой!»':'Корабль поставлен · осталось: '+(G.queue.length-G.qi))}else{tn(150,90,.1,'sawtooth',.1);Platform.haptic('error');clearPreview();setStatus('Здесь нельзя — выбери другое место')}return}
+clearPreview();preview={r:r,c:c,len:l,hor:G.hor};addShip($('myPreview'),preview,true);sPlace();setStatus(canPlace(G.my,r,c,l,G.hor)?'Нажми ещё раз, чтобы подтвердить':'Место занято — нажми ещё раз, чтобы убрать')}
 function autoPlace(){if(!G||G.phase!='place')return;if(G.online&&NET.room&&(!NET.room.guest||NET.room[NET.role+'Ready']))return;clearPreview();G.my.ships=[];G.qi=0;while(G.qi<G.queue.length){var l=G.queue[G.qi],ok=false,g=0;while(!ok&&g++<400)ok=place(G.my,Math.random()*10|0,Math.random()*10|0,l,Math.random()<.5);if(!ok)break;G.qi++}G.myShipsVer++;sPlace();renderAll();setStatus('Флот расставлен автоматически — жми «⚔️ В бой!»')}
 function clearPlace(){if(!G||G.phase!='place')return;if(G.online&&NET.room&&NET.room[NET.role+'Ready'])return;clearPreview();G.my.ships=[];G.qi=0;G.myShipsVer++;renderAll();setStatus('Расставь корабли: 1‑е нажатие превью, 2‑е подтверждение')}
 function startBattle(){if(!G||G.online)return;if(G.qi<G.queue.length)return;G.phase='battle';G.turn='player';startT();setStatus('Твой ход: стреляй по полю противника.');V('v_battle','В бой!');$('mainBar').classList.remove('expanded');updateFold();renderAll()}
@@ -488,12 +595,13 @@ function showStats(){$('stGW').textContent=ST.games+' / '+ST.wins;$('stPct').tex
 function applySkin(){var w=$('wrap');if(w)w.setAttribute('data-skin',set.skin)}
 function showMode(box){$('modeOverlay').classList.add('show');$('joinBox').style.display=box=='join'?'flex':'none'}
 function hideMode(){$('modeOverlay').classList.remove('show')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function giveUp(){if(!G||G.over)return;if(G.online&&NET.room){NET.patch({state:'over',winner:otherRole()});end(false)}else end(false)}
 function bind(){
 $('myField').addEventListener('click',function(e){var p=cellFrom($('myField'),e);if(p)tryPlace(p.r,p.c)});
 $('enField').addEventListener('click',function(e){if(!G||G.over)return;var p=cellFrom($('enField'),e);if(!p)return;
- if(G.online){if(!NET.room||NET.room.state!='battle')return;if(!ourTurn()){toast('Сейчас не твой ход');return}if(NET.room.pending)return;aud();sShot();Platform.haptic('light');netFire(p.r,p.c)}
- else pShoot(p.r,p.c)});
+if(G.online){if(!NET.room||NET.room.state!='battle')return;if(!ourTurn()){toast('Сейчас не твой ход');return}if(NET.room.pending)return;aud();sShot();Platform.haptic('light');netFire(p.r,p.c)}
+else pShoot(p.r,p.c)});
 $('myField').addEventListener('pointermove',function(e){var h=$('myHover');if(!G||G.phase!='place'||G.qi>=G.queue.length){h.style.display='none';return}var p=cellFrom($('myField'),e);if(!p){h.style.display='none';return}var l=G.queue[G.qi],ok=canPlace(G.my,p.r,p.c,l,G.hor);h.className='hover '+(ok?'ok':'bad');h.style.display='block';h.style.left=p.c*CELL+'px';h.style.top=p.r*CELL+'px';h.style.width=(G.hor?l*CELL:CELL)+'px';h.style.height=(G.hor?CELL:l*CELL)+'px'});
 $('myField').addEventListener('pointerleave',function(){$('myHover').style.display='none'});
 $('enField').addEventListener('pointermove',function(e){var h=$('enHover');if(!G||G.over||G.phase!='battle'){h.style.display='none';return}var can=G.online?(NET.room&&NET.room.state=='battle'&&ourTurn()&&!NET.room.pending):(G.turn=='player');if(!can){h.style.display='none';return}var p=cellFrom($('enField'),e);var tb=G.online?G.oppView:G.en;if(!p||tb.shots[p.r*10+p.c]){h.style.display='none';return}h.className='hover ok';h.style.display='block';h.style.left=p.c*CELL+'px';h.style.top=p.r*CELL+'px';h.style.width=CELL+'px';h.style.height=CELL+'px'});
@@ -511,21 +619,22 @@ $('rulesBtn').onclick=function(){$('rulesOverlay').classList.add('show')};
 $('inviteBtn').onclick=function(){aud();invite()};
 $('qrBtn').onclick=function(){aud();showQr()};
 $('copyBtn').onclick=function(){aud();copyCode()};
+$('appBtn').onclick=function(){openInApp()};
 $('shareLinkBtn').onclick=function(){aud();shareGameLink()};
 $('menuBtn').onclick=function(){aud();if(G&&G.online){askExit('Покинуть комнату и вернуться в меню игры?',function(){netLeave()})}else if(G&&G.phase=='battle'&&!G.over){askExit('Прервать партию и вернуться в меню игры?',function(){newGame();showMode('menu')})}else{newGame();showMode('menu')}};
 $('leaveBtn').onclick=function(){aud();askExit('Покинуть комнату? Место освободится для другого игрока.',function(){netLeave()})};
 $('modeBtn').onclick=function(){aud();if(G&&G.online){refreshBar();$('mainBar').classList.add('expanded');updateFold()}else showMode('menu')};
-$('modeAI').onclick=function(){aud();if(G&&G.online)NET.reset();newGame();hideMode()};
-$('modeCreate').onclick=function(){aud();netCreate()};
-$('modeJoin').onclick=function(){aud();showMode('join');$('joinInput').focus()};
+$('modeAI').onclick=function(){aud();netMsgClear();if(G&&G.online)NET.reset();newGame();hideMode()};
+$('modeCreate').onclick=function(){aud();netMsgClear();netCreate()};
+$('modeJoin').onclick=function(){aud();netMsgClear();showMode('join');$('joinInput').focus()};
 $('modeShare').onclick=function(){aud();shareGameLink()};
+$('modeHubBtn').onclick=function(){aud();goToHub()};
 $('joinGo').onclick=function(){aud();netJoin($('joinInput').value)};
 $('joinInput').addEventListener('keydown',function(e){if(e.key=='Enter')netJoin($('joinInput').value)});
-$('modeCancel').onclick=function(){hideMode()};
+$('netRetry').onclick=function(){aud();if(netRetryFn){var f=netRetryFn;netRetryFn=null;netMsgClear();f()}};
+$('waitCancel').onclick=function(){cancelJoin()};
 $('qrClose').onclick=function(){$('qrOverlay').classList.remove('show')};
 $('qrCopy').onclick=function(){copyCode()};
-$('jcApp').onclick=function(){if(pendingJoinCode)location.href=intentJoinUrl(pendingJoinCode)};
-$('jcBrowser').onclick=function(){$('joinChoiceOverlay').classList.remove('show');if(pendingJoinCode)netJoin(pendingJoinCode)};
 $('exitNo').onclick=function(){$('exitOverlay').classList.remove('show');exitAction=null};
 $('exitYes').onclick=function(){$('exitOverlay').classList.remove('show');var f=exitAction;exitAction=null;if(f)f()};
 $('setClose').onclick=function(){$('setOverlay').classList.remove('show')};
@@ -539,12 +648,13 @@ $('hubBtn').onclick=function(){goToHub()};
 $('closeFieldView').onclick=function(){closeFieldView()};
 window.addEventListener('resize',function(){rescale()});
 window.addEventListener('orientationchange',function(){setTimeout(function(){rescale()},120)});
+window.addEventListener('pagehide',function(){stopHeartbeat();removePresence();});
 window.addEventListener('beforeunload',function(){stopHeartbeat();removePresence();});}
 async function boot(){document.documentElement.classList.add('ls');document.documentElement.style.colorScheme='light';
- set=Object.assign({diff:'medium',skin:'classic',vol:.7,voice:true},JSON.parse(lsGet('sb_set','{}')));delete set.mode;ST=Object.assign({games:0,wins:0,streak:0,bestStreak:0},JSON.parse(lsGet('sb_stats','{}')));
- applySkin();layout();bind();newGame();$('verTag').textContent='v'+VER;updateFold();
- await resolveMyName();
- var qp=new URLSearchParams(location.search);var room=qp.get('room');
- if(room){setTimeout(function(){maybeJoinChoice(room.toUpperCase())},300)}else{showMode('menu')}}
+set=Object.assign({diff:'medium',skin:'classic',vol:.7,voice:true},JSON.parse(lsGet('sb_set','{}')));delete set.mode;ST=Object.assign({games:0,wins:0,streak:0,bestStreak:0},JSON.parse(lsGet('sb_stats','{}')));
+applySkin();layout();bind();newGame();$('verTag').textContent='v'+VER;updateFold();
+await resolveMyName();
+var qp=new URLSearchParams(location.search);var room=qp.get('room');
+if(room){netJoin(room.toUpperCase())}else{showMode('menu')}}
 boot();
 </script></body></html>
