@@ -16,9 +16,15 @@ html.ls .tile{background-color:#fdfbf4 !important;background-image:linear-gradie
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;overscroll-behavior-y:none}
 html,body{overscroll-behavior:none;overscroll-behavior-y:none}
 body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse at center,var(--bg2),var(--bg3));font-family:'Segoe UI',Roboto,system-ui,sans-serif;color:var(--text);display:flex;justify-content:center;align-items:flex-start;padding:4px;padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(4px + env(safe-area-inset-bottom))}
-.wrap{max-width:1000px;width:100%;background:var(--panel);border-radius:16px;padding:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08)}
-.header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;margin-bottom:6px}
+.wrap{position:relative;max-width:1000px;width:100%;background:var(--panel);border-radius:16px;padding:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08)}
+.header{position:relative;display:flex;align-items:center;justify-content:center;min-height:34px;margin-bottom:6px}
 .header .title{font-size:16px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#landCtrls{display:none;position:absolute;right:0;top:50%;transform:translateY(-50%);align-items:center;gap:6px}
+.lbtn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:var(--text);border-radius:10px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;padding:0}
+.lbtn svg{width:18px;height:18px;display:block}
+.lbtn:active{transform:scale(.94)}
+#foldBtn2{background:rgba(124,255,196,.14);border:1px solid rgba(124,255,196,.5);color:var(--accent);border-radius:20px;height:34px;padding:0 13px;font-size:12px;font-weight:800;letter-spacing:.3px;cursor:pointer;font-family:inherit;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+#foldBtn2:active{transform:scale(.96)}
 .hbtn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--text);border-radius:24px;padding:5px 10px;font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap}
 .bar{background:rgba(0,0,0,.25);border-radius:12px;margin-bottom:6px;overflow:hidden}
 .bar-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;font-size:13px;font-weight:700;color:var(--accent);min-height:42px}
@@ -28,6 +34,7 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 .bar-body{padding:2px 10px 10px;display:none;flex-wrap:wrap;gap:6px;justify-content:center}
 .bar.expanded .bar-body{display:flex}
 .statsline{width:100%;text-align:center;font-size:11px;color:var(--text);opacity:.85;margin-bottom:4px}
+#landRoomLine{display:none;width:100%;text-align:center;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px}
 .players{width:100%;text-align:left;font-size:12px;line-height:1.9;color:var(--text)}
 .pill{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #ffd166;border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .pill i{width:8px;height:8px;border-radius:50%;background:#ffd166}
@@ -56,11 +63,13 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 .sheet{position:relative;border-radius:6px;padding:10px;background-color:#fbfaf6;background-image:linear-gradient(rgba(110,150,215,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(110,150,215,.16) 1px,transparent 1px);background-size:var(--cell) var(--cell);box-shadow:0 4px 16px rgba(0,0,0,.35);overflow:hidden}
 .boards{display:flex;gap:var(--cell) calc(var(--cell)*.5);justify-content:center;flex-wrap:wrap}
 .bwrap{display:flex;flex-direction:column;align-items:center}
+.bflex{display:flex;flex-direction:column;align-items:center}
 .btitle{height:var(--cell);line-height:var(--cell);font-family:'Segoe Script','Comic Sans MS',cursive;font-size:calc(var(--cell)*.5);font-weight:700;color:var(--pen)}
 .btitle.enemy{color:var(--red)}
-.legend{display:flex;gap:10px;align-items:center;justify-content:center;height:var(--cell);min-height:var(--cell);flex-wrap:wrap}
+.legend{order:-1;display:flex;gap:10px;align-items:center;justify-content:center;height:var(--cell);min-height:var(--cell);flex-wrap:wrap}
 .legend.empty{visibility:hidden}
 .legend .li{display:flex;align-items:center;gap:3px;transition:opacity .3s}
+.legend .li .shipIco{display:inline-flex;align-items:center;justify-content:center}
 .legend .li img{height:calc(var(--cell)*.55);width:auto;object-fit:contain;mix-blend-mode:multiply}
 .legend .li b{font-size:calc(var(--cell)*.45);color:var(--pen);font-weight:800;font-family:'Segoe Script','Comic Sans MS',cursive}
 .legend .li.sunk{opacity:.28}
@@ -142,20 +151,47 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 @keyframes wsp{to{transform:rotate(360deg)}}
 #waitVeil .wt{font-size:clamp(17px,4vw,23px);font-weight:800;color:var(--accent)}
 #waitVeil .ws{font-size:12.5px;opacity:.8;max-width:340px;line-height:1.5}
+/* ===== v4.35: ландшафт смартфона — одна строка, шторка поверх, поля по высоте ===== */
+body.land .header{min-height:38px;margin-bottom:4px}
+body.land .header .title{font-size:14px;max-width:calc(100% - 240px)}
+body.land #landCtrls{display:flex}
+body.land .bar{position:absolute;top:46px;left:6px;right:6px;z-index:70;margin:0;display:none;background:rgba(14,20,26,.97);border:1px solid rgba(124,255,196,.35);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.65);max-height:calc(100vh - 58px);max-height:calc(100dvh - 58px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--accent) rgba(0,0,0,.4)}
+body.land .bar.expanded{display:block}
+body.land .bar::-webkit-scrollbar{width:9px}
+body.land .bar::-webkit-scrollbar-track{background:rgba(0,0,0,.4);border-radius:9px}
+body.land .bar::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7cffc4,#33d6ff);border-radius:9px;border:2px solid rgba(0,0,0,.4)}
+body.land .bar-head{display:none}
+body.land .bar-body{display:flex;padding:8px}
+body.land .ver{display:none}
+body.land .status{margin:4px 0 2px;font-size:12px;min-height:16px}
+body.land .sheet{padding:4px}
+body.land .boards{flex-direction:row;flex-wrap:nowrap;gap:10px;align-items:flex-start}
+body.land .legend.empty{display:none}
+body.land .btitle{height:calc(var(--cell)*.62);line-height:calc(var(--cell)*.62);font-size:calc(var(--cell)*.42)}
+body.land .labcol{height:calc(var(--cell)*.55)}
+body.land .lab{font-size:calc(var(--cell)*.36)}
+body.land .labrow{width:calc(var(--cell)*.5)}
+body.land .bflex{flex-direction:row;align-items:flex-start;gap:5px}
+body.land .legend{order:2;flex-direction:column;flex-wrap:nowrap;height:auto;min-height:0;gap:calc(var(--cell)*.18);padding-top:calc(var(--cell)*.55)}
+body.land .legend .li{flex-direction:column;gap:1px}
+body.land .legend .li .shipIco{position:relative;width:calc(var(--cell)*.66);height:calc(var(--cell)*1.5);display:block}
+body.land .legend .li img{position:absolute;left:50%;top:50%;width:calc(var(--cell)*1.5);height:calc(var(--cell)*.62);transform:translate(-50%,-50%) rotate(90deg)}
+body.land .legend .li b{font-size:calc(var(--cell)*.4)}
 @media (max-width:600px){.boards{flex-direction:column}.title{font-size:14px}.btn{font-size:11px;padding:6px 11px}.btn.icon{padding:6px 9px}.lab{font-size:calc(var(--cell)*.34)}}
 @media (prefers-reduced-motion:reduce){#waitVeil .big{animation-duration:1.4s}}
 </style></head><body>
 <div class="wrap" id="wrap">
-<div class="header"><button class="hbtn" id="hubBtn">← В меню игр</button><div class="title">🚢 МОРСКОЙ БОЙ</div><button class="hbtn" id="modeBtn">👥 Режим</button></div>
+<div class="header" id="hdr"><div class="title">🚢 МОРСКОЙ БОЙ</div><div id="landCtrls"><span id="connMini2"></span><button class="lbtn" id="fitBtn2" title="Вписать в экран" aria-label="Вписать в экран"></button><button id="foldBtn2" aria-expanded="false">▾ Развернуть</button></div></div>
 <div class="bar expanded" id="mainBar">
 <div class="bar-head" id="barHead"><span id="barHeadTxt">🧰 Инструменты</span><span class="hr"><span id="connMini"></span><span class="fold" id="barFold">▴ Свернуть</span></span></div>
 <div class="bar-body">
 <div class="connRow" id="connLine"></div>
 <div class="warnRow" id="oppWarn">⚠️ Соперник не отвечает — ход может зависнуть</div>
+<div id="landRoomLine"></div>
 <div class="statsline" id="statsLine"></div>
 <div class="players" id="rbPlayers" style="display:none"></div>
 <div class="btns" id="barBtns">
-<button class="btn" id="rotBtn">⟲ Повернуть</button><button class="btn" id="autoBtn">🎲 Авто</button><button class="btn" id="clearBtn">🧹 Сброс</button><button class="btn primary" id="startBtn" disabled>⚔️ В бой!</button><button class="btn" id="fitBtn">🔲 Вписать в экран</button><button class="btn" id="newBtn">🔄 Новая</button><button class="btn danger" id="giveBtn">🏳️ Сдаться</button><button class="btn" id="setBtn">⚙️ Настройки</button><button class="btn" id="rulesBtn">📖 Описание</button><button class="btn primary" id="inviteBtn" style="display:none">📨 Пригласить</button><button class="btn" id="qrBtn" style="display:none">📱 QR</button><button class="btn" id="copyBtn" style="display:none">📋 Код</button><button class="btn" id="appBtn" style="display:none">📱 В приложении</button><button class="btn" id="menuBtn">🏠 В меню игры</button><button class="btn icon" id="shareLinkBtn" aria-label="Скинуть ссылку на игру" title="Скинуть ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button>
+<button class="btn" id="hubBtn">В меню игр</button><button class="btn" id="rotBtn">⟲ Повернуть</button><button class="btn" id="autoBtn">🎲 Авто</button><button class="btn" id="clearBtn">🧹 Сброс</button><button class="btn primary" id="startBtn" disabled>⚔️ В бой!</button><button class="btn" id="fitBtn">🔲 Вписать в экран</button><button class="btn" id="newBtn">🔄 Новая</button><button class="btn danger" id="giveBtn">🏳️ Сдаться</button><button class="btn" id="setBtn">⚙️ Настройки</button><button class="btn" id="rulesBtn">📖 Описание</button><button class="btn primary" id="inviteBtn" style="display:none">📨 Пригласить</button><button class="btn" id="qrBtn" style="display:none">📱 QR</button><button class="btn" id="copyBtn" style="display:none">📋 Код</button><button class="btn" id="appBtn" style="display:none">📱 В приложении</button><button class="btn" id="menuBtn">🏠 В меню игры</button><button class="btn icon" id="shareLinkBtn" aria-label="Скинуть ссылку на игру" title="Скинуть ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button>
 </div>
 </div>
 </div>
@@ -165,13 +201,16 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 <div class="bgrid"><div></div><div class="labcol" id="myTop"></div><div class="labrow" id="myLeft"></div>
 <div class="field" id="myField"><div class="layer" id="myShips"></div><div class="layer" id="myPreview"></div><div class="layer" id="myMarks"></div><div class="layer" id="myFx"></div><div class="hover" id="myHover"></div></div>
 </div></div>
-<div class="bwrap"><div class="btitle enemy">Противник</div><div class="legend" id="enLegend"></div>
+<div class="bwrap"><div class="btitle enemy">Противник</div>
+<div class="bflex">
 <div class="bgrid"><div></div><div class="labcol" id="enTop"></div><div class="labrow" id="enLeft"></div>
 <div class="field" id="enField"><div class="layer" id="enShips"></div><div class="layer" id="enMarks"></div><div class="layer" id="enFx"></div><div class="hover" id="enHover"></div></div>
+</div>
+<div class="legend" id="enLegend"></div>
 </div></div>
 </div></div>
 <div class="status" id="statusEl">Выбери режим игры</div>
-<div class="ver" id="verTag">v4.34</div>
+<div class="ver" id="verTag">v4.35</div>
 </div>
 <div class="fieldViewBar" id="fieldViewBar"><span class="title">👁 Просмотр поля противника</span><button class="btn" id="closeFieldView">Закрыть</button></div>
 <div class="overlay" id="modeOverlay"><div class="cardbox"><h2>🚢 Морской бой</h2><div class="sub">Выбери режим игры</div>
@@ -200,16 +239,17 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 <div class="note">Флот расставляется автоматически. Можно переиграть расстановку кнопкой «🎲 Авто» или вручную. Реванш: оба жмут «🔄 Реванш» — поле очищается, новая партия в той же комнате. Имя игрока берётся из настроек приложения (⚙️ в меню игр).</div></div></div>
 <div class="overlay" id="endOverlay"><div class="cardbox"><h2 id="endTitle"></h2><div class="note" id="endSub" style="text-align:center"></div><div class="btns" id="endBtns"></div></div></div>
 <div class="overlay" id="rulesOverlay"><div class="cardbox"><h2>📖 Правила</h2>
-<div class="note">• Поле 10×10, цифры 1–10 сверху, буквы А–К слева.<br>• Флот 1×4,2×3,3×2,4×1; не касаются углами.<br>• Флот расставляется автоматически; переиграть — 🎲 Авто или вручную.<br>• Онлайн: создай комнату → 📨 Пригласить или 📱 QR → оба жмут «⚔️ В бой!». Вход по коду и QR идёт сразу в комнату с крутящимся кольцом ожидания; вопрос «приложение или браузер» задаёт только система при открытии ссылки. Перейти в приложение можно кнопкой «📱 В приложении» в шторке.<br>• Связь: полоски в шторке показывают качество соединения и задержку в миллисекундах; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место — второй записи не появляется.<br>• Попадание = доп. ход; промах = всплеск; убитый = метки по всем клеткам.<br>• После игры: 🔄 Реванш — новая партия с тем же соперником; 👁 Посмотреть поле; 📤 Отправить результат.<br>• «🏠 В меню игры» — вернуться к выбору режима (в онлайне место освобождается); ← В меню игр — в хаб.<br>• В браузере на телефоне: поверните экран горизонтально — игра уйдёт в полный экран, панели браузера скроются; поверните вертикально — панели вернутся. Если браузер требует жест — один тап по экрану, подскажет уведомление.</div>
+<div class="note">• Поле 10×10, цифры 1–10 сверху, буквы А–К слева.<br>• Флот 1×4,2×3,3×2,4×1; не касаются углами.<br>• Флот расставляется автоматически; переиграть — 🎲 Авто или вручную.<br>• Онлайн: создай комнату → 📨 Пригласить или 📱 QR → оба жмут «⚔️ В бой!». Вход по коду и QR идёт сразу в комнату с кольцом ожидания; вопрос «приложение или браузер» задаёт только система. Перейти в приложение — кнопка «📱 В приложении» в шторке.<br>• Связь: полоски в шторке показывают качество соединения и задержку; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место.<br>• Попадание = доп. ход; промах = всплеск; убитый = метки по всем клеткам.<br>• После игры: 🔄 Реванш; 👁 Посмотреть поле; 📤 Отправить результат.<br>• «В меню игр» и «🏠 В меню игры» — в шторке. На телефоне горизонтально: шапка в одну строку, кнопка ⛶ вписывает поля в высоту экрана (корабли противника — столбиком справа), ↔ возвращает во всю ширину; шторка выпадает поверх полей.</div>
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
 <div id="waitVeil"><div class="big"></div><div class="wt" id="waitTitle">Подключение…</div><div class="ws" id="waitSub"></div><button class="btn danger" id="waitCancel">✕ Отмена</button></div>
 <script>
 var FB={apiKey:"AIzaSyAE_64LRvG7ac6Y3fvqXDV5bzHUOD4Liz4",authDomain:"tg-games-69c06.firebaseapp.com",databaseURL:"https://tg-games-69c06-default-rtdb.firebaseio.com",projectId:"tg-games-69c06",storageBucket:"tg-games-69c06.firebasestorage.app",messagingSenderId:"797878618357",appId:"1:797878618357:web:7a1b91ff76fe4ea85c9dbc"};
-var VER='4.34',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
+var VER='4.35',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
 var fieldViewMode=false,qrLibLoading=null,exitAction=null,MYNAME='';
 var HEARTBEAT_INTERVAL=5000,HEARTBEAT_TTL=15000,heartbeatTimer=null;
 var myRound=0;
 var netPing=0,netConnected=true,connUn=null,joinAbort=false,netRetryFn=null;
+var BODY=document.body;
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function withTimeout(p,ms){return new Promise(function(res,rej){var done=false;var t=setTimeout(function(){if(!done){done=true;rej(new Error('timeout'))}},ms);Promise.resolve(p).then(function(v){if(!done){done=true;clearTimeout(t);res(v)}},function(e){if(!done){done=true;clearTimeout(t);rej(e)}})})}
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
@@ -221,6 +261,7 @@ if($('waitVeil').classList.contains('on')){cancelJoin();return;}
 if(fieldViewMode){closeFieldView();return;}
 var a=['qrOverlay','exitOverlay','setOverlay','rulesOverlay','endOverlay'];
 for(var i=0;i<a.length;i++){var e=$(a[i]);if(e&&e.classList.contains('show')){e.classList.remove('show');return;}}
+if(BODY.classList.contains('land')&&$('mainBar').classList.contains('expanded')){$('mainBar').classList.remove('expanded');updateFold();return;}
 if($('modeOverlay').classList.contains('show')){goToHub();return;}
 if(NET.conn){askExit('Покинуть комнату? Соперник увидит, что ты вышел.',function(){netLeave()});return;}
 if(G&&G.phase=='battle'&&!G.over){askExit('Прервать партию и вернуться в меню игры?',function(){newGame();showMode('menu')});return;}
@@ -267,10 +308,14 @@ function say(t){if(!set.voice)return;try{if(!window.speechSynthesis)return;speec
 function toast(t){var e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('show');if(toastT)clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('show')},2500)}
 function setStatus(t){var e=$('statusEl');if(e){e.innerHTML=t;e.style.color=''}}
 function fmt(t){var m=t/60|0,s=t%60;return(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
-/* ---------- v4.34: полный экран в браузере на телефоне ----------
-   Ландшафт → Fullscreen API (панели браузера скрываются), портрет → выход.
-   Запрос без жеста браузер отклоняет — вооружаем один тап с подсказкой.
-   Ручной выход пользователя уважаем до следующего поворота. */
+/* ---------- ориентация: ландшафт смартфона ---------- */
+function isPhoneLand(){var t=('ontouchstart' in window)||navigator.maxTouchPoints>0,c=false;try{c=matchMedia('(pointer:coarse)').matches}catch(e){}return (t||c)&&innerWidth>innerHeight&&innerHeight<560}
+var SVG_FIT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
+var SVG_WIDE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>';
+function fitUI(){var b=$('fitBtn');if(b)b.textContent=FIT?'⛶ Во всю ширину':'🔲 Вписать в экран';var b2=$('fitBtn2');if(b2){b2.innerHTML=FIT?SVG_FIT:SVG_WIDE;var t=FIT?'Во всю ширину':'Вписать в экран';b2.title=t;b2.setAttribute('aria-label',t);b2.setAttribute('aria-pressed',FIT?'true':'false')}}
+function toggleFit(){FIT=!FIT;fitUI();rescale();Platform.haptic('light')}
+function applyOrient(){var l=isPhoneLand();var was=BODY.classList.contains('land');BODY.classList.toggle('land',l);if(l&&!was){$('mainBar').classList.remove('expanded')}fitUI();updateFold();rescale()}
+/* ---------- полный экран в браузере на телефоне (v4.34) ---------- */
 var fsAuto=false,fsBlock=false,fsTapArmed=false,fsLastLand=null;
 function fsBrowser(){if(inAppShell())return false;var t=('ontouchstart' in window)||navigator.maxTouchPoints>0,c=false;try{c=matchMedia('(pointer:coarse)').matches}catch(e){}return t&&c}
 function fsOK(){var el=document.documentElement;return !!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&(!!el.requestFullscreen||!!el.webkitRequestFullscreen)}
@@ -318,13 +363,19 @@ function shipAt(b,r,c){for(var i=0;i<b.ships.length;i++)if(cells(b.ships[i]).ind
 function canPlace(b,r,c,l,h){for(var k=0;k<l;k++){var rr=h?r:r+k,cc=h?c+k:c;if(rr<0||rr>9||cc<0||cc>9)return false;for(var dr=-1;dr<2;dr++)for(var dc=-1;dc<2;dc++){var nr=rr+dr,nc=cc+dc;if(nr>=0&&nr<10&&nc>=0&&nc<10&&shipAt(b,nr,nc))return false}}return true}
 function place(b,r,c,l,h){if(!canPlace(b,r,c,l,h))return false;b.ships.push({r:r,c:c,len:l,hor:h,hits:0,dead:false});return true}
 function rndFleet(b){b.ships=[];for(var i=0;i<FLEET.length;i++){var l=FLEET[i],ok=false,g=0;while(!ok&&g++<400)ok=place(b,Math.random()*10|0,Math.random()*10|0,l,Math.random()<.5)}}
-function layout(){var vw=innerWidth,vh=innerHeight;var wide=vw>=700;
+function layout(){var vw=innerWidth,vh=innerHeight;var land=BODY.classList.contains('land');var wide=land||vw>=700;var cell;
+if(land){
+if(FIT){var hdr=$('hdr'),st=$('statusEl');var chrome=(hdr?hdr.offsetHeight:40)+(st?st.offsetHeight:22)+30;cell=Math.floor((vh-chrome-10)/11.2)}
+else{cell=Math.floor((vw-30)/22.6)}
+cell=Math.max(14,Math.min(46,cell));
+}else{
 var perBoard=wide?(Math.min(vw,1000)-80)/2:(vw-52);
 var cellW=Math.floor((perBoard-30)/10);
 var stacked=wide?1:2;
 var cellH=FIT?Math.floor((vh-150)/(stacked*11.8)):999;
-CELL=Math.max(14,Math.min(FIT?34:40,Math.min(cellW,cellH)));
-document.documentElement.style.setProperty('--cell',CELL+'px')}
+cell=Math.max(14,Math.min(FIT?34:40,Math.min(cellW,cellH)));
+}
+CELL=cell;document.documentElement.style.setProperty('--cell',CELL+'px')}
 function alignPaper(){var sh=$('sheet'),f=$('myField');if(!sh||!f)return;var a=sh.getBoundingClientRect(),b=f.getBoundingClientRect();var x=(b.left+f.clientLeft-a.left)%CELL;var y=(b.top+f.clientTop-a.top)%CELL;sh.style.backgroundPosition=x+'px '+y+'px'}
 function rescale(){layout();resetRendered();renderAll();alignPaper()}
 function stopT(){if(G&&G.timer){clearInterval(G.timer);G.timer=null}}
@@ -341,7 +392,7 @@ function barsHtml(lvl,mini){var h='<span class="sig'+(mini?' mini':'')+' q'+lvl+
 function playerLevel(role){var p=NET.room&&NET.room.presence&&NET.room.presence[role];
 if(!p||!p.at||Date.now()-p.at>=HEARTBEAT_TTL)return 0;return p.rtt>0?rttLevel(p.rtt):3}
 function connRowHtml(c){return barsHtml(c.lvl)+'<span>Связь: <b>'+c.txt+'</b></span><span class="ms">'+(c.ms?c.ms+' мс':'—')+'</span>'}
-function updateConnUI(){var c=connInfo(),mini=$('connMini');if(mini)mini.innerHTML=c?barsHtml(c.lvl,true):'';
+function updateConnUI(){var c=connInfo();['connMini','connMini2'].forEach(function(id){var m=$(id);if(m)m.innerHTML=c?barsHtml(c.lvl,true):''});
 var row=$('connLine');if(row){if(c){row.className='connRow on q'+c.lvl;row.innerHTML=connRowHtml(c)}else{row.className='connRow';row.innerHTML=''}}
 var w=$('oppWarn');if(w){var d=NET.room,other=NET.role==='host'?'guest':'host';
 var stale=!!(NET.conn&&d&&d.guest&&!isPresenceFresh(d.presence&&d.presence[other]));
@@ -352,7 +403,7 @@ return new Promise(function(res){if(!FNS.ref)return res(false);var done=false,un
 function fin(v){if(done)return;done=true;clearTimeout(tm);try{if(un)un()}catch(e){}res(v)}
 try{un=FNS.on(FNS.ref(FNS.db,'.info/connected'),function(s){if(s.val()===true){netConnected=true;updateConnUI();fin(true)}})}catch(e){return res(false)}
 tm=setTimeout(function(){fin(false)},ms||8000)})}
-function startHeartbeat(){stopHeartbeat();if(!NET.conn||!NET.code||!NET.role)return;var beat=function(){if(!NET.conn||!NET.code||!NET.role)return;var t0=performance.now(),me=meInfo(),u={};u['presence/'+NET.role]={name:me.name,uid:me.id,did:DEV_ID,at:Date.now(),rtt:Math.round(netPing)||0};
+function startHeartbeat(){stopHeartbeat();if(!NET.conn||!NET.code||!NET.role)return;var beat=function(){if(!NET.conn||!NET.code||!NET.role)return;var t0=performance.now(),now=Date.now(),me=meInfo(),u={};u['presence/'+NET.role]={name:me.name,uid:me.id,did:DEV_ID,at:now,rtt:Math.round(netPing)||0};
 try{FNS.upd(NET.roomRef(),u).then(function(){var d=performance.now()-t0;netPing=netPing?netPing*.6+d*.4:d;netConnected=true;updateConnUI()}).catch(function(){netConnected=false;updateConnUI()})}catch(e){console.warn('[SB] beat failed:',e)}};beat();heartbeatTimer=setInterval(beat,HEARTBEAT_INTERVAL);}
 function stopHeartbeat(){if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null;}}
 function removePresence(){if(!NET.conn||!NET.code||!NET.role)return;try{var u={};u['presence/'+NET.role]=null;NET.patch(u);}catch(e){}}
@@ -365,16 +416,17 @@ function updateRoomBar(){var d=NET.room;if(!d)return 1;var hOn=isPresenceFresh(d
 if(d.host)h+=barsHtml(playerLevel('host'),true)+' 👤 '+esc((d.host&&d.host.name)||'Игрок 1')+' · хост '+(hOn?'🟢 онлайн':'⚪ офлайн')+'<br>';
 if(d.guest)h+=barsHtml(playerLevel('guest'),true)+' 👤 '+esc((d.guest&&d.guest.name)||'Игрок 2')+' · гость '+(gOn?'🟢 онлайн':'⚪ офлайн')+'<br>';
 if(!d.guest)h+='<i>Ожидание соперника… отправь 📨 приглашение или покажи 📱 QR.</i>';$('rbPlayers').innerHTML=h;return onl}
-function updateFold(){var f=$('barFold');if(!f)return;f.textContent=$('mainBar').classList.contains('expanded')?'▴ Свернуть':'▾ Развернуть'}
-function refreshBar(){var on=G&&G.online;var ht=$('barHeadTxt');
+function updateFold(){var exp=$('mainBar').classList.contains('expanded');var f=$('barFold');if(f)f.textContent=exp?'▴ Свернуть':'▾ Развернуть';var f2=$('foldBtn2');if(f2){f2.textContent=exp?'▴ Свернуть':'▾ Развернуть';f2.setAttribute('aria-expanded',exp?'true':'false')}}
+function refreshBar(){var on=G&&G.online;var ht=$('barHeadTxt');var lr=$('landRoomLine');
 if(on){var onl=updateRoomBar();ht.innerHTML='👥 Комната <b>'+(NET.code||'------')+'</b><span class="pill'+(onl>=2?' g2':'')+'"><i></i><b>'+onl+'</b></span>';
+if(lr){lr.style.display=BODY.classList.contains('land')?'block':'none';lr.innerHTML='👥 Комната <b>'+esc(NET.code||'------')+'</b> · '+onl+'/2 онлайн'}
 $('rbPlayers').style.display='';
 var full=!!(NET.room&&NET.room.guest);
 $('inviteBtn').style.display=full?'none':'';
 $('qrBtn').style.display=full?'none':'';
 $('copyBtn').style.display=full?'none':'';
 $('appBtn').style.display=inAppShell()?'none':'';
-}else{ht.innerHTML='🧰 Инструменты';$('rbPlayers').style.display='none';$('inviteBtn').style.display='none';$('qrBtn').style.display='none';$('copyBtn').style.display='none';$('appBtn').style.display='none'}
+}else{ht.innerHTML='🧰 Инструменты';if(lr)lr.style.display='none';$('rbPlayers').style.display='none';$('inviteBtn').style.display='none';$('qrBtn').style.display='none';$('copyBtn').style.display='none';$('appBtn').style.display='none'}
 refreshStart();updateStats();updateFold();updateConnUI()}
 function clearPulse(){['startBtn','inviteBtn','qrBtn','copyBtn','autoBtn','clearBtn'].forEach(function(id){var el=$(id);if(el)el.classList.remove('pulse');})}
 function refreshStart(){var b=$('startBtn');if(!G||!b)return;var pl=G.phase=='place';
@@ -397,7 +449,8 @@ var totals={};FLEET.forEach(function(l){totals[l]=(totals[l]||0)+1});
 var sunk={};src.forEach(function(s){if(s.dead)sunk[s.len]=(sunk[s.len]||0)+1});
 [4,3,2,1].forEach(function(l){var tot=totals[l]||0,sk=sunk[l]||0,al=tot-sk;
 var d=document.createElement('span');d.className='li'+(al<=0?' sunk':'');
-var im=document.createElement('img');im.alt='';im.src=IMG+'ship'+l+'.png';im.onerror=function(){im.style.display='none'};d.appendChild(im);
+var w=document.createElement('span');w.className='shipIco';
+var im=document.createElement('img');im.alt='';im.src=IMG+'ship'+l+'.png';im.onerror=function(){im.style.display='none'};w.appendChild(im);d.appendChild(w);
 var b=document.createElement('b');b.textContent=al;d.appendChild(b);
 el.appendChild(d)})}
 function imgEl(src,fb){var im=document.createElement('img');im.alt='';im.src=IMG+src;im.onerror=function(){if(im.parentNode)im.parentNode.removeChild(im);if(fb)fb()};return im}
@@ -600,7 +653,7 @@ else{ebtn('🔄 Сыграть ещё',function(){ov.classList.remove('show');ne
 ebtn('📤 Отправить результат',shareResult,false,false);
 ebtn('👁 Посмотреть поле',function(){showFieldView()},false,false);
 ebtn('🏠 В меню игры',function(){ov.classList.remove('show');if(G.online){askExit('Покинуть комнату и вернуться в меню игры?',function(){netLeave()})}else{newGame();showMode('menu')}},false,false);
-ebtn('← В меню игр',function(){ov.classList.remove('show');goToHub()},false,false);
+ebtn('В меню игр',function(){ov.classList.remove('show');goToHub()},false,false);
 ov.classList.add('show')}
 function requestRematch(){
 if(!NET.room)return;
@@ -642,11 +695,14 @@ $('myField').addEventListener('pointerleave',function(){$('myHover').style.displ
 $('enField').addEventListener('pointermove',function(e){var h=$('enHover');if(!G||G.over||G.phase!='battle'){h.style.display='none';return}var can=G.online?(NET.room&&NET.room.state=='battle'&&ourTurn()&&!NET.room.pending):(G.turn=='player');if(!can){h.style.display='none';return}var p=cellFrom($('enField'),e);var tb=G.online?G.oppView:G.en;if(!p||tb.shots[p.r*10+p.c]){h.style.display='none';return}h.className='hover ok';h.style.display='block';h.style.left=p.c*CELL+'px';h.style.top=p.r*CELL+'px';h.style.width=CELL+'px';h.style.height=CELL+'px'});
 $('enField').addEventListener('pointerleave',function(){$('enHover').style.display='none'});
 $('barHead').onclick=function(){$('mainBar').classList.toggle('expanded');updateFold();Platform.haptic('light')};
+$('foldBtn2').onclick=function(e){e.stopPropagation();$('mainBar').classList.toggle('expanded');updateFold();Platform.haptic('light')};
+$('fitBtn2').onclick=function(e){e.stopPropagation();toggleFit()};
+document.addEventListener('pointerdown',function(e){if(!BODY.classList.contains('land'))return;var bar=$('mainBar');if(!bar.classList.contains('expanded'))return;var t=e.target;if(bar.contains(t)||t.closest('#foldBtn2')||t.closest('#fitBtn2'))return;bar.classList.remove('expanded');updateFold()},{passive:true});
 $('rotBtn').onclick=function(){if(G&&G.phase=='place'){G.hor=!G.hor;clearPreview();sPlace();setStatus('Ориентация: '+(G.hor?'горизонтально':'вертикально'))}};
 $('autoBtn').onclick=function(){aud();autoPlace()};
 $('clearBtn').onclick=function(){aud();clearPlace()};
 $('startBtn').onclick=function(){aud();clearPreview();if(G&&G.online)netReady();else startBattle()};
-$('fitBtn').onclick=function(){FIT=!FIT;$('fitBtn').textContent=FIT?'⛶ Во всю ширину':'🔲 Вписать в экран';rescale()};
+$('fitBtn').onclick=function(){toggleFit()};
 $('newBtn').onclick=function(){aud();if(G&&G.online){askExit('Покинуть комнату и начать новую игру?',function(){netLeave()})}else{newGame();showMode('menu')}};
 $('giveBtn').onclick=function(){aud();giveUp()};
 $('setBtn').onclick=function(){aud();$('diffSel').value=set.diff;$('skinSel').value=set.skin;$('voiceChk').checked=!!set.voice;$('volSlider').value=Math.round(set.vol*100);$('volV').textContent=Math.round(set.vol*100)+'%';showStats();$('setOverlay').classList.add('show')};
@@ -657,7 +713,6 @@ $('copyBtn').onclick=function(){aud();copyCode()};
 $('appBtn').onclick=function(){openInApp()};
 $('shareLinkBtn').onclick=function(){aud();shareGameLink()};
 $('menuBtn').onclick=function(){aud();if(G&&G.online){askExit('Покинуть комнату и вернуться в меню игры?',function(){netLeave()})}else if(G&&G.phase=='battle'&&!G.over){askExit('Прервать партию и вернуться в меню игры?',function(){newGame();showMode('menu')})}else{newGame();showMode('menu')}};
-$('modeBtn').onclick=function(){aud();if(G&&G.online){refreshBar();$('mainBar').classList.add('expanded');updateFold()}else showMode('menu')};
 $('modeAI').onclick=function(){aud();netMsgClear();if(G&&G.online)NET.reset();newGame();hideMode()};
 $('modeCreate').onclick=function(){aud();netMsgClear();netCreate()};
 $('modeJoin').onclick=function(){aud();netMsgClear();showMode('join');$('joinInput').focus()};
@@ -680,13 +735,15 @@ $('stReset').onclick=function(){ST={games:0,wins:0,streak:0,bestStreak:0};saveST
 $('rulesClose').onclick=function(){$('rulesOverlay').classList.remove('show')};
 $('hubBtn').onclick=function(){goToHub()};
 $('closeFieldView').onclick=function(){closeFieldView()};
-window.addEventListener('resize',function(){rescale()});
-window.addEventListener('orientationchange',function(){setTimeout(function(){rescale()},120)});
+window.addEventListener('resize',function(){applyOrient()});
+window.addEventListener('orientationchange',function(){setTimeout(function(){applyOrient()},120);setTimeout(function(){applyOrient()},420)});
 window.addEventListener('pagehide',function(){stopHeartbeat();removePresence();});
 window.addEventListener('beforeunload',function(){stopHeartbeat();removePresence();});}
 async function boot(){document.documentElement.classList.add('ls');document.documentElement.style.colorScheme='light';
 set=Object.assign({diff:'medium',skin:'classic',vol:.7,voice:true},JSON.parse(lsGet('sb_set','{}')));delete set.mode;ST=Object.assign({games:0,wins:0,streak:0,bestStreak:0},JSON.parse(lsGet('sb_stats','{}')));
-applySkin();layout();bind();newGame();$('verTag').textContent='v'+VER;updateFold();
+applySkin();bind();newGame();$('verTag').textContent='v'+VER;
+BODY.classList.toggle('land',isPhoneLand());if(BODY.classList.contains('land'))$('mainBar').classList.remove('expanded');
+fitUI();updateFold();rescale();
 fsLastLand=innerWidth>innerHeight;
 if(fsLastLand&&fsBrowser()&&fsOK())fsArm();
 await resolveMyName();
