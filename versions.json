@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T11:31:55.873Z",
+ "generatedAt": "2027-01-02T11:49:17.071Z",
  "baseUrl": "https://ip19760118-code.github.io/games",
  "hub": {
   "version": "3.73",
@@ -106,7 +106,7 @@
    },
    {
     "path": "games-meta.js",
-    "sha256": "25fc325e89208126f07a655dbeb2f783758092ff46581004d3fdcbd7c86d179c",
+    "sha256": "34f53f3a218a345c0457a99af5e8cb2a6bc459ee5fcecfba5cd8cb9bf10c2d92",
     "size": 1787
    }
   ]
@@ -231,14 +231,14 @@
    ]
   },
   "shashki": {
-   "version": "1.12",
+   "version": "1.13",
    "online": true,
    "addedAt": "2026-10-01",
    "files": [
     {
      "path": "shashki/index.html",
-     "sha256": "231e818e80805a282a901ee4533de2a44143e3145ac6e39cd9e0ccddfe13282f",
-     "size": 86388
+     "sha256": "dc88290005cb0ee01a81d9d88893d33b084236eddb54b70d0267fc11a03fca7d",
+     "size": 88245
     }
    ]
   },
