@@ -155,7 +155,7 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 <div class="statsline" id="statsLine"></div>
 <div class="players" id="rbPlayers" style="display:none"></div>
 <div class="btns" id="barBtns">
-<button class="btn" id="rotBtn">⟲ Повернуть</button><button class="btn" id="autoBtn">🎲 Авто</button><button class="btn" id="clearBtn">🧹 Сброс</button><button class="btn primary" id="startBtn" disabled>⚔️ В бой!</button><button class="btn" id="fitBtn">🔲 Вписать в экран</button><button class="btn" id="newBtn">🔄 Новая</button><button class="btn danger" id="giveBtn">🏳️ Сдаться</button><button class="btn" id="setBtn">⚙️ Настройки</button><button class="btn" id="rulesBtn">📖 Описание</button><button class="btn primary" id="inviteBtn" style="display:none">📨 Пригласить</button><button class="btn" id="qrBtn" style="display:none">📱 QR</button><button class="btn" id="copyBtn" style="display:none">📋 Код</button><button class="btn" id="appBtn" style="display:none">📱 В приложении</button><button class="btn" id="menuBtn">🏠 В меню игры</button><button class="btn danger" id="leaveBtn" style="display:none">🚪 Выйти</button><button class="btn icon" id="shareLinkBtn" aria-label="Скинуть ссылку на игру" title="Скинуть ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button>
+<button class="btn" id="rotBtn">⟲ Повернуть</button><button class="btn" id="autoBtn">🎲 Авто</button><button class="btn" id="clearBtn">🧹 Сброс</button><button class="btn primary" id="startBtn" disabled>⚔️ В бой!</button><button class="btn" id="fitBtn">🔲 Вписать в экран</button><button class="btn" id="newBtn">🔄 Новая</button><button class="btn danger" id="giveBtn">🏳️ Сдаться</button><button class="btn" id="setBtn">⚙️ Настройки</button><button class="btn" id="rulesBtn">📖 Описание</button><button class="btn primary" id="inviteBtn" style="display:none">📨 Пригласить</button><button class="btn" id="qrBtn" style="display:none">📱 QR</button><button class="btn" id="copyBtn" style="display:none">📋 Код</button><button class="btn" id="appBtn" style="display:none">📱 В приложении</button><button class="btn" id="menuBtn">🏠 В меню игры</button><button class="btn icon" id="shareLinkBtn" aria-label="Скинуть ссылку на игру" title="Скинуть ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button>
 </div>
 </div>
 </div>
@@ -171,7 +171,7 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 </div></div>
 </div></div>
 <div class="status" id="statusEl">Выбери режим игры</div>
-<div class="ver" id="verTag">v4.33</div>
+<div class="ver" id="verTag">v4.34</div>
 </div>
 <div class="fieldViewBar" id="fieldViewBar"><span class="title">👁 Просмотр поля противника</span><button class="btn" id="closeFieldView">Закрыть</button></div>
 <div class="overlay" id="modeOverlay"><div class="cardbox"><h2>🚢 Морской бой</h2><div class="sub">Выбери режим игры</div>
@@ -200,12 +200,12 @@ body{min-height:100vh;background:var(--bg1);background:radial-gradient(ellipse a
 <div class="note">Флот расставляется автоматически. Можно переиграть расстановку кнопкой «🎲 Авто» или вручную. Реванш: оба жмут «🔄 Реванш» — поле очищается, новая партия в той же комнате. Имя игрока берётся из настроек приложения (⚙️ в меню игр).</div></div></div>
 <div class="overlay" id="endOverlay"><div class="cardbox"><h2 id="endTitle"></h2><div class="note" id="endSub" style="text-align:center"></div><div class="btns" id="endBtns"></div></div></div>
 <div class="overlay" id="rulesOverlay"><div class="cardbox"><h2>📖 Правила</h2>
-<div class="note">• Поле 10×10, цифры 1–10 сверху, буквы А–К слева.<br>• Флот 1×4,2×3,3×2,4×1; не касаются углами.<br>• Флот расставляется автоматически; переиграть — 🎲 Авто или вручную.<br>• Онлайн: создай комнату → 📨 Пригласить или 📱 QR → оба жмут «⚔️ В бой!». Вход по коду и QR идёт сразу в комнату с крутящимся кольцом ожидания; вопрос «приложение или браузер» задаёт только система при открытии ссылки. Перейти в приложение можно кнопкой «📱 В приложении» в шторке.<br>• Связь: полоски в шторке показывают качество соединения и задержку в миллисекундах; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место — второй записи не появляется.<br>• Попадание = доп. ход; промах = всплеск; убитый = метки по всем клеткам.<br>• После игры: 🔄 Реванш — новая партия с тем же соперником; 👁 Посмотреть поле; 📤 Отправить результат.<br>• 🏠 В меню игры — вернуться к выбору режима; ← В меню игр — в хаб.</div>
+<div class="note">• Поле 10×10, цифры 1–10 сверху, буквы А–К слева.<br>• Флот 1×4,2×3,3×2,4×1; не касаются углами.<br>• Флот расставляется автоматически; переиграть — 🎲 Авто или вручную.<br>• Онлайн: создай комнату → 📨 Пригласить или 📱 QR → оба жмут «⚔️ В бой!». Вход по коду и QR идёт сразу в комнату с крутящимся кольцом ожидания; вопрос «приложение или браузер» задаёт только система при открытии ссылки. Перейти в приложение можно кнопкой «📱 В приложении» в шторке.<br>• Связь: полоски в шторке показывают качество соединения и задержку в миллисекундах; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место — второй записи не появляется.<br>• Попадание = доп. ход; промах = всплеск; убитый = метки по всем клеткам.<br>• После игры: 🔄 Реванш — новая партия с тем же соперником; 👁 Посмотреть поле; 📤 Отправить результат.<br>• «🏠 В меню игры» — вернуться к выбору режима (в онлайне место освобождается); ← В меню игр — в хаб.<br>• В браузере на телефоне: поверните экран горизонтально — игра уйдёт в полный экран, панели браузера скроются; поверните вертикально — панели вернутся. Если браузер требует жест — один тап по экрану, подскажет уведомление.</div>
 <div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
 <div id="waitVeil"><div class="big"></div><div class="wt" id="waitTitle">Подключение…</div><div class="ws" id="waitSub"></div><button class="btn danger" id="waitCancel">✕ Отмена</button></div>
 <script>
 var FB={apiKey:"AIzaSyAE_64LRvG7ac6Y3fvqXDV5bzHUOD4Liz4",authDomain:"tg-games-69c06.firebaseapp.com",databaseURL:"https://tg-games-69c06-default-rtdb.firebaseio.com",projectId:"tg-games-69c06",storageBucket:"tg-games-69c06.firebasestorage.app",messagingSenderId:"797878618357",appId:"1:797878618357:web:7a1b91ff76fe4ea85c9dbc"};
-var VER='4.33',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
+var VER='4.34',IMG='img/',FLEET=[4,3,3,2,2,2,1,1,1,1],LETTERS=['А','Б','В','Г','Д','Е','Ж','З','И','К'],CELL=30,FIT=false;
 var fieldViewMode=false,qrLibLoading=null,exitAction=null,MYNAME='';
 var HEARTBEAT_INTERVAL=5000,HEARTBEAT_TTL=15000,heartbeatTimer=null;
 var myRound=0;
@@ -267,6 +267,42 @@ function say(t){if(!set.voice)return;try{if(!window.speechSynthesis)return;speec
 function toast(t){var e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('show');if(toastT)clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('show')},2500)}
 function setStatus(t){var e=$('statusEl');if(e){e.innerHTML=t;e.style.color=''}}
 function fmt(t){var m=t/60|0,s=t%60;return(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+/* ---------- v4.34: полный экран в браузере на телефоне ----------
+   Ландшафт → Fullscreen API (панели браузера скрываются), портрет → выход.
+   Запрос без жеста браузер отклоняет — вооружаем один тап с подсказкой.
+   Ручной выход пользователя уважаем до следующего поворота. */
+var fsAuto=false,fsBlock=false,fsTapArmed=false,fsLastLand=null;
+function fsBrowser(){if(inAppShell())return false;var t=('ontouchstart' in window)||navigator.maxTouchPoints>0,c=false;try{c=matchMedia('(pointer:coarse)').matches}catch(e){}return t&&c}
+function fsOK(){var el=document.documentElement;return !!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&(!!el.requestFullscreen||!!el.webkitRequestFullscreen)}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function fsTapHandler(){fsTapArmed=false;window.removeEventListener('pointerdown',fsTapHandler,true);fsRequest(true)}
+function fsArm(){if(fsTapArmed||fsBlock||!fsBrowser()||!fsOK())return;fsTapArmed=true;window.addEventListener('pointerdown',fsTapHandler,true);toast('Тапните по экрану — уберём панели браузера')}
+function fsDisarm(){if(!fsTapArmed)return;fsTapArmed=false;window.removeEventListener('pointerdown',fsTapHandler,true)}
+function fsRequest(fromTap){
+if(!fsBrowser()||!fsOK()||fsEl()||(!fromTap&&fsBlock))return;
+var el=document.documentElement,p=null;
+try{p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):(el.webkitRequestFullscreen?el.webkitRequestFullscreen():null)}catch(e){}
+if(p&&p.then){p.then(function(){fsAuto=true;fsDisarm()}).catch(function(){if(!fromTap)fsArm()})}
+else setTimeout(function(){if(fsEl()){fsAuto=true;fsDisarm()}else if(!fromTap)fsArm()},350);
+}
+function fsChanged(){
+if(fsEl()){if(innerWidth>innerHeight)fsAuto=true;fsDisarm();return}
+var was=fsAuto;fsAuto=false;
+if(was&&innerWidth>innerHeight)fsBlock=true;
+}
+function fsSync(){
+if(!fsBrowser()||!fsOK())return;
+var land=innerWidth>innerHeight;
+if(land===fsLastLand)return;
+fsLastLand=land;fsBlock=false;
+if(land){fsRequest(false)}
+else{fsDisarm();if(fsAuto&&fsEl()){fsAuto=false;try{var p=document.exitFullscreen?document.exitFullscreen():(document.webkitExitFullscreen?document.webkitExitFullscreen():null);if(p&&p.catch)p.catch(function(){})}catch(e){}}}
+}
+document.addEventListener('fullscreenchange',fsChanged);
+document.addEventListener('webkitfullscreenchange',fsChanged);
+window.addEventListener('resize',fsSync);
+window.addEventListener('orientationchange',function(){setTimeout(fsSync,150);setTimeout(fsSync,450)});
+try{if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',function(){setTimeout(fsSync,120)})}catch(e){}
 /* ---------- кольцо ожидания и сетевые сообщения ---------- */
 function showWait(title,sub){$('waitTitle').textContent=title||'Подключение…';$('waitSub').textContent=sub||'';$('waitVeil').classList.add('on')}
 function hideWait(){$('waitVeil').classList.remove('on')}
@@ -338,8 +374,7 @@ $('inviteBtn').style.display=full?'none':'';
 $('qrBtn').style.display=full?'none':'';
 $('copyBtn').style.display=full?'none':'';
 $('appBtn').style.display=inAppShell()?'none':'';
-$('leaveBtn').style.display='';
-}else{ht.innerHTML='🧰 Инструменты';$('rbPlayers').style.display='none';$('inviteBtn').style.display='none';$('qrBtn').style.display='none';$('copyBtn').style.display='none';$('appBtn').style.display='none';$('leaveBtn').style.display='none'}
+}else{ht.innerHTML='🧰 Инструменты';$('rbPlayers').style.display='none';$('inviteBtn').style.display='none';$('qrBtn').style.display='none';$('copyBtn').style.display='none';$('appBtn').style.display='none'}
 refreshStart();updateStats();updateFold();updateConnUI()}
 function clearPulse(){['startBtn','inviteBtn','qrBtn','copyBtn','autoBtn','clearBtn'].forEach(function(id){var el=$(id);if(el)el.classList.remove('pulse');})}
 function refreshStart(){var b=$('startBtn');if(!G||!b)return;var pl=G.phase=='place';
@@ -622,7 +657,6 @@ $('copyBtn').onclick=function(){aud();copyCode()};
 $('appBtn').onclick=function(){openInApp()};
 $('shareLinkBtn').onclick=function(){aud();shareGameLink()};
 $('menuBtn').onclick=function(){aud();if(G&&G.online){askExit('Покинуть комнату и вернуться в меню игры?',function(){netLeave()})}else if(G&&G.phase=='battle'&&!G.over){askExit('Прервать партию и вернуться в меню игры?',function(){newGame();showMode('menu')})}else{newGame();showMode('menu')}};
-$('leaveBtn').onclick=function(){aud();askExit('Покинуть комнату? Место освободится для другого игрока.',function(){netLeave()})};
 $('modeBtn').onclick=function(){aud();if(G&&G.online){refreshBar();$('mainBar').classList.add('expanded');updateFold()}else showMode('menu')};
 $('modeAI').onclick=function(){aud();netMsgClear();if(G&&G.online)NET.reset();newGame();hideMode()};
 $('modeCreate').onclick=function(){aud();netMsgClear();netCreate()};
@@ -653,6 +687,8 @@ window.addEventListener('beforeunload',function(){stopHeartbeat();removePresence
 async function boot(){document.documentElement.classList.add('ls');document.documentElement.style.colorScheme='light';
 set=Object.assign({diff:'medium',skin:'classic',vol:.7,voice:true},JSON.parse(lsGet('sb_set','{}')));delete set.mode;ST=Object.assign({games:0,wins:0,streak:0,bestStreak:0},JSON.parse(lsGet('sb_stats','{}')));
 applySkin();layout();bind();newGame();$('verTag').textContent='v'+VER;updateFold();
+fsLastLand=innerWidth>innerHeight;
+if(fsLastLand&&fsBrowser()&&fsOK())fsArm();
 await resolveMyName();
 var qp=new URLSearchParams(location.search);var room=qp.get('room');
 if(room){netJoin(room.toUpperCase())}else{showMode('menu')}}
