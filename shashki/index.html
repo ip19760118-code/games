@@ -191,13 +191,13 @@ body::-webkit-scrollbar-thumb:hover,.cardbox::-webkit-scrollbar-thumb:hover{back
 <button class="btn primary" id="newBtn" style="display:none">🔄 Новая игра</button>
 <button class="btn icon" id="shareLinkBtn" aria-label="Скинуть ссылку на игру" title="Скинуть ссылку на игру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><line x1="8.3" y1="10.9" x2="15.7" y2="6.1"/><line x1="8.3" y1="13.1" x2="15.7" y2="17.9"/></svg></button>
 </div>
-<div class="ver" id="verTag">v1.12</div>
+<div class="ver" id="verTag">v1.13</div>
 </div>
 <div class="fieldViewBar" id="fieldViewBar"><span class="title">👁 Просмотр партии</span><button class="btn" id="closeFieldView">Закрыть</button></div>
 <div class="overlay" id="confirmOverlay"><div class="cardbox"><h2 id="confirmTitle">❓ Подтверждение</h2><div class="sub" id="confirmMsg"></div><div class="btns"><button class="btn" id="confirmNo">Отмена</button><button class="btn primary" id="confirmYes">Да</button></div></div></div>
 <div class="overlay" id="modeOverlay"><div class="cardbox">
 <div class="mhdr"><button class="hbtn" id="modeHubBtn">← В меню игр</button></div>
-<h2>🟤 Шашки</h2><div class="sub">Русские · обязательное взятие</div>
+<h2>🟤 Шашки <span style="font-size:12px;opacity:.6;font-family:monospace" id="verTag2">v1.13</span></h2><div class="sub">Русские · обязательное взятие</div>
 <div class="seg-label">Цвет для игры против компьютера</div>
 <div class="seg" id="sideSeg"><b data-s="w" class="on">⚪ Белые</b><b data-s="b">⚫ Чёрные</b></div>
 <div class="mode-choice">
@@ -210,7 +210,7 @@ body::-webkit-scrollbar-thumb:hover,.cardbox::-webkit-scrollbar-thumb:hover{back
 <div class="btns" id="joinActions" style="display:none"><button class="btn" id="joinCancel">Отмена</button><button class="btn primary pulse" id="joinGo">Войти</button></div>
 <div class="netmsg" id="netMsg"></div>
 <div class="btns" id="netRetryRow" style="display:none"><button class="btn primary" id="netRetry">↻ Повторить</button></div>
-<div class="ver" id="verTag2" style="margin-top:14px">v1.12</div></div></div>
+</div></div>
 <div class="overlay" id="qrOverlay"><div class="cardbox"><h2>📱 QR-код комнаты</h2><div class="sub">Второй игрок наводит камеру — откроется игра и вход в комнату с кольцом ожидания. Выбор «приложение или браузер» покажет система — страница второй раз не спрашивает.</div><div class="qrbox" id="qrBox"></div><div class="qrcode-text" id="qrCodeText"></div><div class="btns"><button class="btn" id="qrCopy">📋 Скопировать код</button><button class="btn primary" id="qrClose">Закрыть</button></div></div></div>
 <div class="overlay" id="endOverlay"><div class="cardbox"><h2 id="endTitle">🏁</h2><div class="sub" id="endSub"></div><div class="btns" id="endBtns"></div></div></div>
 <div class="overlay" id="setOverlay"><div class="cardbox"><h2>⚙️ Настройки</h2>
@@ -220,17 +220,18 @@ body::-webkit-scrollbar-thumb:hover,.cardbox::-webkit-scrollbar-thumb:hover{back
 <div class="srow"><label>Скин шашек</label><select id="pieceSel"><option value="classic" selected>Белые / чёрные</option><option value="red">Белые / красные</option><option value="blue">Белые / синие</option></select></div>
 <div class="btns"><button class="btn primary" id="setClose">Готово</button></div></div></div>
 <div class="overlay" id="statsOverlay"><div class="cardbox"><h2>📊 Статистика</h2><div class="stat-row"><span>Партий сыграно</span><b id="stT">0</b></div><div class="stat-row"><span>Побед</span><b id="stW">0</b></div><div class="stat-row"><span>Поражений</span><b id="stL">0</b></div><div class="stat-row"><span>Процент побед</span><b id="stPct">—</b></div><div class="stat-row"><span>Серия побед сейчас</span><b id="stSt">0</b></div><div class="stat-row"><span>Рекордная серия</span><b id="stBest">0</b></div><div class="stat-row"><span>Съедено шашек</span><b id="stCap">0</b></div><div class="btns"><button class="btn" id="stReset">Сбросить</button><button class="btn primary" id="stClose">Закрыть</button></div></div></div>
-<div class="overlay" id="rulesOverlay"><div class="cardbox" style="text-align:left"><h2 style="text-align:center">📖 Правила (русские)</h2><div class="sub">• Простая шашка ходит на одну клетку по диагонали вперёд; бьёт — перескакивая через шашку соперника вперёд или назад.<br>• Взятие обязательно; за один ход можно съесть несколько шашек цепочкой.<br>• Дойдя до последнего ряда, шашка становится дамкой (♛): ходит и бьёт на любое расстояние по диагонали.<br>• Если шашка стала дамкой во время цепочки — она продолжает бить уже как дамка.<br>• Победа: у соперника не осталось шашек или ходов.<br>• <b>Вдвоём на одном устройстве</b>: доска не переворачивается — сторона ходящего подсвечивается из-под доски и подписана сверху/снизу.<br>• Онлайн: создай комнату → 📤 Пригласить или 📱 QR → игра стартует автоматически при входе второго. Вход по коду и QR идёт сразу в комнату с крутящимся кольцом ожидания; вопрос «приложение или браузер» задаёт только система при открытии ссылки. Перейти в приложение — кнопка «📱 В приложении» в шторке.<br>• <b>Связь:</b> полоски в шторке показывают качество соединения и задержку в миллисекундах; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место — второй записи не появляется.<br>• <b>Шторка комнаты:</b> открывается и закрывается только вами. Если вы её закрыли — сама она больше не откроется; нужные кнопки всегда доступны по тапу на строку комнаты.<br>• После партии «🔄 Реванш» — когда оба согласятся, новая партия начнётся автоматически.<br>• «👁 Посмотреть партию» — финальная позиция без ходов.<br>• «🏠 В меню шашек» — вернуться к выбору режима.</div><div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
+<div class="overlay" id="rulesOverlay"><div class="cardbox" style="text-align:left"><h2 style="text-align:center">📖 Правила (русские)</h2><div class="sub">• Простая шашка ходит на одну клетку по диагонали вперёд; бьёт — перескакивая через шашку соперника вперёд или назад.<br>• Взятие обязательно; за один ход можно съесть несколько шашек цепочкой.<br>• Дойдя до последнего ряда, шашка становится дамкой (♛): ходит и бьёт на любое расстояние по диагонали.<br>• Если шашка стала дамкой во время цепочки — она продолжает бить уже как дамка.<br>• Победа: у соперника не осталось шашек или ходов.<br>• <b>Вдвоём на одном устройстве</b>: доска не переворачивается — сторона ходящего подсвечивается из-под доски и подписана сверху/снизу.<br>• Онлайн: создай комнату → 📤 Пригласить или 📱 QR → игра стартует автоматически при входе второго. Вход по коду и QR идёт сразу в комнату с кольцом ожидания; вопрос «приложение или браузер» задаёт только система при открытии ссылки. Кнопка «📱 В приложении» есть в шторке у создателя комнаты; при входе по ссылке она скрыта — выбор уже сделан.<br>• <b>Свернули и вернулись</b>: соединение оживает сразу, место и присутствие переподтверждаются мгновенно — счётчик снова показывает обоих онлайн, ждать не нужно.<br>• <b>Связь:</b> полоски в шторке показывают качество соединения и задержку в миллисекундах; у каждого игрока свои полоски. При повторном входе вы возвращаетесь на своё место — второй записи не появляется.<br>• <b>Шторка комнаты:</b> открывается и закрывается только вами. Если вы её закрыли — сама она больше не откроется; нужные кнопки всегда доступны по тапу на строку комнаты.<br>• После партии «🔄 Реванш» — когда оба согласятся, новая партия начнётся автоматически.<br>• «👁 Посмотреть партию» — финальная позиция без ходов.<br>• «🏠 В меню шашек» — вернуться к выбору режима.</div><div class="btns"><button class="btn primary" id="rulesClose">Понятно</button></div></div></div>
 <div id="waitVeil"><div class="big"></div><div class="wt" id="waitTitle">Подключение…</div><div class="ws" id="waitSub"></div><button class="btn" id="waitCancel">✕ Отмена</button></div>
 <script>
-/* BUILD 1.12 — индикатор связи, кольцо ожидания, один вопрос браузер/приложение,
-   шторка не открывается сама после ручного закрытия, ключ устройства и возврат на своё место */
-const VER='1.12',FLY=230;
+/* BUILD 1.13 — вход по ссылке без кнопки «В приложении»; мгновенное восстановление
+   онлайн при возврате из фона (goOnline + переподтверждение места и presence) */
+const VER='1.13',FLY=230;
 const HEARTBEAT_INTERVAL=5000,HEARTBEAT_TTL=15000;
 let heartbeatTimer=null,myRound=0,fieldViewMode=false;
 let confirmResolver=null,prevRoomStatus=null,barUser=false;
 let hotSeat=false,boardOrient='w',MYNAME='',qrLibLoading=null,prevTurn=null;
 let netPing=0,netConnected=true,connRef=null,joinAbort=false,netRetryFn=null;
+let joinedByLink=false,lastResume=0;
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -283,7 +284,7 @@ fbDb=firebase.database();fbAuth=firebase.auth();bindConn();return true}catch(e){
 return false})().then(function(v){if(!v)fbLoading=null;return v});
 return fbLoading}
 async function ensureAuth(){await ensureFirebase();if(fbAuth&&!fbAuth.currentUser){try{await withTimeout(fbAuth.signInAnonymously(),9000)}catch(e){}}}
-function bindConn(){if(connRef||!fbDb)return;try{connRef=fbDb.ref('.info/connected');connRef.on('value',function(s){netConnected=!!s.val();updateConnUI()})}catch(e){connRef=null}}
+function bindConn(){if(connRef||!fbDb)return;try{connRef=fbDb.ref('.info/connected');connRef.on('value',function(s){netConnected=!!s.val();updateConnUI();if(netConnected)resumeOnline()})}catch(e){connRef=null}}
 function waitConnected(ms){bindConn();if(netConnected)return Promise.resolve(true);
 return new Promise(function(res){if(!fbDb)return res(false);var done=false,ref,h,tm;
 var fin=function(v){if(done)return;done=true;clearTimeout(tm);try{ref.off('value',h)}catch(e){}res(v)};
@@ -428,7 +429,7 @@ stopHeartbeat();if(!roomRef||!mySide)return;
 const beat=()=>{if(!roomRef||!mySide)return;const t0=performance.now(),now=Date.now();
 try{roomRef.child('players/'+mySide+'/at').set(now)}catch(e){}
 try{roomRef.child('presence/'+mySide).set({name:myName,uid:myUid,did:DEV_ID,at:now,rtt:Math.round(netPing)||0})
-.then(()=>{const d=performance.now()-t0;netPing=netPing?netPing*.6+d*.4:d;netConnected=true;updateConnUI()})
+.then(()=>{const d=performance.now()-t0;netPing=netPing?netPing*.6+d*.4:d;netConnected=true;updateConnUI();updateLiveBadge();renderPlayersBar()})
 .catch(()=>{netConnected=false;updateConnUI()})}catch(e){}};
 beat();heartbeatTimer=setInterval(beat,HEARTBEAT_INTERVAL);
 }
@@ -445,6 +446,23 @@ try{roomRef.child('players/'+k).transaction(function(cur){
 if(cur&&cur.uid&&!seatIsMine(cur))return undefined;
 return{name:myName,uid:myUid,did:DEV_ID,at:Date.now()}},
 function(err,ok,snap){const v=snap&&snap.val();fin(!err&&ok&&v&&v.uid===myUid)},false)}catch(e){fin(false)}})}
+/* v1.13: мгновенное оживление онлайна при возврате из фона / реконнекте сокета */
+async function resumeOnline(){
+if(!onlineMode||!roomRef||!mySide)return;
+const now=Date.now();if(now-lastResume<2000)return;lastResume=now;
+try{if(fbDb&&fbDb.goOnline)fbDb.goOnline()}catch(e){}
+try{
+const sn=await roomRef.child('players/'+mySide).once('value');const p=sn.val();
+if(!p||!p.uid){
+const ok=await claimSide(mySide);
+if(!ok){let got=null;for(const k of['w','b']){if(await claimSide(k)){got=k;break}}
+if(got){mySide=got;boardOrient=got;buildBoard()}
+else{try{Platform.toast('Место потеряно — войдите по коду заново')}catch(e){}leaveRoom();modeOverlay.classList.add('show');return}}
+}else if(seatIsMine(p)){await roomRef.child('players/'+mySide).update({name:myName,uid:myUid,did:DEV_ID,at:Date.now()})}
+}catch(e){}
+try{setPresenceHooks();startHeartbeat()}catch(e){}
+updateConnUI();updateLiveBadge();renderPlayersBar();
+}
 async function createRoom(attempt){
 attempt=attempt||1;joinAbort=false;netMsg('');
 showWait('Создаём комнату',attempt>1?('Попытка '+attempt+' из 3 · загружаем модуль'):'Загружаем сетевой модуль');
@@ -502,7 +520,7 @@ onlineMode=true;boardOrient=mySide;$('roomBar').style.display='block';$('roomCod
 setPresenceHooks();startHeartbeat();subscribeRoom();updateConnUI();hideWait();
 trackEvent('room_joined',{game_name:'shashki'});
 }
-/* v1.12: шторка раскрывается автоматически только до первого ручного переключения */
+/* шторка раскрывается автоматически только до первого ручного переключения */
 function showLobbyInBar(){
 const box=$('lobbyBox');if(!box)return;
 box.style.display='block';
@@ -612,7 +630,7 @@ const s=S(),waiting=roomData&&roomData.status==='waiting',finished=roomData&&roo
 const sh=document.createElement('button');sh.className='rbtn'+(waiting?' pulse':'');sh.textContent='📤 Пригласить';sh.onclick=shareInvite;box.appendChild(sh);
 const qb=document.createElement('button');qb.className='rbtn'+(waiting?' pulse':'');qb.textContent='📱 QR';qb.onclick=showQr;box.appendChild(qb);
 const cb=document.createElement('button');cb.className='rbtn';cb.textContent='🔢 Код';cb.onclick=()=>{try{navigator.clipboard.writeText(roomCode);}catch(e){}setStatus('Код '+roomCode+' скопирован');};box.appendChild(cb);
-if(!inAppShell()){const ab=document.createElement('button');ab.className='rbtn';ab.textContent='📱 В приложении';ab.onclick=openInApp;box.appendChild(ab);}
+if(!inAppShell()&&!joinedByLink){const ab=document.createElement('button');ab.className='rbtn';ab.textContent='📱 В приложении';ab.onclick=openInApp;box.appendChild(ab);}
 if(waiting){
 const note=document.createElement('div');note.style.cssText='width:100%;text-align:center;font-size:11px;opacity:.8;color:var(--accent);padding:4px';note.textContent='Игра начнётся автоматически при входе второго игрока (код или QR)';box.appendChild(note);
 }else if(finished&&s&&s.result){
@@ -770,10 +788,14 @@ $('netRetry').onclick=()=>{sClickUi();if(netRetryFn){const f=netRetryFn;netRetry
 $('waitCancel').onclick=()=>{sClickUi();cancelJoin();};
 $('qrClose').onclick=()=>$('qrOverlay').classList.remove('show');
 $('qrCopy').onclick=()=>{try{navigator.clipboard.writeText(roomCode);}catch(e){}setStatus('Код '+roomCode+' скопирован');};
-/* v1.12: ручное переключение шторки фиксируется — автологика больше её не трогает */
+/* ручное переключение шторки фиксируется — автологика больше её не трогает */
 $('rbToggle').onclick=()=>{barUser=true;const bar=$('roomBar'),ex=$('rbExtra');const open=ex.style.display!=='none';ex.style.display=open?'none':'flex';bar.classList.toggle('open',!open);sClickUi();};
 $('confirmYes').onclick=()=>resolveConfirm(true);
 $('confirmNo').onclick=()=>resolveConfirm(false);
+/* v1.13: возврат из фона — мгновенно оживляем соединение и присутствие */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeOnline();});
+window.addEventListener('pageshow',e=>{if(e.persisted)resumeOnline();});
+window.addEventListener('focus',()=>{if(!document.hidden)resumeOnline();});
 window.addEventListener('pagehide',()=>{stopHeartbeat();removePresence();});
 window.addEventListener('beforeunload',()=>{stopHeartbeat();removePresence();});
 window.addEventListener('resize',()=>{if(flight)return;renderAll();});
@@ -781,7 +803,7 @@ window.addEventListener('resize',()=>{if(flight)return;renderAll();});
 $('verTag').textContent='v'+VER;$('verTag2').textContent='v'+VER;applySkins();showST();buildBoard();
 await getUserNameAsync();
 const r=new URL(location.href).searchParams.get('room');
-if(r&&r.length===6)joinRoom(r.toUpperCase());else modeOverlay.classList.add('show');
+if(r&&r.length===6){joinedByLink=true;joinRoom(r.toUpperCase());}else modeOverlay.classList.add('show');
 renderAll();
 })();
 </script></body></html>
